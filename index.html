@@ -38,9 +38,11 @@
     display: block; color: var(--deep); font-size: 1.1875rem; font-weight: 500; line-height: 1.5;
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
   }
-  .item span { display: block; margin-top: .375rem; }
+  .item dl { margin: .5rem 0 0; }
+  .item dl div { display: flex; gap: .875rem; margin-top: .25rem; }
+  .item dt { flex: none; color: var(--sub); font-weight: 500; }
+  .item dd { margin: 0; }
   .item em { display: block; margin-top: .375rem; color: var(--bad); font-style: normal; font-weight: 500; font-size: .9375rem; }
-  .item small { display: block; margin-top: .375rem; color: var(--sub); font-size: .875rem; }
 
   @media (min-width: 800px) {
     body { display: flex; min-height: 100vh; }
@@ -68,7 +70,8 @@
   ▍如何新增教材
   1. 把教材檔案（例如 my-page.html）上傳到和 index.html 相同的位置。
   2. 在適合的主題裡，複製一整段 <li> … </li>，貼在它的下方，
-     再改網址（href）、標題、說明與編者。
+     再改網址（href）、標題，以及「主要內容、適用對象、訓練能力」三行說明。
+     編授者寫在各頁頁尾，首頁的項目裡不用寫。
 
   ▍如何新增主題
   複製一整段 <section class="topic"> … </section>，貼在它的下方，再改主題名稱。
@@ -93,22 +96,33 @@
       <li>
         <a class="item" href="zhuzi-table.html">
           <strong>先秦諸子核心概念統整表</strong>
-          <span>從道、理、心、性到法、術，用 13 個概念對照儒、道、墨、法四家的說法，並附思想關係圖與評論名篇選讀。共 4 頁，可列印。</span>
-          <small>新北市立板橋高級中學 國文科 卓冠廷 編授</small>
+          <dl>
+            <div><dt>主要內容</dt><dd>用道、理、心、性等 13 個概念，對照儒、道、墨、法四家的說法，附思想關係圖與評論名篇選讀。可篩選，也可列印（4 頁）。</dd></div>
+            <div><dt>適用對象</dt><dd>正在學先秦諸子，或考前想快速複習的高中生</dd></div>
+            <div><dt>訓練能力</dt><dd>比較各家異同、歸納思想重點、連結引文與學派</dd></div>
+          </dl>
         </a>
       </li>
 
       <li>
         <a class="item" href="zhuzi-handout.html">
           <strong>諸子講義：儒・道・墨・法</strong>
-          <span>從孔子到李斯，收錄重要思想家的原文、語譯與章旨，附心智圖、論辯關係圖與概念總表。約 85 頁，適合以 A4 列印或用電腦閱讀。</span>
+          <dl>
+            <div><dt>主要內容</dt><dd>孔子到李斯等重要思想家的原文、語譯與章旨，附心智圖、論辯關係圖與概念總表。約 85 頁，適合列印或用電腦閱讀。</dd></div>
+            <div><dt>適用對象</dt><dd>想深入讀諸子原典的高中生，也可作為教師備課參考</dd></div>
+            <div><dt>訓練能力</dt><dd>研讀原典、理解章旨、掌握各家思想脈絡</dd></div>
+          </dl>
         </a>
       </li>
 
       <li>
         <a class="item" href="quiz.html">
           <strong>先秦諸子自我測驗</strong>
-          <span>讀一句引文，判斷它屬於儒、道、墨、法哪一家，或選出正確的意思。每回 10 題，答完立刻看到答案與解說。</span>
+          <dl>
+            <div><dt>主要內容</dt><dd>讀引文，判斷屬於儒、道、墨、法哪一家，或選出正確的意思。每回 10 題，答完立刻看解說。</dd></div>
+            <div><dt>適用對象</dt><dd>讀過統整表或講義，想檢查學習成果的高中生</dd></div>
+            <div><dt>訓練能力</dt><dd>判斷學派、理解引文、分辨相近的觀念</dd></div>
+          </dl>
         </a>
       </li>
 
@@ -122,14 +136,22 @@
       <li>
         <a class="item" href="wenfa.html">
           <strong>高中國文文法補給站</strong>
-          <span>整理副詞、介詞、連接詞、詞類活用、倒裝句與特殊句式，可依課文篩選例句。另有字義點讀，比較「之、以、而、其」等字的不同意思，並附測驗與列印講義。</span>
+          <dl>
+            <div><dt>主要內容</dt><dd>整理副詞、介詞、連接詞、詞類活用、倒裝句與特殊句式，可依課文篩選例句。另有字義點讀、測驗與列印講義。</dd></div>
+            <div><dt>適用對象</dt><dd>想打好文言文基礎，或準備考試的高中生</dd></div>
+            <div><dt>訓練能力</dt><dd>辨析虛詞與一字多義、判斷句式、翻譯文言文</dd></div>
+          </dl>
         </a>
       </li>
 
       <li>
         <a class="item" href="huazha.html">
           <strong>核心古文十五篇：花札大會考</strong>
-          <span>看上一句，從三張牌中選出課文的下一句。共三種難度，每輪 15 題。</span>
+          <dl>
+            <div><dt>主要內容</dt><dd>取材自十五篇核心古文的配對遊戲：看上一句，從三張牌中選出下一句。共三種難度，每輪 15 題。</dd></div>
+            <div><dt>適用對象</dt><dd>已讀過核心古文，想用遊戲複習的高中生</dd></div>
+            <div><dt>訓練能力</dt><dd>熟記課文、銜接上下文、辨認篇章出處</dd></div>
+          </dl>
         </a>
       </li>
 
@@ -143,8 +165,11 @@
       <li>
         <a class="item" href="liaozhai-workshop.html">
           <strong>當蒲松齡遇見 AI：聊齋新編工作坊</strong>
-          <span>選一件現代奇事，分七個步驟設計 AI 指令、檢查文言語法，完成一篇聊齋風格的小說，並可匯出 PDF。</span>
-          <small>115 學年度 新北市立板橋高級中學 高二國文</small>
+          <dl>
+            <div><dt>主要內容</dt><dd>選一件現代奇事，分七個步驟設計 AI 指令、檢查文言語法，完成一篇聊齋風格的小說，可匯出 PDF。</dd></div>
+            <div><dt>適用對象</dt><dd>學過〈勞山道士〉的高二學生，可在課堂上或課後使用</dd></div>
+            <div><dt>訓練能力</dt><dd>文言寫作、設計 AI 指令、檢查與修改文句</dd></div>
+          </dl>
         </a>
       </li>
 
@@ -160,7 +185,11 @@
         <a class="item" href="https://claude.ai/artifact/GW7jqca7FnCECn1mJGXBX3">
           <strong>國文模擬考・選文分類排版</strong>
           <em>尚未開放，目前點選會無法開啟</em>
-          <span>上傳國文考卷，自動依選文與題型分類、裁切附圖，並匯出成 Word 檔。</span>
+          <dl>
+            <div><dt>主要內容</dt><dd>上傳國文考卷，自動依選文與題型分類、裁切附圖，並匯出成 Word 檔。</dd></div>
+            <div><dt>適用對象</dt><dd>需要整理考古題的國文教師</dd></div>
+            <div><dt>主要用途</dt><dd>快速歸納考題，省下分類與排版的時間</dd></div>
+          </dl>
         </a>
       </li>
 
