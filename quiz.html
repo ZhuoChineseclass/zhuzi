@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先秦諸子自我測驗</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --ink: #1e293b; --navy: #1e3a5f; --muted: #52617a; --line: #cbd5e1;
+    --bg: #f1f5f9; --card: #ffffff; --good: #166534; --good-bg: #ecfdf3; --bad: #b91c1c; --bad-bg: #fef2f2;
+  }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: 'GenWanMin TW', 'GenWanMin', '源雲明體', 'Noto Serif TC', 'PMingLiU', serif;
+    font-size: 17px; line-height: 1.75; line-break: strict;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { border-bottom: 2px solid var(--navy); margin-bottom: 20px; padding-bottom: 8px; }
+  h1 { margin: 0; font-size: 1.5rem; color: var(--navy); letter-spacing: 2px; }
+  h2 { font-size: 1.15rem; color: var(--navy); margin: 0 0 8px; }
+  h2:focus { outline: none; }
+  a { color: var(--navy); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 20px; }
+  .card p { margin: 0 0 12px; }
+  .status { display: flex; justify-content: space-between; color: var(--muted); font-size: .95rem; margin-bottom: 8px; }
+  blockquote { margin: 0 0 16px; font-size: 1.3rem; line-height: 1.8; color: var(--navy); }
+  .options { display: grid; gap: 10px; }
+  .options.schools { grid-template-columns: 1fr 1fr; }
+  button {
+    font: inherit; color: var(--ink); background: #fff; border: 1px solid #94a3b8; border-radius: 6px;
+    padding: 10px 14px; min-height: 48px; cursor: pointer; text-align: left;
+  }
+  .schools button { text-align: center; }
+  button:hover:enabled { border-color: var(--navy); background: #f8fafc; }
+  button:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+  button:disabled { cursor: default; color: var(--muted); }
+  button.right { border: 2px solid var(--good); background: var(--good-bg); color: var(--good); font-weight: 700; }
+  button.wrong { border: 2px solid var(--bad); background: var(--bad-bg); color: var(--bad); }
+  button.primary { background: var(--navy); border-color: var(--navy); color: #fff; text-align: center; }
+  button.primary:hover:enabled { background: #16304f; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .feedback { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .verdict { font-weight: 700; }
+  .verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
+  .src { color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; font-weight: 400; }
+  thead th { color: var(--muted); font-size: .95rem; }
+  .review { margin: 0; padding: 0; list-style: none; }
+  .review li { padding: 14px 0; border-top: 1px solid var(--line); }
+  .review p { margin: 0 0 4px; }
+  .review .q { color: var(--navy); font-size: 1.1rem; }
+  footer { margin-top: 20px; color: var(--muted); font-size: .9rem; }
+  @media (prefers-reduced-motion: no-preference) { button { transition: background-color .15s, border-color .15s; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>先秦諸子自我測驗</h1></header>
+  <div id="app"></div>
+  <noscript><p>這份測驗需要開啟瀏覽器的 JavaScript 才能作答。</p></noscript>
+  <footer><a href="index.html">回到先秦諸子核心概念統整表</a></footer>
+</main>
+
+<script>
+/* 題庫。要增修題目，改這裡即可。
+   家別題：q 引文、src 出處、who 說話者或代表人物、a 儒／道／墨／法、why 解說。
+   理解題：另有 ask 題幹與 opts 選項，opts 的第一項是正確答案（顯示時會自動打亂）。 */
+var SCHOOLS = { '儒': '儒家', '道': '道家', '墨': '墨家', '法': '法家' };
+var BANK = [
+  { a: '儒', q: '朝聞道，夕死可矣', src: '《論語．里仁》', who: '孔子',
+    why: '看到「道」字別急著選道家。這裡的道是做人處世的正理，孔子認為明白它比生命更要緊；道家的道則是天地萬物的本源與運行規律。' },
+  { a: '儒', q: '道者，非天之道，非地之道，人之所以道也', src: '《荀子．儒效》', who: '荀子',
+    why: '荀子把道限定在人間，指人應該遵行的禮義。老子說「人法地，地法天」，荀子卻特意排除天與地，立場正好不同。' },
+  { a: '儒', q: '親親而仁民，仁民而愛物', src: '《孟子．盡心上》', who: '孟子',
+    why: '從親人推到百姓，再推到萬物，愛有先後次序，這是儒家的「差等之愛」。墨家的兼愛則主張看待別人的家國就像自己的一樣。' },
+  { a: '儒', q: '人之性惡，其善者偽也', src: '《荀子．性惡》', who: '荀子',
+    why: '「偽」是人為，不是虛假。荀子主張性惡，但目的在說明禮義教化的必要，所以仍是儒家；法家則轉而依靠賞罰。' },
+  { a: '儒', q: '義與利者，人之所兩有也', src: '《荀子．大略》', who: '荀子',
+    why: '荀子承認人同時有好義與好利的一面，接著主張以義勝利。墨家會直接以利來界定義，法家則利用人的好利來施行賞罰。' },
+  { a: '儒', q: '君子喻於義，小人喻於利', src: '《論語．里仁》', who: '孔子',
+    why: '以「義」與「利」分辨君子和小人，是儒家義利之辨的代表句。「喻」是明白、通曉。' },
+  { a: '儒', q: '人生而有欲……故制禮義以分之', src: '《荀子．禮論》', who: '荀子',
+    why: '人的欲望若沒有界限就會爭亂，所以先王制定禮義來劃分。關鍵字是「禮義」：荀子用禮來節制欲望，不是用刑罰。' },
+
+  { a: '道', q: '道生一，一生二，二生三，三生萬物', src: '《老子．第四十二章》', who: '老子',
+    why: '道是萬物生成的根源，由道而逐步化生萬物，這是老子的宇宙生成觀。' },
+  { a: '道', q: '天地不仁，以萬物為芻狗', src: '《老子．第五章》', who: '老子',
+    why: '「不仁」指沒有偏私，不是殘暴。天地任萬物自然生滅，不特別偏愛，呼應道家順任自然的主張。' },
+  { a: '道', q: '失道而後德，失德而後仁，失仁而後義，失義而後禮', src: '《老子．第三十八章》', who: '老子',
+    why: '句中雖有仁、義、禮，卻把它們排成一路下滑的次序，認為都是大道失落後的產物。這是對儒家價值的批評。' },
+  { a: '道', q: '法令滋彰，盜賊多有', src: '《老子．第五十七章》', who: '老子',
+    why: '看到「法令」別急著選法家。老子認為法令越繁密，盜賊反而越多，主張無為而治。' },
+  { a: '道', q: '人法地，地法天，天法道，道法自然', src: '《老子．第二十五章》', who: '老子',
+    why: '這裡的「法」是效法，不是法律。「自然」指自己如此，是道家的最高原則。' },
+  { a: '道', q: '依乎天理，批大郤，導大窾，因其固然', src: '《莊子．養生主》', who: '莊子',
+    why: '出自庖丁解牛。順著牛體天然的結構下刀，比喻順應事物本來的樣子而行，不強求、不硬碰。' },
+  { a: '道', q: '死生無變於己，而況利害之端乎', src: '《莊子．齊物論》', who: '莊子',
+    why: '至人連生死都不受影響，更不會計較利害。超越生死與得失，是莊子的特色。' },
+
+  { a: '墨', q: '順天意者，兼相愛，交相利，必得賞', src: '《墨子．天志上》', who: '墨子',
+    why: '「兼相愛，交相利」是墨家的招牌主張，並以上天的賞罰作為推行的後盾。' },
+  { a: '墨', q: '視人之國若視其國，視人之家若視其家', src: '《墨子．兼愛中》', who: '墨子',
+    why: '看待別人的家國如同自己的，打破親疏界線，就是兼愛。儒家則主張由親而疏，逐步推展。' },
+  { a: '墨', q: '利人乎，即為；不利人乎，即止', src: '《墨子．非樂上》', who: '墨子',
+    why: '做不做一件事，看它是否對天下人有利。墨家重視的是公利，所以也反對耗費民力的音樂享樂。' },
+  { a: '墨', q: '夫辭，以故生，以理長，以類行也者', src: '《墨子．大取》', who: '後期墨家',
+    why: '說明立論要有根據（故）、合條理（理）、依同類推論（類）。後期墨家特別重視論辯的方法。' },
+  { a: '墨', q: '義，利也', src: '《墨子．經上》', who: '後期墨家',
+    why: '直接以利來解釋義，凡是對人有利的就合乎義。這與孔子把義、利對舉的說法形成鮮明對比。' },
+  { a: '墨', q: '以厚葬久喪者為政，國家必貧，人民必寡，刑政必亂', src: '《墨子．節葬下》', who: '墨子',
+    why: '從國家財富、人口與政治秩序的實際後果，反對厚葬與長期守喪。這正是墨家「節葬」的主張。' },
+
+  { a: '法', q: '殺戮之謂刑，慶賞之謂德', src: '《韓非子．二柄》', who: '韓非',
+    why: '看到「德」別急著選儒家。韓非說的德只是君主的獎賞，與刑合稱「二柄」，是控制臣下的兩種工具。' },
+  { a: '法', q: '嚴家無悍虜，而慈母有敗子', src: '《韓非子．顯學》', who: '韓非',
+    why: '家規嚴格就沒有強悍不馴的奴僕，母親慈愛反而養出敗家子。韓非藉此主張威勢能禁暴，仁厚不足以止亂。' },
+  { a: '法', q: '臣盡死力以與君市，君垂爵祿以與臣市', src: '《韓非子．難一》', who: '韓非',
+    why: '「市」是交易。臣子賣力，君主給爵祿，君臣之間是利益交換，而不是道德情感。' },
+  { a: '法', q: '術者，藏之於胸中，以偶眾端，而潛御群臣者也', src: '《韓非子．難三》', who: '韓非',
+    why: '術是君主暗藏心中、用來駕馭群臣的手段，要隱密；法則要公布讓人人知道。兩者合看更清楚。' },
+  { a: '法', q: '苟可以利民，不循其禮', src: '《商君書．更法》', who: '商鞅',
+    why: '看到「利民」容易聯想到墨家，但這句的重點是舊禮可以改。商鞅用它來支持變法。' },
+  { a: '法', q: '民之性，飢而求食，勞而求佚，苦則索樂', src: '《商君書．算地》', who: '商鞅',
+    why: '商鞅觀察人趨利避苦的本性，目的是順著它設計賞罰。荀子也談人的欲望，但他的對策是禮義教化。' },
+  { a: '法', q: '且民者固服於勢，寡能懷於義', src: '《韓非子．五蠹》', who: '韓非',
+    why: '人民本來就屈服於權勢，很少能被道義感化。所以治國要靠「勢」，不能指望仁義。' },
+
+  { ask: '這句話中的「偽」，意思最接近下列何者？', q: '人之性惡，其善者偽也', src: '《荀子．性惡》', who: '荀子',
+    opts: ['後天的人為努力', '虛假的表面工夫', '與生俱來的善端', '君主設下的騙局'],
+    why: '荀子的「偽」是人為，指後天的學習與禮義教化。意思是人的善來自後天努力，不是說善都是假的。' },
+  { ask: '這句話中的「法」，意思是什麼？', q: '人法地，地法天，天法道，道法自然', src: '《老子．第二十五章》', who: '老子',
+    opts: ['效法', '法律', '方法', '懲罰'],
+    why: '「法」在這裡是動詞，效法、取法的意思，和法家所說的法令不同。' },
+  { ask: '這句話中的「德」，指的是什麼？', q: '殺戮之謂刑，慶賞之謂德', src: '《韓非子．二柄》', who: '韓非',
+    opts: ['君主給臣下的獎賞', '君子的品德修養', '萬物得自道的本性', '上天賦予的使命'],
+    why: '韓非把德定義為「慶賞」，去掉了道德意涵。品德修養是儒家的用法，得自道的本性則是道家的用法。' },
+  { ask: '老子認為仁、義、禮是什麼？', q: '失道而後德，失德而後仁，失仁而後義，失義而後禮', src: '《老子．第三十八章》', who: '老子',
+    opts: ['大道失落後才依次出現的東西', '通往大道必經的修養階段', '聖人治國最重要的根本', '分辨君子與小人的標準'],
+    why: '「失……而後……」表示前一項失去了，後一項才出現，是逐步衰退的次序，不是向上修養的階梯。' },
+  { ask: '這句話主張的愛，和墨家的「兼愛」有什麼不同？', q: '親親而仁民，仁民而愛物', src: '《孟子．盡心上》', who: '孟子',
+    opts: ['由親人開始，依親疏逐步推展', '對所有人一視同仁，不分親疏', '只愛自己的親人，不管他人', '以能否得到回報決定愛不愛'],
+    why: '儒家的愛有先後等差，但會向外推展，並不是只愛親人。不分親疏則是墨家的兼愛。' },
+  { ask: '韓非用「市」來說明君臣關係，他的意思是什麼？', q: '臣盡死力以與君市，君垂爵祿以與臣市', src: '《韓非子．難一》', who: '韓非',
+    opts: ['君臣各取所需，是利益交換', '君臣應一同到市集體察民情', '君臣如父子，以恩情相待', '君臣應共同發展商業'],
+    why: '「市」是買賣、交易。臣子以盡力換取爵祿，君主以爵祿換取效力。' }
+];
+
+var app = document.getElementById('app');
+var round = [], at = 0, results = [];
+
+function shuffle(list) {
+  var a = list.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = a[i];
+    a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function el(tag, attrs, kids) {
+  var n = document.createElement(tag);
+  Object.keys(attrs || {}).forEach(function (k) {
+    if (k === 'onclick') n.addEventListener('click', attrs[k]); else n.setAttribute(k, attrs[k]);
+  });
+  [].concat(kids || []).forEach(function (c) { n.append(c); });
+  return n;
+}
+function show(nodes, focusTarget) {
+  app.replaceChildren.apply(app, nodes);
+  if (focusTarget) focusTarget.focus();
+  window.scrollTo(0, 0);
+}
+function answerOf(item) { return item.opts ? item.opts[0] : SCHOOLS[item.a]; }
+
+/* 一回 10 題：四家各 2 題，加上理解題 2 題；同一句引文不重複出現。 */
+function pickRound() {
+  var picked = shuffle(BANK.filter(function (x) { return x.opts; })).slice(0, 2);
+  var used = picked.map(function (x) { return x.q; });
+  Object.keys(SCHOOLS).forEach(function (s) {
+    picked = picked.concat(shuffle(BANK.filter(function (x) {
+      return x.a === s && used.indexOf(x.q) < 0;
+    })).slice(0, 2));
+  });
+  return shuffle(picked);
+}
+
+function start(items) { round = items; at = 0; results = []; question(); }
+
+function home() {
+  show([el('section', { class: 'card' }, [
+    el('p', {}, '讀一句引文，判斷它屬於儒、道、墨、法哪一家，或選出正確的意思。每題作答後會立刻看到答案、出處與解說。'),
+    el('p', {}, '一回 10 題，題目隨機抽選，可以反覆練習。'),
+    el('div', { class: 'actions' }, [
+      el('button', { type: 'button', class: 'primary', onclick: function () { start(pickRound()); } }, '開始 10 題測驗'),
+      el('button', { type: 'button', onclick: function () { start(shuffle(BANK)); } }, '練習全部 ' + BANK.length + ' 題')
+    ])
+  ])]);
+}
+
+function question() {
+  var item = round[at], answer = answerOf(item);
+  var title = el('h2', { tabindex: '-1' }, item.ask || '這句話屬於哪一家？');
+  var names = item.opts ? shuffle(item.opts) : Object.keys(SCHOOLS).map(function (k) { return SCHOOLS[k]; });
+  var feedback = el('div', { 'aria-live': 'polite' });
+  var buttons = names.map(function (name) {
+    return el('button', { type: 'button', onclick: function () { choose(name); } }, name);
+  });
+
+  function choose(name) {
+    var ok = name === answer;
+    results.push({ item: item, chosen: name, ok: ok });
+    buttons.forEach(function (b) {
+      b.disabled = true;
+      if (b.textContent === answer) { b.className = 'right'; b.append('（正確答案）'); }
+      else if (b.textContent === name) { b.className = 'wrong'; b.append('（你的選擇）'); }
+    });
+    var last = at === round.length - 1;
+    var next = el('button', { type: 'button', class: 'primary', onclick: function () {
+      if (last) summary(); else { at++; question(); }
+    } }, last ? '看結果' : '下一題');
+    feedback.append(el('div', { class: 'feedback' }, [
+      el('p', { class: 'verdict ' + (ok ? 'ok' : 'no') }, ok ? '答對了' : '答錯了，正確答案是「' + answer + '」'),
+      el('p', { class: 'src' }, item.who + '，' + item.src),
+      el('p', {}, item.why),
+      el('div', { class: 'actions' }, next)
+    ]));
+    next.focus({ preventScroll: true });
+    feedback.scrollIntoView({ block: 'nearest' });
+  }
+
+  show([
+    el('div', { class: 'status' }, [
+      el('span', {}, '第 ' + (at + 1) + ' 題，共 ' + round.length + ' 題'),
+      el('span', {}, '答對 ' + results.filter(function (r) { return r.ok; }).length + ' 題')
+    ]),
+    el('section', { class: 'card' }, [
+      title, el('blockquote', {}, '「' + item.q + '」'),
+      el('div', { class: 'options' + (item.opts ? '' : ' schools') }, buttons), feedback
+    ])
+  ], title);
+}
+
+function summary() {
+  var wrong = results.filter(function (r) { return !r.ok; });
+  var title = el('h2', { tabindex: '-1' }, '答對 ' + (results.length - wrong.length) + ' 題，共 ' + results.length + ' 題');
+  var rows = Object.keys(SCHOOLS).map(function (s) { return [SCHOOLS[s], function (r) { return r.item.a === s; }]; });
+  rows.push(['字句理解', function (r) { return !!r.item.opts; }]);
+  var body = rows.map(function (row) {
+    var all = results.filter(row[1]);
+    return all.length && el('tr', {}, [
+      el('th', { scope: 'row' }, row[0]),
+      el('td', {}, all.filter(function (r) { return r.ok; }).length + '／' + all.length)
+    ]);
+  }).filter(Boolean);
+  var actions = [el('button', { type: 'button', class: 'primary', onclick: function () { start(pickRound()); } }, '再做 10 題')];
+  if (wrong.length) actions.push(el('button', { type: 'button', onclick: function () {
+    start(shuffle(wrong.map(function (r) { return r.item; })));
+  } }, '只練答錯的 ' + wrong.length + ' 題'));
+  actions.push(el('button', { type: 'button', onclick: home }, '回測驗首頁'));
+
+  var parts = [title, el('table', {}, [
+    el('thead', {}, el('tr', {}, [el('th', { scope: 'col' }, '類別'), el('th', { scope: 'col' }, '答對')])),
+    el('tbody', {}, body)
+  ])];
+  if (wrong.length) parts.push(el('h2', {}, '答錯的題目'), el('ul', { class: 'review' }, wrong.map(function (r) {
+    return el('li', {}, [
+      el('p', { class: 'q' }, '「' + r.item.q + '」'),
+      el('p', { class: 'src' }, r.item.who + '，' + r.item.src),
+      el('p', {}, (r.item.ask ? r.item.ask : '') + '你選「' + r.chosen + '」，答案是「' + answerOf(r.item) + '」。'),
+      el('p', {}, r.item.why)
+    ]);
+  })));
+  parts.push(el('div', { class: 'actions' }, actions));
+  show([el('section', { class: 'card' }, parts)], title);
+}
+
+home();
+</script>
+</body>
+</html>
