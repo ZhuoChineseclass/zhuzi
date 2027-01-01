@@ -1,106 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>文言文字義點讀：七篇重複詞彙比較</title>
-<style>
-:root{--bg:#fbf6e9;--fg:#23303f;--mut:#5f6f80;--card:#fffdf7;--bd:#cfdcea;--ac:#2c6aa0;--bt:#cfe5f7;--btf:#1d3b5c;--hl:#bfe0f8;--hlf:#1d3b5c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b2430;--fg:#e8eef5;--mut:#9fb0c2;--card:#243040;--bd:#3a4b60;--ac:#8cc4f0;--bt:#3b6a96;--btf:#fff;--hl:#36607f;--hlf:#fff;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1b2430;--fg:#e8eef5;--mut:#9fb0c2;--card:#243040;--bd:#3a4b60;--ac:#8cc4f0;--bt:#3b6a96;--btf:#fff;--hl:#36607f;--hlf:#fff;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Microsoft JhengHei","Noto Sans TC",sans-serif}
-main{max-width:760px;margin:0 auto;padding:16px}
-h1{font-size:1.4rem;margin:.2em 0}p.s{color:var(--mut);margin:.2em 0 1em;font-size:.92rem}
-.bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-button{font:inherit;font-size:.88rem;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:8px;padding:5px 12px;cursor:pointer}
-button[aria-pressed="true"]{background:var(--bt);color:var(--btf);border-color:var(--ac)}
-details{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:8px 0}
-summary{cursor:pointer;padding:8px 14px;display:flex;align-items:baseline;gap:10px}
-.c{font-size:1.7rem;font-weight:700;color:var(--ac)}.n{color:var(--mut);font-size:.85rem}
-.r{display:flex;flex-wrap:wrap;gap:4px 10px;padding:7px 14px;border-top:1px solid var(--bd)}
-.m{flex:0 0 9em;font-weight:700}.t{flex:0 0 auto;font-size:.78rem;border:1px solid var(--bd);border-radius:4px;padding:0 5px;color:var(--mut);height:1.5em}
-.e{flex:1 1 12em}mark{background:var(--hl);color:var(--hlf);font-weight:700;border-radius:3px;padding:0 1px}
-.x{display:block;margin-bottom:3px}.x .t{display:inline-block;margin-right:6px;line-height:1.5}.h{display:none}
-h2{font-size:1.15rem;margin:1.4em 0 .4em}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card);font-size:.92rem}th,td{border:1px solid var(--bd);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--bt);color:var(--btf)}td.k{font-size:1.2rem;font-weight:700;color:var(--ac);white-space:nowrap}
-#game .q{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:8px 0}#game .g{font-size:1.25rem;line-height:1.9;margin:6px 0}#game .src{color:var(--mut);font-size:.9rem}#game .o{display:block;width:100%;text-align:left;margin:6px 0;font-size:1rem;padding:9px 12px}#game .ok{background:#cfe9d4;border-color:#4a9a5c;color:#1b4a28}#game .no{background:#f7d4d0;border-color:#c25a50;color:#6a1e18}#game .fb{margin:8px 0;font-size:.95rem}
-</style></head><body><main>
-<h1>文言文字義點讀</h1>
-<p class="s">點選一個字展開所有義項；下方按鈕可只看某幾篇。黃底為該字在例句中的位置。</p>
-<div class="bar" id="chips"></div>
-<div class="bar"><button id="v1" aria-pressed="true">字義點讀</button><button id="v2" aria-pressed="false">小遊戲：猜字義</button></div>
-<div id="game" class="h"></div>
-<div id="rd"><div class="bar"><button id="ex">全部展開</button><button id="co">全部收合</button></div>
-<div id="list"></div>
-<div id="tbs"><h2>通同字與異體字（一覽表）</h2><div class="tw"><table><thead><tr><th>字</th><th>說明</th><th>例句</th></tr></thead><tbody id="tb"></tbody></table></div></div></div>
-</main>
-<script>
-const T={猛:"猛狗酒酸",墨:"公輸",蘭:"蘭亭集序",赤:"前赤壁賦",燭:"燭之武退秦師",馮:"馮諼客孟嘗君",勞:"勞山道士"};
-const D={
-之:["的|猛|萬乘之主","不譯（取消主謂獨立）|燭|臣之壯也","不譯（取消主謂獨立）|燭|鄰之厚，君之薄也","不譯|蘭|不知老之將至","他（代詞）|燭|公從之","他|馮|孟嘗君笑而受之","那首歌|赤|扣舷而歌之","往、到|馮|驅而之薛","往、到|蘭|所之既倦","賓語前置標記|墨|宋何罪之有","賓語前置標記|燭|夫晉，何厭之有"],
-以:["因為|燭|以其無禮於晉","因為|蘭|不能不以之興懷","用、把|馮|以責賜諸民","用、把|墨|以牒為械","來（連詞）|燭|闕秦以利晉","來|赤|舉匏樽以相屬","認為|馮|左右以君賤之也","認為|墨|臣以三事之攻宋也","把…當作（以…為）|馮|不敢以先王之臣為臣","手段、憑藉（無以＝沒有用來…的手段）|馮|無以為家"],
-以為:["認為|馮|左右皆惡之，以為貪而不知足","認為|馮|竊以為君市義","把…當作|燭|若舍鄭以為東道主","把…用作|蘭|引以為流觴曲水"],
-而:["順承（然後）|猛|挈壺甕而往酤","順承|馮|孟嘗君笑而受之","修飾動作（不譯）|燭|夜縋而出","修飾動作|勞|奔而入","並列（並且）|猛|懷其術而欲以明萬乘之主","並列|馮|以為貪而不知足","因而（因果）|猛|此酒所以酸而不售也","轉折（卻）|墨|有餘於地，而不足於民","轉折|燭|因人之力而敝之","並列（而且）|勞|素髮垂領，而神觀爽邁","轉折（卻）|勞|素髮垂領，而神觀爽邁","轉折|赤|逝者如斯，而未嘗往也"],
-為:["替|墨|為楚造雲梯","替|馮|為之駕","替|馮|乃臣所以為君市義也","把…當作（以…為）|馮|不敢以先王之臣為臣","成為|勞|已復為箸","成為|蘭|已為陳跡","做|燭|無能為也已","是|墨|此為何若人","釀造|猛|為酒甚美"],
-其:["他的|猛|懷其術","他的|馮|乘其車，揭其劍","它（指鄭國；主謂間小主語，不譯）|燭|以其無禮於晉","他（指馮諼；主謂間小主語，不譯）|馮|孟嘗君怪其疾也","它（指越國以鄙遠）的|燭|君知其難也","它（晉）的|燭|又欲肆其西封","還是（商量語氣）|燭|吾其還也","大概、恐怕|馮|齊其聞之矣","無義（語氣助詞）|赤|何為其然也"],
-於:["在|赤|遊於赤壁之下","在（處所）|馮|收責於薛","向（對象）|馮|收責於薛","向|燭|佚之狐言於鄭伯曰","對|燭|以其無禮於晉","對|馮|開罪於先生","到|馮|西遊於梁","到|墨|至於郢","從|墨|起於齊","被|赤|困於周郎","在…方面|墨|有餘於地"],
-所:["…的（人事物）|燭|君之所知也","盟友|燭|失其所與","缺少的|馮|視吾家所寡有者","所為…者＝（先生）替我…的那件事|馮|先生所為文市義者","無所＝沒有…的|燭|君亦無所害"],
-所以:["原因、緣故|猛|此酒所以酸而不售也","原因|猛|此人主之所以蔽脅","原因|蘭|所以興懷，其致一也","憑藉、用來…的|蘭|所以遊目騁懷","方法|墨|吾知所以距子矣","手段、方法|馮|乃臣所以為君市義也"],
-見:["拜見、會見|燭|見秦君","拜見、會見|墨|見公輸般","接見|馮|請而見之","看見、看到|勞|見一美人自光中出","看見、看到|馮|乃今日見之","引見（使動）|墨|胡不見我於王","顯現（通「現」）|勞|須眉畢見"],
-與:["和、跟|墨|此猶文軒之與敝轝","和、跟|勞|二人與師共酌","和、跟|燭|與鄭人盟","和、跟|勞|叩而與語","盟國|燭|失其所與","偕同|赤|蘇子與客泛舟","相處|蘭|人之相與"],
-乃:["就是（判斷）|馮|乃歌夫長鋏歸來者也","就是|馮|乃臣所以為君市義也","還、竟還|馮|乃有意欲為收責於薛乎","於是、就|燭|使杞子、逢孫、楊孫戍之，乃還","於是、就|勞|乃于案上取酒壺"],
-若:["如果|燭|若使燭之武見秦君","如果|燭|若不闕秦，將焉取之","像|蘭|若合一契","何若＝怎樣的|墨|此為何若人"],
-然:["然而|猛|然不售，酒酸","然而|燭|然鄭亡，子亦有不利焉","然而|勞|然不勝酒力矣","如此|勞|今果然","如此|赤|何為其然也","…的樣子（詞尾）|赤|愀然"],
-且:["而且、並且|燭|以其無禮於晉，且貳於楚也","況且|燭|且君嘗為晉君賜矣","而且、並且|勞|且囑盡醉","況且|赤|且夫天地之間"],
-何:["什麼|馮|客何好","用什麼|馮|以何市而反","為什麼|猛|酒何故不售","有什麼滿足的時候（何厭之有）|燭|夫晉，何厭之有","為什麼|赤|何為其然也"],
-說:["通同字：通「悅」，高興|墨|公輸般不說","通同字：通「悅」，高興|燭|秦伯說，與鄭人盟"],
-距:["通同字：通「拒」，抵擋|墨|子墨子九距之"],
-圉:["通同字：通「禦」，防禦|墨|守圉之器"],
-詘:["通同字：通「屈」，折服|墨|公輸般詘"],
-內:["通同字：通「納」，接納|墨|守閭者不內也"],
-縣:["通同字：通「懸」，懸掛|猛|縣幟甚高"],
-悟:["通同字：通「晤」，面對面交談|蘭|悟言一室之內"],
-趣:["通同字：通「趨」，趨向|蘭|趣舍萬殊"],
-脩:["通同字：通「修」，長|蘭|脩短隨化"],
-系:["通同字：通「繫」，隨之而來|蘭|感慨系之矣"],
-屬:["通同字：通「囑」，勸（酒）|赤|舉酒屬客","通同字：通「囑」，囑託|馮|使人屬孟嘗君"],
-馮:["通同字：通「憑」，乘、憑藉|赤|浩浩乎如馮虛御風"],
-繆:["通同字：通「繚」，繚繞|赤|山川相繆"],
-共:["通同字：通「供」，供給|燭|共其乏困"],
-知:["通同字：通「智」，明智|燭|失其所與，不知"],
-闕:["一說通「缺」，使…削減（有爭議）|燭|若不闕秦"],
-厭:["一說通「饜」，滿足|燭|夫晉，何厭之有"],
-責:["通同字：通「債」，債務|馮|收責於薛"],
-反:["通同字：通「返」，返回|馮|以何市而反","通同字：通「返」，返回|馮|姑反國統萬人乎"],
-拊:["通同字：通「撫」，愛撫|馮|不拊愛子其民"],
-懧:["通同字：通「懦」，懦弱|馮|性懧愚"],
-并:["通同字：通「並」，全然|勞|道士并不傳教一本"],
-于:["通同字：同「於」，在|勞|乃于案上取酒壺","通同字：同「於」，在|勞|餞我于月宮可乎"],
-悞:["異體：同「誤」，耽誤|勞|勿悞樵蘇"],
-嬌:["通同字：通「驕」（「情」疑為「惰」之誤，請核對文本）|勞|恐嬌情不能作苦"]};
-const on=new Set(Object.keys(T)),L=document.getElementById("list"),C=document.getElementById("chips");
-const TT=[["見","通同字：通「現」，顯現","勞","須眉畢見"]];
-function G(c){const g=new Map();D[c].forEach(s=>{const[m,t,e]=s.split("|"),k=m.replace(/（[^）]*）/g,"");if(!g.has(k))g.set(k,{a:new Set(),x:[]});const o=g.get(k);o.a.add(m);o.x.push([t,e])});return[...g].map(([k,o])=>[o.a.size==1?[...o.a][0]:k,o.x])}
-for(const c in D){if(/^(通同字|一說|異體)/.test(D[c][0])){D[c].forEach(s=>TT.push([c,...s.split("|")]));continue}const d=document.createElement("details");d.dataset.c=c;
-d.innerHTML=`<summary><span class="c">${c}</span><span class="n"></span></summary>`+G(c).map(([l,x])=>`<div class="r"><span class="m">${l}</span><span class="e">${x.map(([t,e])=>`<span class="x" data-t="${t}"><span class="t" title="${T[t]}">${t}</span>${e.replace(new RegExp(c,"g"),"<mark>"+c+"</mark>")}</span>`).join("")}</span></div>`).join("");L.append(d)}
-for(const k in T){const b=document.createElement("button");b.textContent=T[k];b.setAttribute("aria-pressed","true");
-b.onclick=()=>{on.has(k)?on.delete(k):on.add(k);b.setAttribute("aria-pressed",on.has(k));f()};C.append(b)}
-function f(){L.querySelectorAll("details").forEach(d=>{let n=0;d.querySelectorAll(".r").forEach(r=>{let v=0;r.querySelectorAll(".x").forEach(x=>{const o=on.has(x.dataset.t);x.classList.toggle("h",!o);v+=o});r.classList.toggle("h",!v);n+=!!v});
-d.classList.toggle("h",!n);d.querySelector(".n").textContent=n+" 個義項"});let q=0;document.querySelectorAll("#tb tr").forEach(r=>{const o=on.has(r.dataset.t);r.classList.toggle("h",!o);q+=o});document.getElementById("tbs").classList.toggle("h",!q)}
-document.getElementById("tb").innerHTML=TT.map(([c,m,t,e])=>`<tr data-t="${t}"><td class="k">${c}</td><td>${m}</td><td><span class="t" style="display:inline-block;margin-right:6px" title="${T[t]}">${t}</span>${e.replace(new RegExp(c,"g"),"<mark>"+c+"</mark>")}</td></tr>`).join("");
-f();
-document.getElementById("ex").onclick=()=>L.querySelectorAll("details").forEach(d=>d.open=true);
-document.getElementById("co").onclick=()=>L.querySelectorAll("details").forEach(d=>d.open=false);
-const A={猛:"韓非子",墨:"墨子",蘭:"王羲之",赤:"蘇軾",燭:"左傳",馮:"戰國策",勞:"聊齋志異"};
-const gm=document.getElementById("game"),v1=document.getElementById("v1"),v2=document.getElementById("v2");let Q=[],qi=0,sc=0;
-const nz=m=>m.replace(/（[^）]*）/g,""),sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-function pool(){const P=[],han=x=>[...x].filter(h=>h.charCodeAt(0)>=19968&&h.charCodeAt(0)<=40959);for(const c in D){if(/^(通同字|一說|異體)/.test(D[c][0])||c==="以為")continue;
-const rows=D[c].map(s=>{const[m,t,e]=s.split("|");return{m,t,e,k:nz(m)}}),lab={},cn={};rows.forEach(r=>{lab[r.k]=lab[r.k]||r.m;cn[r.e]=(cn[r.e]||0)+1});const keys=Object.keys(lab);
-rows.forEach(r=>{if(!on.has(r.t)||cn[r.e]>1)return;let o=keys.filter(x=>x!==r.k&&!han(x).some(h=>r.k.includes(h)));if(o.length<2)o=keys.filter(x=>x!==r.k&&!x.includes(r.k)&&!r.k.includes(x));if(o.length<2)return;
-const w=sh(o).slice(0,2);P.push({c,t:r.t,e:r.e,ans:lab[r.k],opts:sh([lab[r.k],lab[w[0]],lab[w[1]]])})})}return P}
-function start(){Q=sh(pool()).slice(0,10);qi=0;sc=0;delete gm.dataset.d;if(Q.length<1){gm.innerHTML='<div class="q">所選篇目的題目不足，請在上方多選幾篇。</div>';return}rq()}
-function rq(){const q=Q[qi];if(!q){gm.innerHTML=`<div class="q"><div class="g">本輪結束：${sc} / ${Q.length} 題答對</div><button id="again">再玩一輪</button></div>`;document.getElementById("again").onclick=start;return}
-gm.innerHTML=`<div class="q"><div class="src">第 ${qi+1} / ${Q.length} 題　答對 ${sc} 題</div><div class="g">${q.e.replace(new RegExp(q.c,"g"),"<mark>"+q.c+"</mark>")}</div><div class="src">出處：〈${T[q.t]}〉（${A[q.t]}）</div><p>句中「${q.c}」的意思是？</p>${q.opts.map(o=>`<button class="o">${o}</button>`).join("")}<div class="fb"></div></div>`;gm.querySelectorAll(".o").forEach(b=>b.onclick=()=>ans(b))}
-function ans(b){const q=Q[qi];if(gm.dataset.d)return;gm.dataset.d=1;const ok=b.textContent===q.ans;if(ok)sc++;gm.querySelectorAll(".o").forEach(x=>{x.disabled=true;if(x.textContent===q.ans)x.classList.add("ok");else if(x===b)x.classList.add("no")});
-gm.querySelector(".fb").innerHTML=(ok?"答對了！":"答錯了。")+"正確答案：<b>"+q.ans+"</b><br><button id=\"nx\">"+(qi+1<Q.length?"下一題":"看結果")+"</button>";document.getElementById("nx").onclick=()=>{qi++;delete gm.dataset.d;rq()}}
-function view(g){v1.setAttribute("aria-pressed",!g);v2.setAttribute("aria-pressed",g);document.getElementById("rd").classList.toggle("h",g);gm.classList.toggle("h",!g);if(g)start()}
-v1.onclick=()=>view(false);v2.onclick=()=>view(true);C.addEventListener("click",()=>{if(!gm.classList.contains("h"))start()});
-</script></body></html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字義點讀已移到文法補給站</title>
+<meta http-equiv="refresh" content="0; url=wenfa.html#zy">
+<link rel="canonical" href="wenfa.html">
+</head>
+<body>
+<p>字義點讀已併入<a href="wenfa.html#zy">高中國文文法補給站</a>，正在為你轉到新頁面。</p>
+</body>
+</html>
