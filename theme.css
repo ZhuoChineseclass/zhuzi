@@ -1,0 +1,33 @@
+/* 國文補給站共用樣式：配色與字型。
+   要調整全站顏色，改下面的變數即可（文法補給站 wenfa.html 另有一份相同的變數，請一起改）。 */
+@import url("fonts/genwanmin.css");
+
+:root {
+  color-scheme: light;
+  --bg: #e8ecef;      /* 頁面底色 */
+  --card: #f5f7f8;    /* 米白：卡片、內文底色 */
+  --ink: #2f3d47;     /* 內文 */
+  --sub: #56707f;     /* 次要文字 */
+  --blue: #7d97a8;    /* 莫蘭迪藍：框線 */
+  --mist: #d3dee4;    /* 淺藍：分隔線、標示底色 */
+  --deep: #4f6b7d;    /* 深藍：標題、按鈕 */
+  --on: #ffffff;      /* 深藍底上的文字 */
+  /* 有特定意義的顏色（對錯、類別），降低彩度以配合主色 */
+  --good: #47684f; --good-bg: #dfe9e1;
+  --bad: #944b47;  --bad-bg: #f0e0de;
+  --amber: #7d602f; --violet: #6c5a80; --teal: #3a6b6e;
+  --font: "GenWanMin Web", "GenWanMin2 TW", "GenWanMin TW", "源雲明體", serif;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1f272d; --card: #28333a; --ink: #dde5e9; --sub: #a8bcc8;
+    --blue: #7d97a8; --mist: #3a4a55; --deep: #a9c1cf; --on: #1f272d;
+    --good: #a3c7ab; --good-bg: #2b3f33;
+    --bad: #e0aaa5;  --bad-bg: #472f2f;
+    --amber: #d6bb88; --violet: #c3b0d8; --teal: #93c4c6;
+  }
+}
+@media print { :root { --bg: #ffffff; --card: #ffffff; } }
+/* 字重：內文 400、次標題與按鈕 500、標題 600 */
+body, button, input, select, textarea { font-family: var(--font); }

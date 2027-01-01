@@ -3,63 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>國文補給站｜高中國文學習資源</title>
+<title>國文補給站 —— 高中國文學習資源</title>
 <meta name="description" content="給高中生的國文學習資源，依主題分類。">
+<link rel="stylesheet" href="theme.css">
 <style>
-  :root {
-    --band: #1e3a5f; --band-text: #ffffff; --band-soft: #c9d6e6;
-    --page: #ffffff; --text: #1e293b; --soft: #526074; --rule: #cbd5e1;
-    --link: #1e3a5f; --hover: #f1f5f9; --notice: #9a3412;
-    --serif: 'GenWanMin TW', '源雲明體', 'Songti TC', 'Noto Serif TC', 'Noto Serif CJK TC', 'Microsoft JhengHei', serif;
-    --sans: 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', sans-serif;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --band: #172c48; --page: #12181f; --text: #e5eaf0; --soft: #a3b0c0;
-      --rule: #364352; --link: #a9c8ee; --hover: #1b242e; --notice: #f5b183;
-    }
-  }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: var(--page); color: var(--text);
-    font-family: var(--sans); font-size: 1rem; line-height: 1.75;
+    margin: 0; background: var(--card); color: var(--ink);
+    font-family: var(--font); font-size: 1rem; line-height: 1.75;
   }
 
   /* 站名：手機橫排在上，電腦直排在左 */
-  .masthead { background: var(--band); color: var(--band-text); padding: 2rem 1.25rem 1.75rem; }
+  .masthead { background: var(--deep); color: var(--on); padding: 2rem 1.25rem 1.75rem; }
   .masthead h1 {
-    margin: 0; font-family: var(--serif); font-size: 2.25rem;
-    font-weight: 700; line-height: 1.3; letter-spacing: .12em;
+    margin: 0; font-size: 1rem; font-weight: 400; line-height: 1.5;
   }
-  .masthead p { margin: .25rem 0 0; color: var(--band-soft); }
+  .masthead h1 span { display: inline-block; }
+  .masthead .name { display: block; font-size: 2.25rem; font-weight: 600; line-height: 1.3; letter-spacing: .12em; }
+  .masthead .tagline i { font-style: normal; }
+  .masthead .tagline { margin-top: .25rem; font-size: 1.0625rem; font-weight: 500; }
 
   main { padding: 2rem 1.25rem 4rem; }
   .topic + .topic { margin-top: 3rem; }
   .topic h2 {
-    margin: 0; padding-bottom: .5rem; border-bottom: 2px solid var(--link);
-    color: var(--link); font-family: var(--serif); font-size: 1.375rem; line-height: 1.4;
+    margin: 0; padding-bottom: .5rem; border-bottom: 2px solid var(--blue);
+    color: var(--deep); font-size: 1.375rem; font-weight: 600; line-height: 1.4;
   }
   .topic ul { list-style: none; margin: 0; padding: 0; }
-  .topic li { border-bottom: 1px solid var(--rule); }
+  .topic li { border-bottom: 1px solid var(--mist); }
   .item { display: block; padding: 1.25rem .75rem; margin: 0 -.75rem; color: inherit; text-decoration: none; }
-  .item:hover { background: var(--hover); }
-  .item:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
+  .item:hover { background: var(--bg); }
+  .item:focus-visible { outline: 3px solid var(--deep); outline-offset: -3px; }
   .item strong {
-    display: block; color: var(--link); font-size: 1.1875rem; line-height: 1.5;
+    display: block; color: var(--deep); font-size: 1.1875rem; font-weight: 500; line-height: 1.5;
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
   }
   .item span { display: block; margin-top: .375rem; }
-  .item em { display: block; margin-top: .375rem; color: var(--notice); font-style: normal; font-weight: 700; font-size: .9375rem; }
-  .item small { display: block; margin-top: .375rem; color: var(--soft); font-size: .875rem; }
+  .item em { display: block; margin-top: .375rem; color: var(--bad); font-style: normal; font-weight: 500; font-size: .9375rem; }
+  .item small { display: block; margin-top: .375rem; color: var(--sub); font-size: .875rem; }
 
   @media (min-width: 800px) {
     body { display: flex; min-height: 100vh; }
     .masthead { flex: none; width: 13rem; padding: 4rem 0; }
     .masthead-inner { position: sticky; top: 4rem; text-align: center; }
-    /* 一行一字排成直書，不依賴字型的直排資料 */
-    .masthead h1 { width: 1em; margin: 0 auto; font-size: 3.25rem; line-height: 1.25; letter-spacing: 0; word-break: break-all; }
-    .masthead p { margin-top: 1.25rem; }
+    .masthead h1 { display: inline-flex; flex-direction: column; align-items: center; writing-mode: vertical-rl; }
+    .masthead .name { font-size: 3.25rem; line-height: 1.25; letter-spacing: 0; }
+    .masthead .tagline { margin: 0 .5rem 0 0; font-size: 1.1875rem; letter-spacing: .1em; }
+    .masthead .tagline i { letter-spacing: 0; margin-bottom: .5em; }
     main { flex: 1; max-width: 52rem; padding: 4rem 4rem 5rem; }
   }
 </style>
@@ -68,8 +58,7 @@
 
 <header class="masthead">
   <div class="masthead-inner">
-    <h1>國文補給站</h1>
-    <p>高中國文學習資源</p>
+    <h1><span class="name">國文補給站</span> <span class="tagline"><i>——</i> 高中國文學習資源</span></h1>
   </div>
 </header>
 
@@ -84,6 +73,10 @@
   ▍如何新增主題
   複製一整段 <section class="topic"> … </section>，貼在它的下方，再改主題名稱。
   沒有教材的主題請先不要放，學生才不會點進空的分類。
+
+  ▍字型與顏色
+  字型和全站配色都在 theme.css。自製的新頁面只要在 <head> 加上
+  <link rel="stylesheet" href="theme.css"> 就會套用。
 
   ▍待確認
   「先秦諸子」「古文閱讀」「文言寫作」「教師工具」這四個主題名稱是依現有教材暫訂的，可直接修改。
