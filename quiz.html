@@ -59,7 +59,7 @@
   <header><h1>先秦諸子自我測驗</h1></header>
   <div id="app"></div>
   <noscript><p>這份測驗需要開啟瀏覽器的 JavaScript 才能作答。</p></noscript>
-  <footer><a href="zhuzi-table.html">先秦諸子核心概念統整表</a>　<a href="index.html">回到首頁</a>
+  <footer><a href="zhuzi-table.html">先秦諸子講義（附錄：核心概念統整表）</a>　<a href="index.html">回到首頁</a>
     <p class="credit">先秦諸子自我測驗｜新北市立板橋高級中學 國文科 卓冠廷 編授</p></footer>
 </main>
 
@@ -190,7 +190,7 @@ function start(items) { round = items; at = 0; results = []; question(); }
 function home() {
   show([el('section', { class: 'card' }, [
     el('p', {}, '讀一句引文，判斷它屬於儒、道、墨、法哪一家，或選出正確的意思。每題作答後會立刻看到答案、出處與解說。'),
-    el('p', {}, '一回 10 題，題目隨機抽選，可以反覆練習。'),
+    el('p', {}, '一回 10 題，題目隨機抽選，可以反\u2060覆\u2060練\u2060習。'),
     el('div', { class: 'actions' }, [
       el('button', { type: 'button', class: 'primary', onclick: function () { start(pickRound()); } }, '開始 10 題測驗'),
       el('button', { type: 'button', onclick: function () { start(shuffle(BANK)); } }, '練習全部 ' + BANK.length + ' 題')
