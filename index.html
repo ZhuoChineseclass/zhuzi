@@ -574,10 +574,16 @@
     /* .fitting 是列印前量測版面的狀態，此時必須顯示完整內容 */
     html:not(.fitting) .zf-hide { display: none !important; }
     html:not(.fitting) .zf-on .page { min-height: 0; }
+    html:not(.fitting) .zf-none::after { content: "（此概念未收錄）"; color: #64748b; }
+  }
+  @media screen and (min-width: 768px) {
     html:not(.fitting) .zf-on .col-concept { width: 5.5em; }
     html:not(.fitting) .zf-on .col-school { width: auto; }
     html:not(.fitting) .zf-on .page-content > table { min-width: var(--zf-min, 860px); }
-    html:not(.fitting) .zf-none::after { content: "（此概念未收錄）"; color: #64748b; }
+  }
+  @media screen and (max-width: 767px) {
+    /* 手機直排版面的概念標題若固定在頂端，要停在查找列下方 */
+    html:not(.fitting) .page tbody .col-concept { top: var(--zf-h, 0px); }
   }
   #zf { position: sticky; top: 0; z-index: 10; max-width: 353mm; margin: 0 auto 12px; padding: 8px 16px;
         background: #fff; color: #1e293b; border: 1px solid #cbd5e1; border-top: 3px solid #1e3a5f; font-size: 16px; line-height: 1.5; }
@@ -595,7 +601,7 @@
   .zf-group { display: flex; gap: 10px; margin-top: 8px; }
   .zf-label { flex: none; width: 2.5em; padding-top: 5px; font-weight: 700; color: #1e3a5f; }
   .zf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  @media (max-width: 600px) {
+  @media (max-width: 767px) {
     #zf { padding: 8px 10px; }
     #zf button { min-height: 42px; }
     .zf-panel { max-height: 65vh; overflow-y: auto; }
@@ -717,7 +723,10 @@
   }
 
   root.before(bar);
-  setOpen(window.innerWidth > 600);
+  setOpen(window.innerWidth > 767);
+  if (window.ResizeObserver) new ResizeObserver(function () {
+    document.documentElement.style.setProperty('--zf-h', bar.offsetHeight + 'px');
+  }).observe(bar);
   apply(false);
 })();
 </script>
