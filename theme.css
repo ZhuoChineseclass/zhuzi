@@ -4,14 +4,16 @@
 
 :root {
   color-scheme: light;
-  --bg: #e8ecef;      /* 頁面底色 */
-  --card: #f5f7f8;    /* 米白：卡片、內文底色 */
+  --bg: #f3efe6;      /* 米白：頁面底色 */
+  --card: #fbf9f4;    /* 淺米白：卡片、內文底色 */
   --ink: #2f3d47;     /* 內文 */
   --sub: #56707f;     /* 次要文字 */
   --blue: #7d97a8;    /* 莫蘭迪藍：框線 */
   --mist: #d3dee4;    /* 淺藍：分隔線、標示底色 */
   --deep: #4f6b7d;    /* 深藍：標題、按鈕 */
   --on: #ffffff;      /* 深藍底上的文字 */
+  --band: #4f6b7d;    /* 頁首色塊 */
+  --band-on: #ffffff; --band-sub: #dbe5ea;
   /* 有特定意義的顏色（對錯、類別），降低彩度以配合主色 */
   --good: #47684f; --good-bg: #dfe9e1;
   --bad: #944b47;  --bad-bg: #f0e0de;
@@ -23,6 +25,7 @@
     color-scheme: dark;
     --bg: #1f272d; --card: #28333a; --ink: #dde5e9; --sub: #a8bcc8;
     --blue: #7d97a8; --mist: #3a4a55; --deep: #a9c1cf; --on: #1f272d;
+    --band: #3a4a55; --band-on: #f3f6f7; --band-sub: #c3d1d9;
     --good: #a3c7ab; --good-bg: #2b3f33;
     --bad: #e0aaa5;  --bad-bg: #472f2f;
     --amber: #d6bb88; --violet: #c3b0d8; --teal: #93c4c6;
