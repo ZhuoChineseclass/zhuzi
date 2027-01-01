@@ -9,12 +9,12 @@
 <style>
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: var(--card); color: var(--ink);
+    margin: 0; background: var(--bg); color: var(--ink);
     font-family: var(--font); font-size: 1rem; line-height: 1.75;
   }
 
   /* 站名：手機橫排在上，電腦直排在左 */
-  .masthead { background: var(--deep); color: var(--on); padding: 2rem 1.25rem 1.75rem; }
+  .masthead { background: var(--band); color: var(--band-on); padding: 2rem 1.25rem 1.75rem; }
   .masthead h1 {
     margin: 0; font-size: 1rem; font-weight: 400; line-height: 1.5;
   }
@@ -26,13 +26,13 @@
   main { padding: 2rem 1.25rem 4rem; }
   .topic + .topic { margin-top: 3rem; }
   .topic h2 {
-    margin: 0; padding-bottom: .5rem; border-bottom: 2px solid var(--blue);
+    margin: 0; padding: .375rem .75rem; background: var(--mist); border-left: 5px solid var(--blue);
     color: var(--deep); font-size: 1.375rem; font-weight: 600; line-height: 1.4;
   }
-  .topic ul { list-style: none; margin: 0; padding: 0; }
+  .topic ul { list-style: none; margin: 0; padding: 0 .75rem; }
   .topic li { border-bottom: 1px solid var(--mist); }
   .item { display: block; padding: 1.25rem .75rem; margin: 0 -.75rem; color: inherit; text-decoration: none; }
-  .item:hover { background: var(--bg); }
+  .item:hover { background: var(--card); }
   .item:focus-visible { outline: 3px solid var(--deep); outline-offset: -3px; }
   .item strong {
     display: block; color: var(--deep); font-size: 1.1875rem; font-weight: 500; line-height: 1.5;
