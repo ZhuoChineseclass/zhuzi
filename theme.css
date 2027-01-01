@@ -32,5 +32,7 @@
   }
 }
 @media print { :root { --bg: #ffffff; --card: #ffffff; } }
+/* 頁尾署名 */
+.credit { margin: 40px 0 0; padding: 12px 0; border-top: 1px solid var(--mist); color: var(--sub); font-size: 14px; line-height: 1.7; text-align: center; text-wrap: balance; }
 /* 字重：內文 400、次標題與按鈕 500、標題 600 */
 body, button, input, select, textarea { font-family: var(--font); }
