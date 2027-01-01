@@ -4,21 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>先秦諸子自我測驗</title>
+<link rel="stylesheet" href="theme.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
-  :root {
-    --ink: #1e293b; --navy: #1e3a5f; --muted: #52617a; --line: #cbd5e1;
-    --bg: #f1f5f9; --card: #ffffff; --good: #166534; --good-bg: #ecfdf3; --bad: #b91c1c; --bad-bg: #fef2f2;
-  }
+  :root { --navy: var(--deep); --muted: var(--sub); --line: var(--mist); }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font-family: 'GenWanMin TW', 'GenWanMin', '源雲明體', 'Noto Serif TC', 'PMingLiU', serif;
+    font-family: var(--font);
     font-size: 17px; line-height: 1.75; line-break: strict;
   }
   main { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
   header { border-bottom: 2px solid var(--navy); margin-bottom: 20px; padding-bottom: 8px; }
-  h1 { margin: 0; font-size: 1.5rem; color: var(--navy); letter-spacing: 2px; }
-  h2 { font-size: 1.15rem; color: var(--navy); margin: 0 0 8px; }
+  h1 { margin: 0; font-weight: 600; font-size: 1.5rem; color: var(--navy); letter-spacing: 2px; }
+  h2 { font-size: 1.15rem; font-weight: 600; color: var(--navy); margin: 0 0 8px; }
   h2:focus { outline: none; }
   a { color: var(--navy); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 20px; }
@@ -28,20 +26,20 @@
   .options { display: grid; gap: 10px; }
   .options.schools { grid-template-columns: 1fr 1fr; }
   button {
-    font: inherit; color: var(--ink); background: #fff; border: 1px solid #94a3b8; border-radius: 6px;
+    font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--blue); border-radius: 6px;
     padding: 10px 14px; min-height: 48px; cursor: pointer; text-align: left;
   }
   .schools button { text-align: center; }
-  button:hover:enabled { border-color: var(--navy); background: #f8fafc; }
-  button:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+  button:hover:enabled { border-color: var(--navy); background: var(--bg); }
+  button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
   button:disabled { cursor: default; color: var(--muted); }
-  button.right { border: 2px solid var(--good); background: var(--good-bg); color: var(--good); font-weight: 700; }
+  button.right { border: 2px solid var(--good); background: var(--good-bg); color: var(--good); font-weight: 500; }
   button.wrong { border: 2px solid var(--bad); background: var(--bad-bg); color: var(--bad); }
-  button.primary { background: var(--navy); border-color: var(--navy); color: #fff; text-align: center; }
-  button.primary:hover:enabled { background: #16304f; }
+  button.primary { font-weight: 500; background: var(--navy); border-color: var(--navy); color: var(--on); text-align: center; }
+  button.primary:hover:enabled { background: var(--sub); }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
   .feedback { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .verdict { font-weight: 700; }
+  .verdict { font-weight: 600; }
   .verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
   .src { color: var(--muted); }
   table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; }
