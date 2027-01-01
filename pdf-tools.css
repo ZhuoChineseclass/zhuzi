@@ -1,0 +1,46 @@
+/* 兩項 PDF 教師工具共用的版面樣式（blank-paper.html、merge-pages.html） */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.75; line-break: strict; text-wrap: pretty; }
+main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+.top { background: var(--band); color: var(--band-on); padding: 14px 18px; border-radius: 6px; }
+.top h1 { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.5; letter-spacing: .06em; }
+.top p { margin: 2px 0 0; color: var(--band-sub); }
+h2 { margin: 0 0 8px; color: var(--deep); font-size: 1.1875rem; font-weight: 600; line-height: 1.5; }
+h3 { margin: 0; font-size: 1rem; font-weight: 500; color: var(--deep); overflow-wrap: anywhere; }
+a { color: var(--deep); }
+.nb { display: inline-block; }
+.card { margin-top: 16px; padding: 18px; background: var(--card); border: 1px solid var(--mist); border-radius: 6px; }
+.card p { margin: 0 0 8px; }
+.card > :last-child { margin-bottom: 0; }
+.note { color: var(--sub); font-size: .9375rem; }
+.notes { margin: 0; padding-left: 1.25em; }
+.notes li + li { margin-top: 4px; }
+.drop { display: block; padding: 26px 16px; border: 2px dashed var(--blue); border-radius: 6px; text-align: center; cursor: pointer; }
+.drop:hover, .drop.over { background: var(--bg); border-color: var(--deep); }
+.drop:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+.drop b { display: block; font-weight: 500; font-size: 1.125rem; color: var(--deep); }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+button, select, input[type=number] {
+  font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--blue); border-radius: 6px;
+  min-height: 44px; padding: 6px 14px;
+}
+button { cursor: pointer; white-space: nowrap; }
+button:hover:enabled { border-color: var(--deep); background: var(--bg); }
+button:disabled { opacity: .5; cursor: default; }
+button[aria-pressed=true] { background: var(--mist); border-color: var(--deep); font-weight: 500; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+button.primary { background: var(--deep); border-color: var(--deep); color: var(--on); font-weight: 500; }
+button.primary:hover:enabled { background: var(--sub); }
+input[type=number] { width: 6em; }
+input[type=checkbox] { width: 1.2em; height: 1.2em; margin: 0; accent-color: var(--deep); }
+input[type=range] { width: 100%; min-height: 32px; margin: 0; accent-color: var(--deep); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px 20px; }
+.field > span { display: block; color: var(--sub); font-size: .9375rem; }
+.field select { width: 100%; }
+.check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.status { white-space: pre-line; min-height: 1.75em; color: var(--sub); }
+.status.bad, .warn { color: var(--bad); }
+footer { margin-top: 24px; }
+@media (max-width: 480px) { .top h1 { font-size: 1.3125rem; letter-spacing: 0; } .card { padding: 14px; } }

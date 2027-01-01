@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 只允許連到本站，瀏覽器會擋下任何對外傳送 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; form-action 'none'">
+<title>手寫考卷轉空白卷</title>
+<meta name="description" content="清除掃描考卷上的彩色筆跡，輸出空白卷 PDF。檔案只在瀏覽器內處理。">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="pdf-tools.css">
+<style>
+  .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px 28px; }
+  .sliders .field > span { display: flex; justify-content: space-between; color: var(--ink); font-size: 1rem; }
+  .sliders p { margin: 0; }
+  .work { display: grid; gap: 16px; }
+  .thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 4px; margin: 0; list-style: none; }
+  .thumbs button { display: block; padding: 4px; min-height: 0; }
+  .thumbs canvas { display: block; height: 96px; width: auto; max-width: 130px; object-fit: contain; background: #fff; }
+  .thumbs .off canvas { opacity: .3; }
+  .thumbs .off small { text-decoration: line-through; color: var(--sub); }
+  .thumbs small { display: block; font-size: .875rem; line-height: 1.5; }
+  .stage { position: relative; margin-top: 10px; overflow: auto; max-height: 85vh; background: var(--mist); border: 1px solid var(--blue); }
+  .stage canvas { display: block; width: 100%; height: auto; background: #fff; }
+  .stage.draw canvas { touch-action: none; cursor: crosshair; }
+  .stage.big canvas { width: 200%; }
+  #boxmark { position: absolute; border: 2px solid var(--bad); background: rgba(148, 75, 71, .15); pointer-events: none; }
+  .tools { margin-top: 8px; }
+  .tools label { display: flex; align-items: center; gap: 8px; flex: 0 1 220px; white-space: nowrap; }
+  @media (min-width: 900px) {
+    .work { grid-template-columns: 150px minmax(0, 1fr); align-items: start; }
+    .thumbs { flex-direction: column; max-height: 90vh; overflow: auto; }
+    .thumbs button { width: 100%; }
+    .thumbs canvas { margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>手寫考卷轉空白卷</h1>
+    <p>清除掃描考卷上的筆跡，輸出空白卷 PDF。</p>
+  </header>
+
+  <section class="card">
+    <label class="drop" id="drop">
+      <input type="file" accept="application/pdf,.pdf">
+      <b>選擇掃描的 PDF，或拖曳到這裡</b>
+      <span class="note">請用彩色掃描，才分得出紅筆與印刷字</span>
+    </label>
+    <p class="note" style="margin-top:12px">檔案只在你的瀏覽器裡處理，不會上傳到任何伺服器。關閉網頁後就不會留存。</p>
+    <p class="status" id="status" role="status" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2>能清到什麼程度</h2>
+    <ul class="notes">
+      <li><b>紅筆、藍筆等彩色筆跡：</b>多半能自動清除。壓在印刷字上的部分也會清掉，字通常能保留，但邊緣可能略有缺損。</li>
+      <li><b>鉛筆與黑筆：</b>無法可靠地自動清除。它們的深淺和印刷字很接近，程式分不開。可試著調高「清除淡色筆跡」，其餘用橡皮擦手動擦掉。</li>
+      <li><b>壓在字上的鉛筆刪除線：</b>擦掉時會連字一起擦掉。這類筆跡很多時，建議改用原始電子檔，或重新打字排版。</li>
+      <li><b>彩色印刷的圖表：</b>會被當成筆跡清除，可用「還原原稿」塗回來。</li>
+    </ul>
+  </section>
+
+  <div id="editor" hidden>
+    <section class="card">
+      <h2>自動清除</h2>
+      <div class="sliders">
+        <label class="field"><span>清除彩色筆跡 <output id="colorOut"></output></span>
+          <input type="range" id="color" min="0" max="100" step="5" value="60">
+          <p class="note">有殘留就調高，印刷字缺損就調低。</p></label>
+        <label class="field"><span>清除淡色筆跡（鉛筆） <output id="paleOut"></output></span>
+          <input type="range" id="pale" min="0" max="100" step="5" value="0">
+          <p class="note">預設關閉。調太高會連印刷字一起變淡或消失。</p></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>逐頁檢查</h2>
+      <div class="work">
+        <ol class="thumbs" id="thumbs"></ol>
+        <div>
+          <div class="row">
+            <h3 id="pageName"></h3>
+            <button id="keep"></button>
+            <button id="up">往前移</button>
+            <button id="down">往後移</button>
+            <button id="turn">旋轉</button>
+          </div>
+          <div class="row tools">
+            <button data-tool="" aria-pressed="true">瀏覽</button>
+            <button data-tool="erase" aria-pressed="false">橡皮擦</button>
+            <button data-tool="box" aria-pressed="false">框選清除</button>
+            <button data-tool="restore" aria-pressed="false">還原原稿</button>
+            <button id="undo">復原一步</button>
+            <label>筆刷大小 <input type="range" id="brush" min="2" max="40" value="12"></label>
+          </div>
+          <div class="row tools">
+            <button id="compare" aria-pressed="false">對照原稿</button>
+            <button id="zoom" aria-pressed="false">放大檢視</button>
+          </div>
+          <div class="stage" id="stage"><canvas id="view"></canvas><div id="boxmark" hidden></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>輸出空白卷</h2>
+      <p id="summary"></p>
+      <div class="row">
+        <button class="primary" id="save">製作並下載 PDF</button>
+        <span class="status" id="progress" role="status"></span>
+      </div>
+      <p class="note" style="margin-top:8px">輸出的是影像，文字無法選取或搜尋。印製前請逐頁核對，確認題目沒有缺字。</p>
+      <p class="note">需要併頁或加頁碼，可接著使用<a class="nb" href="merge-pages.html">試卷併頁與頁碼</a>。</p>
+    </section>
+  </div>
+
+  <footer>
+    <a href="index.html">回到首頁</a>
+    <p class="credit">手寫考卷轉空白卷｜<span class="nb">新北市立板橋高級中學</span> <span class="nb">國文科 卓冠廷 編授</span></p>
+  </footer>
+</main>
+
+<script src="vendor/pdf-lib.min.js"></script>
+<script type="module">
+import { $, openPdf, explain, renderPage, inkBox, toBlob, download, onFiles, later } from './pdf-tools.js';
+
+const DPI = 200;
+let doc, name = '', pages = [], now = null, tool = '', shot = null, clean = null, comparing = false, run = 0, busy = false;
+
+function say(text, bad) {
+  $('status').hidden = !text; $('status').textContent = text; $('status').classList.toggle('bad', !!bad);
+}
+
+/* ── 清除筆跡 ──────────────────────────────
+   1. 估計紙張底色，把發黃或偏灰的底變白。
+   2. 顏色夠鮮明的像素視為彩色筆跡；太細的彩色邊緣（掃描色差）不算。
+   3. 淡色清除：保留夠深的像素與緊鄰的邊緣，其餘變白。 */
+function strip(img, color, pale, dpi, flat) {
+  const { width: w, height: h, data: d } = img, n = w * h;
+  const lum = new Uint8Array(n), chroma = new Uint8Array(n), high = new Uint8Array(n);
+  for (let i = 0, j = 0; i < n; i++, j += 4) {
+    const r = d[j], g = d[j + 1], b = d[j + 2];
+    const hi = r > g ? (r > b ? r : b) : (g > b ? g : b), lo = r < g ? (r < b ? r : b) : (g < b ? g : b);
+    high[i] = hi; chroma[i] = hi - lo; lum[i] = (r * 77 + g * 150 + b * 29) >> 8;
+  }
+  /* 底色：全頁與每個小方格各取偏亮的值 */
+  const bright = (x0, y0, x1, y1, step) => {
+    const hist = new Uint32Array(256); let c = 0;
+    for (let y = y0; y < y1; y += step) for (let x = x0; x < x1; x += step) { hist[lum[y * w + x]]++; c++; }
+    let left = c * .15, v = 255;
+    while (v > 0 && (left -= hist[v]) > 0) v--;
+    return v;
+  };
+  const page = Math.max(120, bright(0, 0, w, h, 3)), cell = Math.round(dpi * .4);
+  const gw = Math.ceil(w / cell), gh = Math.ceil(h / cell), grid = new Float32Array(gw * gh);
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++)
+    grid[y * gw + x] = Math.max(page * .82, bright(x * cell, y * cell, Math.min(w, (x + 1) * cell), Math.min(h, (y + 1) * cell), 2));
+
+  /* 紙張本身的顏色，還原彩色圖表時用來校正偏黃 */
+  let pr = 0, pg = 0, pb = 0, pc = 1e-6;
+  for (let i = 0; i < n; i += 7) if (lum[i] >= page * .95) { pr += d[i * 4]; pg += d[i * 4 + 1]; pb += d[i * 4 + 2]; pc++; }
+  const tint = pc < 1 ? [1, 1, 1] : [pr, pg, pb].map(v => page / (v / pc));
+
+  const gray = new Uint8Array(n);
+  for (let y = 0, i = 0; y < h; y++) {
+    const fy = Math.min(gh - 1, Math.max(0, y / cell - .5)), y0 = fy | 0, y1 = Math.min(gh - 1, y0 + 1), ty = fy - y0;
+    for (let x = 0; x < w; x++, i++) {
+      const fx = Math.min(gw - 1, Math.max(0, x / cell - .5)), x0 = fx | 0, x1 = Math.min(gw - 1, x0 + 1), tx = fx - x0;
+      const bg = (grid[y0 * gw + x0] * (1 - tx) + grid[y0 * gw + x1] * tx) * (1 - ty) + (grid[y1 * gw + x0] * (1 - tx) + grid[y1 * gw + x1] * tx) * ty;
+      const v = (lum[i] / bg * 255 - 15) * 255 / 215;
+      gray[i] = v < 0 ? 0 : v > 255 ? 255 : v;
+      if (flat) for (let c = 0, j = i * 4; c < 3; c++) flat[j + c] = (d[j + c] * tint[c] / bg * 255 - 15) * 255 / 215;
+    }
+  }
+
+  const reach = Math.max(1, Math.round(dpi / 100));
+  if (color > 0) {
+    const limit = 85 - .7 * color, soft = Math.max(10, limit * .4);
+    const pen = new Uint8Array(n);
+    for (let i = 0; i < n; i++) pen[i] = chroma[i] > limit && high[i] > 85 ? 1 : 0;
+    const core = spread(pen, w, h, 1, 5), zone = spread(core, w, h, reach + 1, 1);
+    for (let i = 0; i < n; i++) if (zone[i] && (pen[i] || (chroma[i] > soft && high[i] > 85))) gray[i] = 255;
+  }
+  if (pale > 0) {
+    const limit = 235 - 1.9 * pale, ink = new Uint8Array(n);
+    for (let i = 0; i < n; i++) ink[i] = gray[i] < limit ? 1 : 0;
+    const near = spread(ink, w, h, 1, 1);
+    for (let i = 0; i < n; i++) if (!near[i]) gray[i] = 255;
+  }
+  for (let i = 0, j = 0; i < n; i++, j += 4) { d[j] = d[j + 1] = d[j + 2] = gray[i]; d[j + 3] = 255; }
+  return img;
+}
+
+/* 以 r 為半徑的方框內，標記數達到 need 就標記 */
+function spread(src, w, h, r, need) {
+  const mid = new Uint8Array(w * h), out = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    let s = 0; const o = y * w;
+    for (let x = 0; x < r && x < w; x++) s += src[o + x];
+    for (let x = 0; x < w; x++) { if (x + r < w) s += src[o + x + r]; mid[o + x] = s; if (x - r >= 0) s -= src[o + x - r]; }
+  }
+  const col = new Uint16Array(w);
+  for (let y = 0; y < r && y < h; y++) for (let x = 0; x < w; x++) col[x] += mid[y * w + x];
+  for (let y = 0; y < h; y++) for (let x = 0, o = y * w; x < w; x++) {
+    if (y + r < h) col[x] += mid[(y + r) * w + x];
+    out[o + x] = col[x] >= need ? 1 : 0;
+    if (y - r >= 0) col[x] -= mid[(y - r) * w + x];
+  }
+  return out;
+}
+
+/* 傳回清除後的影像；source.flat 是只把紙底變白、保留顏色的版本，供「還原原稿」使用 */
+function auto(source) {
+  const { width, height } = source.canvas;
+  const make = img => { const c = document.createElement('canvas'); c.width = width; c.height = height; c.getContext('2d').putImageData(img, 0, 0); return c; };
+  const img = source.ctx.getImageData(0, 0, width, height);
+  const flat = source.flat ? null : new ImageData(width, height);
+  if (flat) flat.data.fill(255);
+  const c = make(strip(img, +$('color').value, +$('pale').value, source.scale * 72, flat?.data));
+  if (flat) source.flat = make(flat);
+  return c;
+}
+
+/* 手動擦除與還原。座標以頁寬、頁高的比例記錄 */
+function paint(ctx, mark, original) {
+  const { width: w, height: h } = ctx.canvas;
+  ctx.fillStyle = ctx.strokeStyle = mark.type === 'restore' ? ctx.createPattern(original, 'no-repeat') : '#fff';
+  if (mark.type === 'box') {
+    const [[ax, ay], [bx, by]] = mark.at;
+    ctx.fillRect(Math.min(ax, bx) * w, Math.min(ay, by) * h, Math.abs(ax - bx) * w, Math.abs(ay - by) * h);
+    return;
+  }
+  ctx.lineWidth = mark.size * Math.max(w, h); ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.beginPath();
+  mark.at.forEach(([x, y], i) => i ? ctx.lineTo(x * w, y * h) : ctx.moveTo(x * w, y * h));
+  if (mark.at.length === 1) ctx.lineTo(mark.at[0][0] * w + .01, mark.at[0][1] * h);
+  ctx.stroke();
+}
+
+function draw() {
+  if (!shot || !clean) return;
+  const view = $('view');
+  view.width = clean.width; view.height = clean.height;
+  const ctx = view.getContext('2d');
+  ctx.drawImage(comparing ? shot.canvas : clean, 0, 0);
+  if (!comparing) for (const m of now.marks) paint(ctx, m, shot.flat);
+  $('undo').disabled = !now.marks.length;
+}
+
+/* ── 頁面清單 ── */
+function list() {
+  $('thumbs').replaceChildren(...pages.map((p, i) => {
+    const li = document.createElement('li'), b = document.createElement('button'), s = document.createElement('small');
+    s.textContent = `第 ${i + 1} 頁` + (p.keep ? '' : p.blank ? '（空白）' : '（刪除）');
+    b.className = p.keep ? '' : 'off';
+    b.setAttribute('aria-pressed', p === now);
+    b.append(p.thumb, s);
+    b.onclick = () => open(p);
+    li.append(b); return li;
+  }));
+  const i = pages.indexOf(now), kept = pages.filter(p => p.keep).length;
+  $('pageName').textContent = `第 ${i + 1} 頁`;
+  $('keep').textContent = now.keep ? '刪除此頁' : '恢復此頁';
+  $('up').disabled = i === 0; $('down').disabled = i === pages.length - 1;
+  $('summary').textContent = `掃描檔共 ${pages.length} 頁，將輸出 ${kept} 頁。` + (pages.some(p => p.blank && !p.keep) ? '空白頁已自動略過。' : '');
+  $('save').disabled = !kept || busy;
+}
+
+async function open(p) {
+  const mine = ++run;
+  now = p; list();
+  const next = await renderPage(await doc.getPage(p.n), DPI, p.turn);
+  if (mine !== run) return;
+  shot = next; clean = auto(shot); draw();
+}
+
+async function thumb(p, page) {
+  const t = await renderPage(page, 24, p.turn);
+  p.thumb = t.canvas;
+}
+
+onFiles($('drop'), async ([file]) => {
+  if (busy) return;
+  if (pages.some(p => p.marks.length) && !confirm('換檔後，目前的手動擦除會消失。要繼續嗎？')) return;
+  let next;
+  $('editor').hidden = true; run++;
+  try {
+    say(`正在讀取「${file.name}」…`);
+    next = await openPdf(new Uint8Array(await file.arrayBuffer()));
+    const fresh = [];
+    for (let n = 1; n <= next.numPages; n++) {
+      say(`正在讀取第 ${n} 頁，共 ${next.numPages} 頁…`);
+      const page = await next.getPage(n), p = { n, turn: 0, marks: [] };
+      /* 先把底色變白再判斷，紙張偏黃或有少許髒點也認得出空白頁 */
+      const small = await renderPage(page, 72);
+      const img = small.ctx.getImageData(0, 0, small.canvas.width, small.canvas.height);
+      small.ctx.putImageData(strip(img, 0, 0, 72), 0, 0);
+      p.blank = inkBox(small).dark < 3e-4; p.keep = !p.blank;
+      await thumb(p, page);
+      fresh.push(p);
+    }
+    doc?.loadingTask.destroy();
+    doc = next; pages = fresh; name = file.name;
+    $('editor').hidden = false; $('progress').textContent = '';
+    await open(pages.find(p => p.keep) || pages[0]);
+    say(`已讀取「${file.name}」，共 ${pages.length} 頁。`);
+  } catch (e) {
+    console.error(e); say(explain(e), true);
+    if (next && next !== doc) next.loadingTask.destroy();
+    $('editor').hidden = !pages.length;
+  }
+});
+
+/* ── 操作 ── */
+const redo = later(() => { if (shot) { clean = auto(shot); draw(); } }, 120);
+function labels() {
+  $('colorOut').textContent = +$('color').value ? $('color').value : '關閉';
+  $('paleOut').textContent = +$('pale').value ? $('pale').value : '關閉';
+}
+labels();
+for (const id of ['color', 'pale']) $(id).addEventListener('input', () => { labels(); redo(); });
+
+$('keep').onclick = () => { now.keep = !now.keep; list(); };
+function move(step) {
+  const i = pages.indexOf(now), j = i + step;
+  if (j < 0 || j >= pages.length) return;
+  [pages[i], pages[j]] = [pages[j], pages[i]]; list();
+}
+$('up').onclick = () => move(-1);
+$('down').onclick = () => move(1);
+$('turn').onclick = async () => {
+  const p = now;
+  p.turn = (p.turn + 90) % 360;
+  for (const m of p.marks) m.at = m.at.map(([x, y]) => [1 - y, x]);
+  await thumb(p, await doc.getPage(p.n));
+  await open(now);
+};
+$('undo').onclick = () => { now.marks.pop(); draw(); };
+function compare(on) { comparing = on; $('compare').setAttribute('aria-pressed', on); draw(); }
+$('compare').onclick = () => compare(!comparing);
+$('zoom').onclick = () => $('zoom').setAttribute('aria-pressed', $('stage').classList.toggle('big'));
+for (const b of document.querySelectorAll('[data-tool]')) b.onclick = () => {
+  tool = b.dataset.tool;
+  for (const o of document.querySelectorAll('[data-tool]')) o.setAttribute('aria-pressed', o === b);
+  $('stage').classList.toggle('draw', !!tool);
+  if (tool && comparing) compare(false);
+};
+
+let mark = null;
+const view = $('view');
+const spot = e => { const r = view.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+view.addEventListener('pointerdown', e => {
+  if (!tool || e.button || comparing || !clean || mark) return;
+  view.setPointerCapture(e.pointerId); e.preventDefault();
+  mark = { type: tool, size: +$('brush').value / 1000, at: [spot(e)] };
+  if (tool === 'box') mark.at.push(spot(e)); else paint(view.getContext('2d'), mark, shot.flat);
+});
+view.addEventListener('pointermove', e => {
+  if (!mark) return;
+  if (mark.type !== 'box') {
+    mark.at.push(spot(e));
+    paint(view.getContext('2d'), { ...mark, at: mark.at.slice(-2) }, shot.flat);
+    return;
+  }
+  mark.at[1] = spot(e);
+  const [[ax, ay], [bx, by]] = mark.at, W = view.clientWidth, H = view.clientHeight, s = $('boxmark').style;
+  s.left = Math.min(ax, bx) * W + 'px'; s.top = Math.min(ay, by) * H + 'px';
+  s.width = Math.abs(ax - bx) * W + 'px'; s.height = Math.abs(ay - by) * H + 'px';
+  $('boxmark').hidden = false;
+});
+const finish = keep => () => {
+  if (!mark) return;
+  if (keep) now.marks.push(mark);
+  mark = null; $('boxmark').hidden = true; draw();
+};
+view.addEventListener('pointerup', finish(true));
+view.addEventListener('pointercancel', finish(false));
+
+$('save').onclick = async () => {
+  busy = true; $('save').disabled = true;
+  const progress = $('progress'); progress.classList.remove('bad');
+  try {
+    const out = await PDFLib.PDFDocument.create(), todo = pages.filter(p => p.keep);
+    for (const [i, p] of todo.entries()) {
+      progress.textContent = `正在處理第 ${i + 1} 頁，共 ${todo.length} 頁…`;
+      const source = await renderPage(await doc.getPage(p.n), DPI, p.turn);
+      const c = auto(source), ctx = c.getContext('2d');
+      for (const m of p.marks) paint(ctx, m, source.flat);
+      const jpg = await out.embedJpg(await (await toBlob(c, 'image/jpeg', .85)).arrayBuffer());
+      out.addPage([source.width, source.height]).drawImage(jpg, { x: 0, y: 0, width: source.width, height: source.height });
+      c.width = source.canvas.width = source.flat.width = 0;
+    }
+    download(await out.save(), name.replace(/\.pdf$/i, '') + '_空白卷.pdf');
+    progress.textContent = `完成，共 ${todo.length} 頁。`;
+  } catch (e) { console.error(e); progress.classList.add('bad'); progress.textContent = explain(e); }
+  busy = false; list();
+};
+
+addEventListener('beforeunload', e => { if (pages.some(p => p.marks.length)) e.preventDefault(); });
+</script>
+<noscript><p style="text-align:center">這項工具需要開啟瀏覽器的 JavaScript。</p></noscript>
+</body>
+</html>
