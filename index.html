@@ -567,6 +567,162 @@
 </div></div><footer class="page-footer"><span>先秦諸子核心概念統整表｜新北市立板橋高級中學 國文科 卓冠廷 編授</span><span>Page 4 of 4</span></footer></section>
 </div>
 
+<!-- ===== 查找功能（概念／學派／人物篩選）開始：獨立區塊，可整段搬移；選項由表格自動產生，只影響螢幕顯示，不影響列印 ===== -->
+<style>
+  @media print { #zf { display: none !important; } }
+  @media screen {
+    /* .fitting 是列印前量測版面的狀態，此時必須顯示完整內容 */
+    html:not(.fitting) .zf-hide { display: none !important; }
+    html:not(.fitting) .zf-on .page { min-height: 0; }
+    html:not(.fitting) .zf-on .col-concept { width: 5.5em; }
+    html:not(.fitting) .zf-on .col-school { width: auto; }
+    html:not(.fitting) .zf-on .page-content > table { min-width: var(--zf-min, 860px); }
+    html:not(.fitting) .zf-none::after { content: "（此概念未收錄）"; color: #64748b; }
+  }
+  #zf { position: sticky; top: 0; z-index: 10; max-width: 353mm; margin: 0 auto 12px; padding: 8px 16px;
+        background: #fff; color: #1e293b; border: 1px solid #cbd5e1; border-top: 3px solid #1e3a5f; font-size: 16px; line-height: 1.5; }
+  #zf button { font: inherit; color: #1e3a5f; background: #fff; border: 1px solid #94a3b8; border-radius: 4px;
+        min-height: 36px; padding: 2px 12px; cursor: pointer; touch-action: manipulation; }
+  #zf button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 1px; }
+  #zf button[aria-pressed="true"] { background: #1e3a5f; border-color: #1e3a5f; color: #fff; font-weight: 700; }
+  #zf [hidden] { display: none !important; }
+  .zf-head { display: flex; align-items: center; gap: 10px; }
+  .zf-status { flex: 1; min-width: 0; font-size: 15px; }
+  #zf .zf-clear { border-color: #b91c1c; color: #b91c1c; white-space: nowrap; }
+  #zf .zf-toggle { white-space: nowrap; }
+  .zf-toggle::after { content: " ▾"; }
+  .zf-toggle[aria-expanded="true"]::after { content: " ▴"; }
+  .zf-group { display: flex; gap: 10px; margin-top: 8px; }
+  .zf-label { flex: none; width: 2.5em; padding-top: 5px; font-weight: 700; color: #1e3a5f; }
+  .zf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media (max-width: 600px) {
+    #zf { padding: 8px 10px; }
+    #zf button { min-height: 42px; }
+    .zf-panel { max-height: 65vh; overflow-y: auto; }
+  }
+</style>
+<script>
+(function () {
+  var tables = [].filter.call(document.querySelectorAll('.page table'), function (t) { return t.querySelector('tbody td.col-concept'); });
+  if (!tables.length) return;
+  var root = tables[0].closest('.page').parentNode;
+  var ORDER = ['孔子', '孟子', '荀子', '老子', '莊子', '墨子', '後期墨家', '商鞅', '申不害', '慎到', '韓非', '李斯'];
+  var clean = function (s) { return s.replace(/\s/g, ''); };
+  var schools = [].slice.call(tables[0].tHead.rows[0].cells, 1).map(function (th) { return clean(th.textContent).slice(0, 2); });
+  var concepts = [], people = [], schoolOf = {}, rows = [];
+
+  tables.forEach(function (t) {
+    [].forEach.call(t.tBodies[0].rows, function (tr) {
+      var concept = clean(tr.cells[0].textContent);
+      if (concepts.indexOf(concept) < 0) concepts.push(concept);
+      rows.push({ tr: tr, concept: concept, cells: [].slice.call(tr.cells, 1).map(function (td, i) {
+        return { td: td, entries: [].map.call(td.querySelectorAll('.entry'), function (el) {
+          // 「孔、孟 ：」同時屬於孔子與孟子
+          var names = clean(el.querySelector('.thinker').textContent).replace(/[：:]$/, '').split('、')
+            .map(function (n) { return n.length === 1 ? n + '子' : n; });
+          names.forEach(function (n) { if (people.indexOf(n) < 0) { people.push(n); schoolOf[n] = schools[i]; } });
+          return { el: el, names: names };
+        }) };
+      }) });
+    });
+  });
+  var rank = function (n) { var i = ORDER.indexOf(n); return i < 0 ? ORDER.length : i; };
+  people.sort(function (a, b) { return schools.indexOf(schoolOf[a]) - schools.indexOf(schoolOf[b]) || rank(a) - rank(b); });
+
+  function make(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    if (tag === 'button') el.type = 'button';
+    return el;
+  }
+  var bar = make('div'), head = make('div', 'zf-head'), panel = make('div', 'zf-panel');
+  var toggle = make('button', 'zf-toggle', '篩選'), status = make('div', 'zf-status'), clear = make('button', 'zf-clear', '清除篩選');
+  bar.id = 'zf'; panel.id = 'zf-panel';
+  bar.setAttribute('role', 'search'); bar.setAttribute('aria-label', '統整表查找');
+  status.setAttribute('role', 'status'); toggle.setAttribute('aria-controls', 'zf-panel');
+  head.append(toggle, status, clear); bar.append(head, panel);
+
+  function group(label, values) {
+    var g = { picked: [], chips: {} }, box = make('div', 'zf-group'), chips = make('div', 'zf-chips');
+    box.setAttribute('role', 'group'); box.setAttribute('aria-label', label);
+    values.forEach(function (v) {
+      var b = g.chips[v] = make('button', '', v);
+      b.addEventListener('click', function () {
+        var i = g.picked.indexOf(v);
+        if (i < 0) g.picked.push(v); else g.picked.splice(i, 1);
+        apply(true);
+      });
+      chips.append(b);
+    });
+    box.append(make('div', 'zf-label', label), chips); panel.append(box);
+    g.has = function (v) { return !g.picked.length || g.picked.indexOf(v) >= 0; };
+    g.list = function () { return values.filter(function (v) { return g.picked.indexOf(v) >= 0; }); };
+    g.paint = function () { values.forEach(function (v) { g.chips[v].setAttribute('aria-pressed', g.picked.indexOf(v) >= 0); }); };
+    return g;
+  }
+  var C = group('概念', concepts), S = group('學派', schools), P = group('人物', people);
+
+  function setOpen(open) { panel.hidden = !open; toggle.setAttribute('aria-expanded', open); }
+  toggle.addEventListener('click', function () { setOpen(panel.hidden); });
+  clear.addEventListener('click', function () { C.picked = []; S.picked = []; P.picked = []; apply(true); toggle.focus({ preventScroll: true }); });
+
+  var hide = function (el, on) { el.classList.toggle('zf-hide', on); };
+
+  function apply(scroll) {
+    // 已選學派時，只留下該學派的人物可選
+    P.picked = P.picked.filter(function (n) { return S.has(schoolOf[n]); });
+    people.forEach(function (n) { P.chips[n].hidden = !S.has(schoolOf[n]); });
+    [C, S, P].forEach(function (g) { g.paint(); });
+
+    var active = C.picked.length + S.picked.length + P.picked.length > 0, count = 0;
+    var cols = schools.map(function (s) {
+      return S.picked.length ? S.has(s) : !P.picked.length || P.picked.some(function (n) { return schoolOf[n] === s; });
+    });
+    // 人物只縮小自己所屬的學派：選「道家＋儒家＋孟子」會對照整個道家與孟子
+    var narrowed = schools.map(function (s) { return P.picked.some(function (n) { return schoolOf[n] === s; }); });
+    rows.forEach(function (r) {
+      var shown = 0;
+      r.cells.forEach(function (c, i) {
+        var n = 0;
+        c.entries.forEach(function (e) {
+          var ok = !narrowed[i] || e.names.some(P.has);
+          hide(e.el, !ok);
+          if (ok) n++;
+        });
+        hide(c.td, !cols[i]);
+        c.td.classList.toggle('zf-none', active && cols[i] && !n);
+        if (cols[i]) shown += n;
+      });
+      r.on = C.has(r.concept) && shown > 0;
+      hide(r.tr, !r.on);
+      if (r.on) count += shown;
+    });
+    tables.forEach(function (t) {
+      [].forEach.call(t.tHead.rows[0].cells, function (th, i) { if (i) hide(th, !cols[i - 1]); });
+    });
+    // 篩選時只留下有結果的表格頁，關係圖與附錄於清除後恢復
+    [].forEach.call(root.querySelectorAll('.page'), function (p) {
+      hide(p, active && !rows.some(function (r) { return r.on && p.contains(r.tr); }));
+    });
+    root.classList.toggle('zf-on', active);
+    var n = cols.filter(Boolean).length;
+    root.style.setProperty('--zf-min', n < 2 ? '0px' : n * 200 + 60 + 'px');
+
+    clear.hidden = !active;
+    status.textContent = !active ? '依概念、學派或人物查找，可複選'
+      : C.list().concat(S.list(), P.list()).join('、') + '：' + (count ? '共 ' + count + ' 則' : '表中未收錄，請換個條件');
+    if (scroll && root.getBoundingClientRect().top < bar.offsetHeight)
+      window.scrollBy(0, root.getBoundingClientRect().top - bar.offsetHeight - 12);
+  }
+
+  root.before(bar);
+  setOpen(window.innerWidth > 600);
+  apply(false);
+})();
+</script>
+<!-- ===== 查找功能結束 ===== -->
+
 <script>
 /* 僅在列印前微調字級，使每頁盡量落在一張紙內；未執行時也不會裁切內容 */
 (function () {
