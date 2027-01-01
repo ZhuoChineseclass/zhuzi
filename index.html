@@ -39,8 +39,9 @@
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em;
   }
   .item span { display: block; margin-top: .375rem; }
+  .item small { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: .375rem; color: var(--sub); font-size: .9375rem; }
+  .item small b { font-weight: 500; }
   .item em { display: block; margin-top: .375rem; color: var(--bad); font-style: normal; font-weight: 500; font-size: .9375rem; }
-  .item small { display: block; margin-top: .375rem; color: var(--sub); font-size: .875rem; }
 
   @media (min-width: 800px) {
     body { display: flex; min-height: 100vh; }
@@ -68,7 +69,8 @@
   ▍如何新增教材
   1. 把教材檔案（例如 my-page.html）上傳到和 index.html 相同的位置。
   2. 在適合的主題裡，複製一整段 <li> … </li>，貼在它的下方，
-     再改網址（href）、標題、說明與編者。
+     再改網址（href）、標題，一兩句功能概述，以及概述後的「適用對象」「能力養成」。
+     編授者寫在各頁頁尾，首頁的項目裡不用寫。
 
   ▍如何新增主題
   複製一整段 <section class="topic"> … </section>，貼在它的下方，再改主題名稱。
@@ -93,22 +95,24 @@
       <li>
         <a class="item" href="zhuzi-table.html">
           <strong>先秦諸子核心概念統整表</strong>
-          <span>從道、理、心、性到法、術，用 13 個概念對照儒、道、墨、法四家的說法，並附思想關係圖與評論名篇選讀。共 4 頁，可列印。</span>
-          <small>新北市立板橋高級中學 國文科 卓冠廷 編授</small>
+          <span>用 13 個概念對照儒、道、墨、法四家的說法，附思想關係圖與評論名篇選讀。可依概念、學派或人物篩選，也可列印（4 頁）。</span>
+          <small><b>適用對象：高二</b> <b>能力養成：概念比較、觀點統整</b></small>
         </a>
       </li>
 
       <li>
         <a class="item" href="zhuzi-handout.html">
           <strong>諸子講義：儒・道・墨・法</strong>
-          <span>從孔子到李斯，收錄重要思想家的原文、語譯與章旨，附心智圖、論辯關係圖與概念總表。約 85 頁，適合以 A4 列印或用電腦閱讀。</span>
+          <span>收錄孔子到李斯等思想家的原文、語譯與章旨，附心智圖與論辯關係圖。約 85 頁，適合列印或用電腦閱讀。</span>
+          <small><b>適用對象：高二</b> <b>能力養成：原典閱讀、思想理解</b></small>
         </a>
       </li>
 
       <li>
         <a class="item" href="quiz.html">
           <strong>先秦諸子自我測驗</strong>
-          <span>讀一句引文，判斷它屬於儒、道、墨、法哪一家，或選出正確的意思。每回 10 題，答完立刻看到答案與解說。</span>
+          <span>讀引文，判斷屬於哪一家，或選出正確的意思。每回 10 題，答完立刻看解說。</span>
+          <small><b>適用對象：高二</b> <b>能力養成：引文判讀、學派辨析</b></small>
         </a>
       </li>
 
@@ -122,14 +126,16 @@
       <li>
         <a class="item" href="wenfa.html">
           <strong>高中國文文法補給站</strong>
-          <span>整理副詞、介詞、連接詞、詞類活用、倒裝句與特殊句式，可依課文篩選例句。另有字義點讀，比較「之、以、而、其」等字的不同意思，並附測驗與列印講義。</span>
+          <span>整理虛詞、詞類活用與特殊句式，可依課文篩選例句，另有字義點讀、測驗與列印講義。</span>
+          <small><b>適用對象：高一至高三</b> <b>能力養成：詞義精進、句式辨析</b></small>
         </a>
       </li>
 
       <li>
         <a class="item" href="huazha.html">
           <strong>核心古文十五篇：花札大會考</strong>
-          <span>看上一句，從三張牌中選出課文的下一句。共三種難度，每輪 15 題。</span>
+          <span>看上一句，從三張牌中選出課文的下一句。取材自十五篇核心古文，共三種難度，每輪 15 題。</span>
+          <small><b>適用對象：高一至高三</b> <b>能力養成：課文熟記、文意銜接</b></small>
         </a>
       </li>
 
@@ -143,8 +149,8 @@
       <li>
         <a class="item" href="liaozhai-workshop.html">
           <strong>當蒲松齡遇見 AI：聊齋新編工作坊</strong>
-          <span>選一件現代奇事，分七個步驟設計 AI 指令、檢查文言語法，完成一篇聊齋風格的小說，並可匯出 PDF。</span>
-          <small>115 學年度 新北市立板橋高級中學 高二國文</small>
+          <span>選一件現代奇事，分七個步驟設計 AI 指令、檢查文言語法，完成一篇聊齋風格的小說，可匯出 PDF。</span>
+          <small><b>適用對象：高二</b> <b>能力養成：文言寫作、AI 指令設計</b></small>
         </a>
       </li>
 
@@ -161,6 +167,7 @@
           <strong>國文模擬考・選文分類排版</strong>
           <em>尚未開放，目前點選會無法開啟</em>
           <span>上傳國文考卷，自動依選文與題型分類、裁切附圖，並匯出成 Word 檔。</span>
+          <small><b>適用對象：國文教師</b></small>
         </a>
       </li>
 
