@@ -407,7 +407,7 @@
   .page:nth-child(even) .page-footer { flex-direction: row-reverse; }
   #rd-nav, .rd-tool, .rd-h, #rd .rd-lead, .rd-go, .rd-p > summary::before { display: none !important; }
   /* 只印已展開的思想家；用列印按鈕時依按鈕範圍 */
-  .rd-p:not([open]) { display: none; }
+  .rd-p:not([open]), #rd:not(:has(> .rd-p[open])) { display: none; }
   html[data-print="table"] #rd, html[data-print="one"] #table, html[data-print="one"] .rd-p:not(.rd-only) { display: none !important; }
   html[data-print="one"] .rd-only { break-before: auto; }
   #rd { page: rd; max-width: none; font-size: 11pt; line-height: 1.5; }
@@ -415,7 +415,7 @@
   #shenbuhai, #shendao { break-before: auto; margin-top: 10mm; }
   .rd-p > summary { padding: 5px 12px; }
   .rd-nm { font-size: 17pt; }
-  .rd-ct { font-size: 10pt; }
+  .rd-ct { display: none; }
   .rd-in, .rd-se, .rd-mm { padding: 8px 0 0; }
   #rd h3 { font-size: 13pt; margin-bottom: 4px; }
   .rd-cols { columns: 2; column-gap: 9mm; column-rule: 1px solid #c3d1d9; }
