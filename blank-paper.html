@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 只允許連到本站，瀏覽器會擋下任何對外傳送 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; form-action 'none'">
-<title>手寫考卷轉空白卷</title>
+<title>筆跡移除、數位排版</title>
 <meta name="description" content="清除掃描考卷上的彩色筆跡，輸出空白卷 PDF。檔案只在瀏覽器內處理。">
 <link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="pdf-tools.css">
@@ -38,8 +38,8 @@
 <body>
 <main>
   <header class="top">
-    <h1>手寫考卷轉空白卷</h1>
-    <p>清除掃描考卷上的筆跡，輸出空白卷 PDF。</p>
+    <h1>筆跡移除、數位排版</h1>
+    <p>清除掃描考卷上的筆跡，輸出空白卷 PDF；或重新打字成 Word。</p>
   </header>
 
   <section class="card">
@@ -53,11 +53,19 @@
   </section>
 
   <section class="card">
+    <h2>兩種做法</h2>
+    <ul class="notes">
+      <li><b>筆跡移除（本頁）：</b>保留原卷版面，只清掉筆跡，適合紅筆、藍筆批改的考卷。檔案不會離開你的瀏覽器。</li>
+      <li><b>數位排版：</b>由 Claude 讀出印刷文字，重新打字成 Word，並統一全形標點、（Ａ）選項與中英文間距，適合鉛筆畫記多的考卷。圖片會傳送給 Claude 處理。<a class="nb" href="https://claude.ai/artifact/RKiSqBVB1WqYSTgn53ZW8p">開啟數位排版</a><span class="nb warn">（尚未開放，目前只有編授者能開啟）</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
     <h2>能清到什麼程度</h2>
     <ul class="notes">
       <li><b>紅筆、藍筆等彩色筆跡：</b>多半能自動清除。壓在印刷字上的部分也會清掉，字通常能保留，但邊緣可能略有缺損。</li>
       <li><b>鉛筆與黑筆：</b>無法可靠地自動清除。它們的深淺和印刷字很接近，程式分不開。可試著調高「清除淡色筆跡」，其餘用橡皮擦手動擦掉。</li>
-      <li><b>壓在字上的鉛筆刪除線：</b>擦掉時會連字一起擦掉。這類筆跡很多時，建議改用原始電子檔，或重新打字排版。</li>
+      <li><b>壓在字上的鉛筆刪除線：</b>擦掉時會連字一起擦掉。這類筆跡很多時，建議改用原始電子檔，或使用數位排版。</li>
       <li><b>彩色印刷的圖表：</b>會被當成筆跡清除，可用「還原原稿」塗回來。</li>
     </ul>
   </section>
@@ -112,13 +120,13 @@
         <span class="status" id="progress" role="status"></span>
       </div>
       <p class="note" style="margin-top:8px">輸出的是影像，文字無法選取或搜尋。印製前請逐頁核對，確認題目沒有缺字。</p>
-      <p class="note">需要併頁或加頁碼，可接著使用<a class="nb" href="merge-pages.html">試卷併頁與頁碼</a>。</p>
+      <p class="note">需要併頁或加頁碼，可接著使用<a class="nb" href="merge-pages.html">加註頁碼、併頁輸出</a>。</p>
     </section>
   </div>
 
   <footer>
     <a href="index.html">回到首頁</a>
-    <p class="credit">手寫考卷轉空白卷｜<span class="nb">新北市立板橋高級中學</span> <span class="nb">國文科 卓冠廷 編授</span></p>
+    <p class="credit">筆跡移除、數位排版｜<span class="nb">新北市立板橋高級中學</span> <span class="nb">國文科 卓冠廷 編授</span></p>
   </footer>
 </main>
 
