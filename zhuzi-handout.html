@@ -150,6 +150,7 @@ body{background:var(--bg)}
 .pg#rel .mm svg{width:100%}
 .pg .no{top:6mm;bottom:auto;left:auto;right:16mm;text-align:right;font-size:12px;color:var(--mut)}
 .pg .yy b,.pg .zz b,.pg .mf b{font-weight:500}
+.pg .by{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
 .pg.cv h1{background:var(--k0);color:#fff;padding:14px 20px;border-radius:10px}
 </style></head><body><div id="app"></div>
 <script>
@@ -365,7 +366,7 @@ const nodeOf=h=>{const t=document.createElement("div");t.innerHTML=h;t.querySele
 const fits=e=>e.scrollHeight<=e.clientHeight+1;
 function build(){$.innerHTML="";const pages=[],first={};
 S.forEach(sec=>{let cnt=0,tb=null,pg,curH="";
-const mk=cont=>{pg=document.createElement("section");pg.className="pg"+(sec.cls?" "+sec.cls:"");if(sec.k)pg.style.setProperty("--k",sec.k);pg.innerHTML=(cont&&sec.cont?sec.cont:sec.head||"")+(cont?"":sec.sub||"")+'<div class="no"></div>';if(!cont)pg.id=sec.id;$.appendChild(pg);pages.push(pg);if(!cont)first[sec.id]=pages.length;cnt=0;tb=null};
+const mk=cont=>{pg=document.createElement("section");pg.className="pg"+(sec.cls?" "+sec.cls:"");if(sec.k)pg.style.setProperty("--k",sec.k);pg.innerHTML=(cont&&sec.cont?sec.cont:sec.head||"")+(cont?"":sec.sub||"")+'<div class="no"></div><div class="by">諸子講義：儒・道・墨・法｜新北市立板橋高級中學 國文科 卓冠廷 編授</div>';if(!cont)pg.id=sec.id;$.appendChild(pg);pages.push(pg);if(!cont)first[sec.id]=pages.length;cnt=0;tb=null};
 const ins=n=>pg.insertBefore(n,pg.querySelector(".no"));
 const mkTb=th=>{const w=nodeOf('<div class="tw"><table><tbody>'+th+'</tbody></table></div>');ins(w);return w.querySelector("tbody")};
 mk(0);
