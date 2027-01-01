@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>當蒲松齡遇見 AI：聊齋新編工作坊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6ebe6;--card:#f3f6f2;--ink:#1b2420;--mute:#56635d;--line:#b5c1ba;--acc:#2f6b5e;--onacc:#f3f6f2;--c1:#b3261e;--c2:#9a5b00;--c3:#2a5d9f;--c4:#7a3f9d;--c5:#00796b;--ok:#2f6b5e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101815;--card:#17231f;--ink:#e3e9e4;--mute:#94a39b;--line:#2c3b36;--acc:#9fd3bd;--onacc:#101815;--c1:#ef7d73;--c2:#e0b060;--c3:#8fb8ee;--c4:#cfa0ea;--c5:#6fd3c0;--ok:#9fd3bd;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101815;--card:#17231f;--ink:#e3e9e4;--mute:#94a39b;--line:#2c3b36;--acc:#9fd3bd;--onacc:#101815;--c1:#ef7d73;--c2:#e0b060;--c3:#8fb8ee;--c4:#cfa0ea;--c5:#6fd3c0;--ok:#9fd3bd;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Serif TC","Songti TC","PMingLiU",serif}
+.wrap{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
+header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:22px}
+header p{margin:0;color:var(--mute);font-size:15px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.25;margin:4px 0 8px;font-weight:900;letter-spacing:.08em}
+.poem{font-size:15px;color:var(--mute);border-left:3px solid var(--c1);padding-left:12px;margin-top:12px!important}
+.layout{display:grid;grid-template-columns:170px 1fr;gap:26px}
+@media (max-width:760px){.layout{grid-template-columns:1fr}}
+nav{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;gap:6px}
+@media (max-width:760px){nav{flex-direction:row;position:static}}
+nav button{flex:1;text-align:left;padding:8px 12px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:15px;cursor:pointer;border-radius:3px}
+nav button[disabled]{opacity:.45;cursor:not-allowed}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.done:not(.on){color:var(--ok);border-color:var(--ok)}
+@media (max-width:760px){nav button{padding:6px 4px;font-size:13px;text-align:center}}
+section{display:none;background:var(--card);border:1px solid var(--line);padding:22px 22px 26px;border-radius:3px}
+section.on{display:block}
+h2{margin:0 0 4px;font-size:24px}
+h3{margin:22px 0 2px;font-size:18px}
+h3 small{color:var(--mute);font-weight:400;font-size:14px;margin-left:6px}
+.lead{color:var(--mute);margin:0 0 16px;font-size:15.5px}
+label.b{display:block;margin:14px 0 4px;font-weight:600;font-size:15px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:9px 11px}
+textarea{min-height:96px;resize:vertical;line-height:1.7}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip,.btn{font:inherit;font-size:15px;border:1px solid var(--acc);background:transparent;color:var(--acc);padding:5px 13px;border-radius:30px;cursor:pointer}
+.chip:hover{background:var(--acc);color:var(--onacc)}
+.btn{border-radius:3px;padding:9px 20px;font-weight:600}
+.btn.p{background:var(--acc);color:var(--onacc)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.q{margin:0 0 6px;color:var(--mute);font-size:15px}
+.chk{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.chk li{color:var(--mute)}
+.chk li.y{color:var(--ok)}
+.chk li:before{content:"○ "}
+.chk li.y:before{content:"● "}
+details{margin-top:6px;font-size:15px}
+summary{cursor:pointer;color:var(--acc)}
+.ex{background:var(--bg);border-left:3px solid var(--acc);padding:8px 12px;margin:6px 0;font-size:15px}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);padding:14px;font:15px/1.8 inherit;font-family:inherit;border-radius:3px;max-height:340px;overflow:auto;margin:8px 0}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+.sum div{border:1px solid var(--line);padding:8px 12px;font-size:14.5px;line-height:1.6}
+.sum b.ok{color:var(--ok)}.sum b.warn{color:var(--c2)}.sum b.bad{color:var(--c1)}
+.story{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);padding:16px;line-height:2.1;border-radius:3px}
+mark{background:none;color:inherit;border-bottom:2px solid;cursor:help}
+mark.bai{border-color:var(--c1);background:color-mix(in srgb,var(--c1) 16%,transparent)}
+mark.syn{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 16%,transparent)}
+mark.mod{border-color:var(--c3);background:color-mix(in srgb,var(--c3) 16%,transparent)}
+mark.fmt{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 16%,transparent)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:8px 0}
+.issues{list-style:none;padding:0;margin:6px 0}
+.issues li{border-bottom:1px dashed var(--line);padding:8px 0;font-size:15px}
+.issues li:has(input:checked){opacity:.45;text-decoration:line-through}
+.issues small{color:var(--mute);display:block}
+.issues b{font-size:17px}
+.tag{display:inline-block;font-size:13px;padding:0 8px;border:1px solid;border-radius:3px;margin-right:6px}
+.t-bai{color:var(--c1)}.t-syn{color:var(--c2)}.t-mod{color:var(--c3)}.t-fmt{color:var(--c4)}.t-pun{color:var(--c5)}.t-S{color:var(--c1)}.t-M{color:var(--c2)}
+mark.pun{border-color:var(--c5);background:color-mix(in srgb,var(--c5) 16%,transparent)}
+mark.mb{border-bottom-style:dashed;background:none}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.spec{-webkit-appearance:none;appearance:none;height:14px;border-radius:7px;width:min(300px,100%);background:linear-gradient(90deg,hsl(0,45%,58%),hsl(60,45%,58%),hsl(120,45%,58%),hsl(180,45%,58%),hsl(240,45%,58%),hsl(300,45%,58%),hsl(360,45%,58%))}
+.spec::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.spec::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+input[type=range]{accent-color:var(--acc)}
+.pg .tr{white-space:pre-wrap}
+.pg .tr[contenteditable]{cursor:text}
+.pg .tr[contenteditable]:hover{outline:1px dashed var(--line)}
+.pg .tr[contenteditable]:focus{outline:2px solid var(--acc)}
+.sw{display:inline-block;width:12px;height:12px;margin-right:2px;vertical-align:-1px;border-radius:2px}
+.gw{border-bottom:2px dotted var(--acc);color:var(--acc);cursor:pointer}
+.pg{margin:18px 0;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.pg .cl{font-size:19px;line-height:2.3;margin:0 0 6px;text-indent:2em}
+.pg .btns{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0}
+.tr{margin:8px 0;padding:6px 12px;border-left:3px solid var(--c3);background:var(--bg);font-size:15.5px;line-height:1.95}
+.tr.e{border-color:var(--c5)}
+.gn .n{margin:6px 0;padding:4px 12px;border-left:3px solid var(--acc);background:var(--bg);font-size:15px}
+.card{border-left:3px solid var(--acc);background:var(--bg);padding:6px 12px;margin:8px 0;font-size:15px}
+.card p{margin:4px 0}.card small{color:var(--mute)}
+.ok-chip{display:inline-block;border:1px solid var(--ok);color:var(--ok);padding:0 10px;margin:3px 6px 3px 0;border-radius:30px;font-size:14px}
+.tpl{line-height:2.5;margin:6px 0 8px}
+.bl{font:inherit;font-weight:600;color:var(--acc);border-bottom:2px dashed var(--c2);padding:0 4px;margin:0 3px;cursor:text;outline-offset:2px}
+.bl:empty{display:inline-block;min-width:6em;text-align:center}
+.bl:empty:before{content:attr(data-ph);color:var(--mute);font-weight:400;font-size:13px}
+.bl.y{border-bottom:2px solid var(--ok)}
+.tp{border-bottom:2px solid var(--ink);padding:0 4px;margin:0 2px;font-weight:600}
+.kinds{display:flex;gap:10px 14px;flex-wrap:wrap}
+.acts{display:flex;gap:12px 18px;flex-wrap:wrap;margin:2px 0 10px}
+.chip.on{background:var(--acc);color:var(--onacc)}
+.opts{display:flex;gap:10px 14px;flex-wrap:wrap}
+.pv{margin:10px 0;padding:8px 12px;border-left:3px solid var(--c2);background:var(--card)}
+.pv:empty{display:none}
+body{letter-spacing:.02em;overflow-wrap:break-word}
+@media (max-width:760px){
+body{font-size:16px;line-height:1.95}
+.wrap{padding:16px 12px 48px}
+header{margin-bottom:16px;padding-bottom:12px}
+h1{font-size:26px;letter-spacing:.03em;line-height:1.45}
+header p{line-height:1.9}
+section{padding:18px 14px 24px}
+h2{font-size:21px;line-height:1.55;margin-bottom:10px}
+h3{margin-top:28px;line-height:1.6}
+.lead,.q,.ex,details{line-height:1.95}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}
+nav button{padding:10px 0;font-size:12.5px;text-align:center}
+.tpl{line-height:3.1}
+.bl{padding:3px 4px;margin:0 2px}
+.row{flex-direction:column;gap:12px}
+.row .btn{width:100%;padding:13px 16px}
+.story{padding:12px;line-height:2.25}
+pre{font-size:14.5px;padding:12px;line-height:1.9}
+.sum{grid-template-columns:1fr}
+.sum div{line-height:1.8;padding:10px 12px}
+.issues li{line-height:1.95;padding:12px 0}
+.legend{gap:10px}
+}
+@media (prefers-reduced-motion:no-preference){section.on{animation:in .3s}@keyframes in{from{opacity:.3}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p>115 學年度 新北市立板橋高級中學 高二國文 L6 勞山道士</p>
+<h1>當蒲松齡遇見 AI：聊齋新編工作坊</h1>
+<p class="poem">王士禎〈 題《聊齋誌異》〉：「姑妄言之姑聽之，豆棚瓜架雨如絲。料應厭作人間語，愛聽秋墳鬼唱詩。」</p>
+</header>
+<div class="layout">
+<nav id="rail"></nav>
+<main>
+
+<section id="s1">
+<h2>第一步、「背景」：選定現代奇聞異事、新奇產物</h2>
+<p class="lead">蒲松齡藉花妖狐媚的奇聞異事，寫盡人間百態。請你選擇一項「現代」的奇異事物，透過 AI 的輔助，讓此事物成為一篇警示眾生、具聊齋風味的文言短篇小說。</p>
+<label class="b" for="topic">現代奇聞異事、新奇產物</label>
+<input type="text" autocomplete="off" id="topic" placeholder="例：智慧型手機" maxlength="20">
+<label class="b">題材屬性？<span style="font-weight:400;color:var(--mute)">（將依主題調整第二步的參考答案，可自行更改選擇）</span></label>
+<div class="kinds" id="kinds"></div>
+<label class="b" for="hero">主角身分</label>
+<input type="text" autocomplete="off" id="hero" placeholder="例：某地生員" maxlength="20">
+<div class="row"><button class="btn p" id="n1" disabled>下一步：設計 Prompt</button></div>
+</section>
+
+<section id="s2">
+<h2>第二步、「設計」：以 CO-STAR 完成 Prompt 提示詞撰寫</h2>
+<p class="lead">以下六段模板，是交給 AI 執筆的「撰書底稿」。將虛線空格補上關鍵字詞，奇事便有了骨架；粗底線處是你在第一步所選定的奇聞異事，不必再填。若一時落筆為難，可展開「天外飛來一筆」獲得靈感。</p>
+<p class="q"><span id="prog" aria-live="polite"></span> <button class="chip" id="clrAll">全部清除</button></p>
+<div id="fields"></div>
+<div class="row"><button class="btn" data-go="1">上一步</button><button class="btn p" id="n2" disabled>下一步：組合並送交 AI</button></div>
+</section>
+
+<section id="s3">
+<h2>第三步、「生成」：送交 AI，再貼回小說</h2>
+<p class="lead">複製下方 Prompt，貼到你使用的 AI（如 Claude、ChatGPT、Gemini），把生成的小說整篇貼回下方。</p>
+<pre id="prompt"></pre>
+<div class="row" style="margin-top:0"><button class="btn p" id="copyP">複製 Prompt</button><button class="btn" data-go="2">回去修改欄位</button></div>
+<label class="b" for="story">AI 生成的文言小說（含「異史氏曰」）</label>
+<textarea autocomplete="off" id="story" style="min-height:240px" placeholder="請貼上 AI 回覆的全文。之後也可以在這裡手動修改，再回到第四步重新檢測。"></textarea>
+<div class="row"><button class="btn p" id="n3" disabled>開始檢測文言語法</button></div>
+</section>
+
+<section id="s4">
+<h2>第四步、「檢測」：文言語法漏洞報告</h2>
+<p class="lead">以下為規則式檢測，會依上下文判斷一字多義。「確定」表示疑為白話；「待確認」表示可能是文言用法，請對照下方經典例句自行判斷。檢測不能取代老師的判斷。請逐項討論：這是真漏洞，還是刻意的取捨？</p>
+<div id="report"></div>
+</section>
+
+<section id="s5">
+<h2>第五步、「譯文」：白話文與英文版本</h2>
+<p class="lead">文言小說完成後，再請 AI 做兩件事：一是譯成白話文，檢驗你是否讀懂自己的作品；二是譯成英文，讓聊齋故事走向世界。複製指令到 AI，再把成果貼回下面的欄位。</p>
+<p class="q" id="no5" hidden>尚未在第三步貼上小說，指令中的原文會是空白，請先回去貼上。</p>
+<h3>指令：白話文與英文一次產出</h3>
+<pre id="p5"></pre>
+<div class="acts"><button class="chip" id="cp5">複製指令</button></div>
+<h3>A　白話文版本（含生難字詞注音）</h3>
+<label class="b" for="t5a">貼上 AI 產出的白話文版本</label>
+<textarea autocomplete="off" id="t5a" style="min-height:180px"></textarea>
+<p class="q" id="c5a"></p>
+<h3>B　英文版本</h3>
+<label class="b" for="t5b">貼上 AI 產出的英文版本</label>
+<textarea autocomplete="off" id="t5b" style="min-height:180px"></textarea>
+<p class="q" id="c5b"></p>
+<div class="row"><button class="btn p" id="cpAll">複製全部成果（原作＋白話＋英文）</button><button class="btn" data-go="4">回到檢測報告</button><button class="btn p" id="to6">下一步：複測</button></div>
+</section>
+<section id="s6">
+<h2>第六步、「複測」：用譯本回頭檢驗指令</h2>
+<p class="lead">譯本是一面鏡子：若文言原作的句子與白話譯本幾乎一樣，代表原作其實仍是白話。這一步會比對三個版本，判斷問題是否出在指令不夠明確，並產生修正版指令，請 AI 重寫一次。</p>
+<div id="rep6"></div>
+<h3>貼上修正版指令的成果</h3>
+<label class="b" for="t6">請把 AI 依修正版指令產出的三個版本整篇貼在這裡</label>
+<textarea autocomplete="off" id="t6" style="min-height:200px" placeholder="需包含【文言原文】【白話文版本】【English Version】三個標記"></textarea>
+<div class="row"><button class="btn p" id="to7">下一步：成篇</button></div>
+</section>
+<section id="s7">
+<h2>第七步、「成篇」：三語合璧的完整作品</h2>
+<p class="lead">貼上最後成果（含【文言原文】【白話文版本】【English Version】三個標記）。系統依段落拆成三種語言，預設呈現文言：點選有虛線的字詞可展開注音與解釋，按段落下方的按鈕可查看白話與英文。</p>
+<div class="info"><div><label class="b" for="i-cls">班級</label><input type="text" autocomplete="off" id="i-cls" placeholder="例：221" maxlength="6"></div><div><label class="b" for="i-seat">座號</label><input type="text" autocomplete="off" id="i-seat" placeholder="例：41" maxlength="3"></div><div><label class="b" for="i-name">姓名</label><input type="text" autocomplete="off" id="i-name" placeholder="例：金泰亨" maxlength="10"></div><div><label class="b" for="i-title">篇名</label><input type="text" autocomplete="off" id="i-title" placeholder="例：烏玉瓊漿" maxlength="16"></div><div><label class="b" for="i-ai">使用的生成式 AI</label><input type="text" autocomplete="off" id="i-ai" placeholder="例：Chat GPT" maxlength="30"></div><div><label class="b" for="i-model">使用的生成模型</label><input type="text" autocomplete="off" id="i-model" placeholder="例：3.1 PRO" maxlength="30"></div></div>
+<label class="b" for="t7">最後成果</label>
+<textarea autocomplete="off" id="t7" style="min-height:220px"></textarea>
+<div class="row"><button class="btn p" id="mk7">生成作品頁</button><button class="btn" data-go="6">回到第六步</button></div>
+<div id="book"></div>
+</section>
+</main>
+</div>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const S={topic:"",hero:"",thing:"",kind:"obj",km:0,b:{},step:1,max:1};
+try{localStorage.removeItem("lz")}catch(e){}
+const save=()=>{};
+const BL=/\{\{(\w+)\|([^|}]*)\|([^}]*)\}\}/g;
+const F=[
+{k:"ctx",n:"背景",en:"Context",q:"社會上，人們因這件事出現了什麼狀況？你想藉此反映世人的哪種心病？",t:{
+obj:"你是一位精通蒲松齡《聊齋誌異》筆法的作者。當今社會，{{T}}這項新奇之物{{c1|現象|}}。請藉此事反映世人的{{c2|心病|}}，並把它寫成文言短篇小說。體裁須有《聊齋誌異》的韻致：{{c3|特點|}}。",
+soc:"你是一位精通蒲松齡《聊齋誌異》筆法的作者。當今社會，{{T}}{{c1|現象|}}。請藉此事反映世人的{{c2|心病|}}，並把這股風氣寫成文言短篇小說。體裁須有《聊齋誌異》的韻致：{{c3|特點|}}。",
+per:"你是一位精通蒲松齡《聊齋誌異》筆法的作者。當今社會，{{T}}這類人物{{c1|現象|}}。請藉此事反映世人的{{c2|心病|}}，並把這類人物的故事寫成文言短篇小說。體裁須有《聊齋誌異》的韻致：{{c3|特點|}}。"}},
+{k:"obj",n:"目標",en:"Objective",q:"故事如何展開？主角的結局如何？",t:{
+obj:"請撰寫一篇以「{{T}}」為題的{{o1|作品類型|}}。故事須圍繞此物展開：{{o2|情節|}}。主角的結局：{{o3|走向|}}，藉此帶出警示。最後一段仿《聊齋誌異》「異史氏曰」體例作論贊，諷喻世情。",
+soc:"請撰寫一篇以「{{T}}」為題的{{o1|作品類型|}}。故事須以此一風潮為背景展開：{{o2|情節|}}。主角的結局：{{o3|走向|}}，藉此帶出警示。最後一段仿《聊齋誌異》「異史氏曰」體例作論贊，諷喻世情。",
+per:"請撰寫一篇以「{{T}}」為題的{{o1|作品類型|}}。故事須以此人為線索展開：{{o2|情節|}}。主角的結局：{{o3|走向|}}，藉此帶出警示。最後一段仿《聊齋誌異》「異史氏曰」體例作論贊，諷喻世情。"}},
+{k:"sty",n:"風格",en:"Style",q:"整體氛圍與禁忌各是什麼？句式與用詞已為你寫好。",t:"整體風格：{{s1|氛圍|}}。句式與用詞：以四字、六字短句為主，用詞古雅簡練，適度運用「忽」「俄而」「遂」「由是」等轉折詞，虛詞須合乎文法，不可只堆砌「之乎者也」。請避免：{{s3|禁忌|}}。"},
+{k:"tone",n:"語氣",en:"Tone",q:"敘事者帶著什麼情感，要傳達什麼？",t:"語氣：{{t1|基調與情感|}}。最終寓意：{{t3|啟示|}}。全篇情感上承蒲松齡「厭作人間語」的創作心境，但文中不得直接引用此句。"},
+{k:"aud",n:"受眾",en:"Audience",q:"誰會讀？他們期待什麼？",t:"目標讀者：{{a1|對象|}}。他們期待讀到：{{a2|看點|}}。"},
+{k:"res",n:"回應",en:"Response",q:"輸出格式、字數與段落怎麼規定？",t:"輸出格式：{{r0|格式|}}。全文約 {{r1|下限|}} 至 {{r2|上限|}} 字，共 {{r4|數字|}} 段。最後一段直接承接前文，以「異史氏曰：」起首作論贊，結尾以一句反詰收束，發人深省；全文不分部分，不另加任何標題。"}
+];
+const tOf=f=>typeof f.t==="string"?f.t:f.t[S.kind];
+const fillT=(t,h)=>t.replace(/\{\{T\}\}/g,h?`<b class="tp">${esc(S.topic)}</b>`:S.topic);
+const tplHTML=f=>fillT(tOf(f),1).replace(BL,(_,id,h)=>`<span class="bl" role="textbox" aria-label="${h}" data-id="${id}" data-ph="${h}" spellcheck="false">${esc(S.b[id]||"")}</span>`);
+const filled=(f,ex)=>fillT(tOf(f)).replace(BL,(_,id,h,e)=>ex?(e||"〔自創〕"):(S.b[id]||"〔"+h+"〕"));
+const STEPS=["① 背景","② 設計","③ 生成","④ 檢測","⑤ 譯文","⑥ 複測","⑦ 成篇"];
+
+function go(n){
+ if(n>S.max)return;S.step=n;
+ $$("section").forEach((s,i)=>s.classList.toggle("on",i+1===n));
+ $("#rail").innerHTML=STEPS.map((t,i)=>`<button data-go="${i+1}" class="${i+1===n?"on":""} ${i+1<S.max?"done":""}" ${i+1>S.max?"disabled":""}>${t}</button>`).join("");
+ if(n===2)renderFields();
+ if(n===3)$("#prompt").textContent=buildPrompt();
+ if(n===4)report();
+ if(n===5)render5();
+ if(n===6)render6();
+ if(n===7&&!$("#t7").value&&$("#t6").value)$("#t7").value=$("#t6").value;
+ $("#rail").scrollIntoView({block:"start"});
+}
+function unlock(n){S.max=Math.max(S.max,n);go(n)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(+b.dataset.go)});
+
+// Step 1
+const KINDS=[["obj","新奇產物"],["soc","社會現象"],["per","人物角色"]],KN=Object.fromEntries(KINDS);
+const detect=t=>/[人者員師主客紅星播闆長士手]$|網紅|偶像|明星|主播|騎士|老闆|店長/.test(t)?"per":/現象|風潮|文化|熱潮|症|焦慮|壓力|沉迷|成癮|霸凌|內捲|內卷|躺平|詐騙|過勞|比較|追星|直播|短影音|社群|外送|平台|補習|考試|課業|內耗|假訊息|訊息|遊戲/.test(t)?"soc":"obj";
+function renderKinds(){$("#kinds").innerHTML=KINDS.map(([k,n])=>`<button class="chip${S.kind===k?" on":""}" data-kd="${k}" aria-pressed="${S.kind===k}">${n}</button>`).join("")}
+$("#kinds").onclick=e=>{const b=e.target.closest("[data-kd]");if(!b)return;S.kind=b.dataset.kd;S.km=1;renderKinds();save()};
+function sync1(){S.topic=$("#topic").value.trim();S.hero=$("#hero").value.trim();if(!S.km&&S.topic)S.kind=detect(S.topic);renderKinds();$("#n1").disabled=!S.topic;save()}
+["topic","hero"].forEach(i=>{$("#"+i).value=S[i]||$("#"+i).value;$("#"+i).oninput=sync1});
+sync1();
+$("#n1").onclick=()=>unlock(2);
+
+// Step 2
+const OPTS={
+ctx:{
+obj:[
+{n:"借鬼抒懷",v:{c1:"令許多人愛不釋手、沉迷難返",c2:"貪癡與執念",c3:"借鬼狐之口，抒寫胸中孤憤"}},
+{n:"花妖狐媚",v:{c1:"如花妖狐媚般誘人，令人日夜追逐",c2:"貪戀浮華、難抗誘惑",c3:"託花妖狐媚之奇事，寫盡人間百態"}},
+{n:"幻夢似真",v:{c1:"令人耽溺其中，虛實難辨",c2:"虛實不分、迷失本心",c3:"夢幻虛實交錯，奇中見理"}},
+{n:"世情冷眼",v:{c1:"讓人在攀比與焦慮中失了本心",c2:"攀比與冷漠",c3:"冷眼旁觀，笑中帶淚"}}],
+soc:[
+{n:"借鬼抒懷",v:{c1:"蔚然成風，使許多人身陷其中",c2:"貪癡與執念",c3:"借鬼狐之口，抒寫胸中孤憤"}},
+{n:"花妖狐媚",v:{c1:"如花妖狐媚般蠱惑人心，使人盲目追隨",c2:"貪戀浮華、難抗誘惑",c3:"託花妖狐媚之奇事，寫盡人間百態"}},
+{n:"幻夢似真",v:{c1:"使人沉浸其中，真假難辨",c2:"虛實不分、迷失本心",c3:"夢幻虛實交錯，奇中見理"}},
+{n:"世情冷眼",v:{c1:"使人在比較與焦慮中迷失自我",c2:"攀比與冷漠",c3:"冷眼旁觀，笑中帶淚"}}],
+per:[
+{n:"借鬼抒懷",v:{c1:"身上映照出世人的貪癡與執念",c2:"貪癡與執念",c3:"借鬼狐之口，抒寫胸中孤憤"}},
+{n:"花妖狐媚",v:{c1:"宛如花妖狐媚，一現身便攪動人心",c2:"貪戀浮華、難抗誘惑",c3:"託花妖狐媚之奇事，寫盡人間百態"}},
+{n:"幻夢似真",v:{c1:"言行如夢似幻，令人真假難辨",c2:"虛實不分、迷失本心",c3:"夢幻虛實交錯，奇中見理"}},
+{n:"世情冷眼",v:{c1:"令人在艷羨與比較中失了本心",c2:"攀比與冷漠",c3:"冷眼旁觀，笑中帶淚"}}]},
+obj:{
+obj:[
+{n:"異人許願",v:{o1:"文言短篇小說（聊齋體）",o2:"忽有異人現身，贈以此物，許其隨心所欲",o3:"因貪求而沉迷，終致身心異化"}},
+{n:"誤入異境",v:{o1:"文言短篇小說，託狐鬼之奇寫人間世情",o2:"此物暗藏一處奇境，一入其中便時日顛倒",o3:"流連忘返而迷失本心"}},
+{n:"物生靈性",v:{o1:"文言短篇小說，奇中見理",o2:"此物忽生靈性，能言能動，漸漸掌控主人",o3:"事事倚賴，終為其所制"}},
+{n:"立約交易",v:{o1:"文言短篇小說，仿《聊齋》筆法",o2:"有異客登門，願以此物奇術換取所有",o3:"貪圖便利而輕許，終失其所珍"}},
+{n:"日常漸變",v:{o1:"文言短篇小說，以日常見世情",o2:"主角日日與此物為伴，不覺間言行漸變，身邊之人亦漸漸疏遠",o3:"待醒悟時，已失去所珍"}}],
+soc:[
+{n:"異人許願",v:{o1:"文言短篇小說（聊齋體）",o2:"忽有異人現身，許人以願，使此風潮席捲全城",o3:"因貪求而沉迷，終致身心異化"}},
+{n:"誤入異境",v:{o1:"文言短篇小說，託狐鬼之奇寫人間世情",o2:"世人不覺間誤入一處奇境，境中時日顛倒，眾人皆在其中",o3:"流連忘返而迷失本心"}},
+{n:"風潮成妖",v:{o1:"文言短篇小說，奇中見理",o2:"此風潮漸化為一股妖氣，能言能動，裹挾眾人",o3:"盲從日久，終為其所制"}},
+{n:"立約交易",v:{o1:"文言短篇小說，仿《聊齋》筆法",o2:"有異客現身，立下契約，願以便利換取世人所有",o3:"貪圖便利而輕許，終失其所珍"}},
+{n:"日常漸變",v:{o1:"文言短篇小說，以日常見世情",o2:"主角隨風潮日久，不覺間性情大變，與身旁之人漸行漸遠",o3:"待醒悟時，已失去所珍"}}],
+per:[
+{n:"異人許願",v:{o1:"文言短篇小說（聊齋體）",o2:"此人竟是異人下凡，許人以願",o3:"因貪求而沉迷，終致身心異化"}},
+{n:"誤入異境",v:{o1:"文言短篇小說，託狐鬼之奇寫人間世情",o2:"此人所在之處竟是一處奇境，入者時日顛倒",o3:"流連忘返而迷失本心"}},
+{n:"人化異類",v:{o1:"文言短篇小說，奇中見理",o2:"此人漸露真身，原是花妖狐媚所化，能惑人心",o3:"盲從日久，終為其所制"}},
+{n:"立約交易",v:{o1:"文言短篇小說，仿《聊齋》筆法",o2:"此人暗與眾人立約，願以名利換取所有",o3:"貪圖虛名而輕許，終失其所珍"}},
+{n:"日常漸變",v:{o1:"文言短篇小說，以日常見世情",o2:"主角追隨此人日久，不覺間言行漸變，與親友漸行漸遠",o3:"待醒悟時，已失去所珍"}}]},
+sty:[
+{n:"詭譎異事",v:{s1:"詭譎奇幻，筆鋒冷峻",s3:"白話直譯，或直呼「{T}」等現代名稱"}},
+{n:"幻夢似真",v:{s1:"虛實相生，如夢似真",s3:"現代口語，或直呼「{T}」等現代名稱"}},
+{n:"花妖狐媚",v:{s1:"婉約綺麗，情致纏綿",s3:"白話直譯，或辭藻堆砌而空泛"}},
+{n:"生死難料",v:{s1:"冷峻簡勁，不動聲色",s3:"冗長白話，或直呼「{T}」等現代名稱"}}],
+tone:{
+obj:[
+{n:"冷眼譏諷",v:{t1:"冷眼旁觀而帶諷刺，底蘊悲憫",t3:"警惕人為物役"}},
+{n:"悲憫惻隱",v:{t1:"低迴哀婉，對世人懷有同情與不忍",t3:"勸人莫為外物所困"}},
+{n:"荒誕詼諧",v:{t1:"戲謔荒誕，笑中帶苦",t3:"引人反思與物相處之道"}},
+{n:"肅然警惕",v:{t1:"莊重肅穆，語帶惕厲",t3:"儆戒世人莫迷於物"}}],
+soc:[
+{n:"冷眼譏諷",v:{t1:"冷眼旁觀而帶諷刺，底蘊悲憫",t3:"警惕隨波逐流"}},
+{n:"悲憫惻隱",v:{t1:"低迴哀婉，對世人懷有同情與不忍",t3:"勸人看清風潮再行"}},
+{n:"荒誕詼諧",v:{t1:"戲謔荒誕，笑中帶苦",t3:"引人反思群體盲從"}},
+{n:"肅然警惕",v:{t1:"莊重肅穆，語帶惕厲",t3:"儆戒世人莫被風氣裹挾"}}],
+per:[
+{n:"冷眼譏諷",v:{t1:"冷眼旁觀而帶諷刺，底蘊悲憫",t3:"警惕盲目崇拜"}},
+{n:"悲憫惻隱",v:{t1:"低迴哀婉，對世人懷有同情與不忍",t3:"勸人莫以虛名惑心"}},
+{n:"荒誕詼諧",v:{t1:"戲謔荒誕，笑中帶苦",t3:"引人反思人設與真相"}},
+{n:"肅然警惕",v:{t1:"莊重肅穆，語帶惕厲",t3:"儆戒世人莫以貌取人"}}]},
+aud:[
+{n:"師生共賞",v:{a1:"高中國文師生",a2:"文言純正、奇中見理而切合時事的聊齋新篇"}},
+{n:"同儕傳閱",v:{a1:"同班同學",a2:"情節新奇、讀來有趣的故事"}},
+{n:"初學入門",v:{a1:"初學文言的高中生",a2:"文句淺近、易於讀懂的文言故事"}},
+{n:"古典同好",v:{a1:"熱愛聊齋的讀者",a2:"筆法老到、韻味悠長的聊齋新篇"}}],
+res:[
+{n:"短小精悍",v:{r0:"純文字，不加標題與標記",r1:"400",r2:"500",r4:"4"}},
+{n:"標準篇幅",v:{r0:"純文字，段落之間空一行",r1:"500",r2:"600",r4:"5"}},
+{n:"餘韻悠長",v:{r0:"純文字，段落之間空一行，不加標題",r1:"500",r2:"600",r4:"6"}},
+{n:"警鐘長鳴",v:{r0:"純文字，不加標題與標記，段落之間空一行",r1:"600",r2:"700",r4:"6"}}]
+};
+const getO=k=>{const o=OPTS[k];return Array.isArray(o)?o:o[S.kind]};
+const fillO=(f,v)=>fillT(tOf(f)).replace(BL,(_,id,h)=>v[id]?v[id].replace(/\{T\}/g,S.topic):"〔"+h+"〕");
+function renderFields(){
+ $("#fields").innerHTML=F.map(f=>`<div class="fld" data-k="${f.k}"><h3>${f.n}<small>${f.en}</small></h3><p class="q">${f.q}</p><p class="tpl">${tplHTML(f)}</p><div class="acts"><button class="chip" data-hint aria-expanded="false">天外飛來一筆</button><button class="chip" data-clr>清除本欄</button></div><div class="ex" hidden><p class="q" style="margin:0 0 8px">任選一筆，先看預覽，再決定是否採用（已依「${KN[S.kind]}」調整參考答案）：</p><div class="opts">${getO(f.k).map((o,i)=>`<button class="chip" data-o="${i}">${o.n}</button>`).join("")}</div><p class="pv"></p><button class="chip" data-use hidden>選用這一筆</button></div></div>`).join("");
+ const upd=()=>{const bl=$$(".bl"),n=bl.filter(b=>b.textContent.trim()).length;$("#prog").textContent=`已填 ${n} / ${bl.length} 格`;$("#n2").disabled=n<bl.length;bl.forEach(b=>b.classList.toggle("y",!!b.textContent.trim()));save()};
+ const setV=(b,v)=>{b.textContent=v;S.b[b.dataset.id]=v};
+ $$(".bl").forEach(b=>{
+  try{b.contentEditable="plaintext-only"}catch(e){b.contentEditable="true"}
+  b.oninput=()=>{if(!b.textContent.trim())b.innerHTML="";S.b[b.dataset.id]=b.textContent;upd()};
+  b.onkeydown=e=>{if(e.key==="Enter")e.preventDefault()};
+  b.onpaste=e=>{e.preventDefault();document.execCommand("insertText",false,(e.clipboardData.getData("text/plain")||"").replace(/\s+/g," "))}});
+ $$(".fld").forEach(d=>{const f=F.find(x=>x.k===d.dataset.k);
+  d.querySelector("[data-hint]").onclick=e=>{const x=d.querySelector(".ex");x.hidden=!x.hidden;e.target.setAttribute("aria-expanded",!x.hidden)};
+  let cur=-1;const pv=d.querySelector(".pv"),use=d.querySelector("[data-use]");
+  d.querySelector(".opts").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;cur=+b.dataset.o;d.querySelectorAll("[data-o]").forEach(x=>x.classList.toggle("on",x===b));pv.textContent=fillO(f,getO(f.k)[cur].v);use.hidden=false};
+  use.onclick=()=>{const v=getO(f.k)[cur].v;for(const id in v)setV(d.querySelector(`[data-id="${id}"]`),v[id].replace(/\{T\}/g,S.topic));upd()};
+  d.querySelector("[data-clr]").onclick=()=>{d.querySelectorAll(".bl").forEach(b=>setV(b,""));upd()}});
+ let armed=0;const A=$("#clrAll");
+ A.onclick=()=>{if(!armed){armed=1;A.textContent="再按一次確認清除";setTimeout(()=>{armed=0;A.textContent="全部清除"},3000)}else{armed=0;A.textContent="全部清除";$$(".bl").forEach(b=>setV(b,""));upd()}};
+ upd();
+}
+$("#n2").onclick=()=>unlock(3);
+
+// Step 3
+function buildPrompt(){
+ const g=k=>filled(F.find(f=>f.k===k));
+ return `請嚴格依下列六項要求完成寫作，直接輸出作品全文，不需額外說明。文中不得提及蒲松齡、《聊齋誌異》、本指令或創作說明，也不得引用詩句或題詞。所有中文字一律使用繁體中文（臺灣正體），不得出現任何簡體字或其他非繁體中文的字符。\n\n【背景 Context】\n${g("ctx")}\n\n【目標 Objective】\n${g("obj")}\n\n【風格 Style】\n${g("sty")}\n\n【語氣 Tone】\n${g("tone")}\n\n【受眾 Audience】\n${g("aud")}\n\n【回應 Response】\n${g("res")}\n\n【補充設定】\n- 現代奇聞異事：${S.topic}\n- 主角：${S.hero||"某地生員"}`;
+}
+async function copy(txt,btn){
+ try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}
+ const o=btn.textContent;btn.textContent="已複製";setTimeout(()=>btn.textContent=o,1500);
+}
+$("#copyP").onclick=e=>copy(buildPrompt(),e.target);
+$("#story").oninput=()=>$("#n3").disabled=$("#story").value.trim().length<100;
+$("#n3").onclick=()=>unlock(4);
+
+// Step 4: rules
+const KB={
+zhe:["「著」作持續助詞（看著、拿著）是白話。文言的「著」多作穿戴（著衣；穿著、衣著亦屬此）、撰述（著書）、顯明（顯著、卓著）。",[["脫我戰時袍，著我舊時裳。","〈木蘭詩〉（穿戴）"],["屈原放逐，著《離騷》。","《史記・太史公自序》（撰述）"]]],
+le:["「了」作完成貌是白話，文言用「矣」「已」「既」。「了然」「了無」「了了」則是文言詞。",[["小時了了，大未必佳。","《世說新語・言語》"],["甚矣吾衰也！","《論語・述而》（矣）"],["既來之，則安之。","《論語・季氏》（既）"]]],
+de:["「的」是白話結構助詞，文言作「之」或省略。「的然」（明顯）為文言。",[["夫子之文章，可得而聞也。","《論語・公冶長》（之）"],["小人之道，的然而日亡。","《中庸》"]]],
+bei:["「被＋人或代詞＋動詞」是白話被動。文言用「為…所…」「見」「於」；「被」多作穿、覆（被髮），或直接接單字動詞（被謗）。",[["不者，若屬皆且為所虜。","《史記・項羽本紀》（為…所）"],["信而見疑，忠而被謗。","《史記・屈原賈生列傳》（見、被）"]]],
+ba:["「把＋賓語」是白話處置式，文言用「以」「將」。「把」作握持（把酒、把臂）則是文言。",[["明月幾時有？把酒問青天。","蘇軾〈水調歌頭〉"],["殺人以梃與刃，有以異乎？","《孟子・梁惠王上》（以）"]]],
+rang:["「讓＋人＋動詞」是白話使動，文言用「使」「令」「教」。「讓」作謙讓則是文言。",[["能以禮讓為國乎，何有？","《論語・里仁》（讓）"],["民可使由之，不可使知之。","《論語・泰伯》（使）"]]],
+ta:["「他、她、它、你、我們」指人物是白話，文言用「其、之、彼」，第二人稱用「汝、爾、君」。「他人、他日、他鄉」「它山」是文言詞。",[["擇其善者而從之，其不善者而改之。","《論語・述而》"],["宛其死矣，他人是愉。","《詩經・唐風・山有樞》"],["由，誨女知之乎！","《論語・為政》（女＝汝）"]]],
+zhe2:["「這」「那」是白話指示詞，文言用「此」「是」「彼」。",[["是可忍，孰不可忍也？","《論語・八佾》（是）"],["故去彼取此。","《老子・十二章》"]]],
+q:["「什麼、怎麼、嗎、呢、吧、啊」是白話疑問詞或語氣詞，文言用「何、安、奈何」與「乎、哉、耶、歟」。",[["學而時習之，不亦說乎？","《論語・學而》（乎）"],["嗟乎！燕雀安知鴻鵠之志哉！","《史記・陳涉世家》（安、哉）"],["虞兮虞兮奈若何！","〈垓下歌〉（奈…何）"]]],
+conj:["白話連詞宜換成文言連詞：因為→以／蓋，但是→然／顧，而且→且／亦，如果→若／苟，並且→且／又，只是→但／特。",[["蓋文王拘而演《周易》。","司馬遷〈報任安書〉（蓋）"],["苟志於仁矣，無惡也。","《論語・里仁》（苟）"],["不義而富且貴，於我如浮雲。","《論語・述而》（且）"]]],
+suoyi:["「所以」表結果是白話，文言用「故」「是以」。「所以＋動詞」（用來…的方法）才是文言。",[["師者，所以傳道受業解惑也。","韓愈〈師說〉（所以）"],["求也退，故進之；由也兼人，故退之。","《論語・先進》（故）"]]],
+ranhou:["「然後」文言本有，表「這樣之後才」；若只是「接著」，文言可用「乃」「既而」「遂」。",[["歲寒，然後知松柏之後凋也。","《論語・子罕》"]]],
+suiran:["「雖然，」獨立成句是文言（雖然如此）。「雖然…但是…」的複句是白話，文言單用「雖」。",[["雖然，每至於族，吾見其難為。","《莊子・養生主》"]]],
+keyi:["「可以」在文言＝「可用來」，後多接及物動詞（可以為師）；只表「能夠」時，文言多用「可」「能」。",[["溫故而知新，可以為師矣。","《論語・為政》"]]],
+adv:["非常、十分、其實等雙音節副詞多屬白話，文言用「甚」「殊」「頗」。「非常之人」「十分之一」「其實皆什一」是文言。",[["甚矣吾衰也！","《論語・述而》（甚）"],["蓋世必有非常之人，然後有非常之事。","《史記・司馬相如列傳》"],["其實皆什一也。","《孟子・滕文公上》"]]],
+w2:["雙音節白話詞，文言多用單字：已經→已／既，開始→始，沒有→無／未，不是→非，看見→見，聽見→聞，今天→今，突然→忽，覺得→以為。",[["始吾於人也，聽其言而信其行；今吾於人也，聽其言而觀其行。","《論語・公冶長》（始、今）"],["見賢思齊焉，見不賢而內自省也。","《論語・里仁》（見）"],["非禮勿視，非禮勿聽。","《論語・顏淵》（非）"],["忽逢桃花林，夾岸數百步。","陶淵明〈桃花源記〉（忽）"]]],
+loc:["方位複詞是白話，文言用單字（中、內、上、下、前、後）；更加、越來越，文言用「愈」「益」「彌」。",[["瞻之在前，忽焉在後。","《論語・子罕》"],["樂亦在其中矣。","《論語・述而》"],["表裏山河，必無害也。","《左傳・僖公二十八年》（表裏）"]]],
+di:["「慢慢地」的「地」是白話狀語助詞，文言直接以「徐」「漸」「忽」等副詞修飾動詞。",[]],
+suoyou:["「所有＋名詞」是白話；「所有之物」「所有者」是文言（所擁有）。",[]],
+dongxi:["「東西」指物品是白話，文言稱「物」；表方向（東西南北、東西兩廂）則是文言。",[]],
+mod:["現代名詞直接入文會破壞古典語感，宜改以文言新名（如「掌中靈匣」），或以「世人所謂某某者」點明。",[]],
+pun:["此符號較少見於《聊齋誌異》通行標點本（多用 ，。、；：？！ 與「」『』《》），僅供參考，可自行斟酌。",[]],
+simp:["出現簡體字，請改為繁體中文（臺灣正體）。",[]],
+fmt:["阿拉伯數字、英文字母與半形標點不屬文言用字，請改漢字數字與全形標點。",[]]
+};
+const AL="[他她它我你人眾]";
+const LX=[ // [類別,詞(正規式),預設層級,KB鍵,文言用法(@代表本詞；!開頭者優先於白話判定),白話特徵]
+["mod","手機|智慧型|社群|盲盒|扭蛋|手搖|外送|網路|網站|螢幕|訊息|按讚|追蹤|訂閱|充電|電池|平台|演算法|遊戲|直播|電腦|電話|網紅|貼文|限時動態|短影音|app|ai|wi-?fi","S","mod"],
+["pun","…+|⋯+|—+|[（）()【】\\[\\]“”‘’\"'·・]|[，。；：]{2,}","S","pun"],
+["fmt","[0-9０-９]+|[a-z]+|[,;:!?]|\\.(?!\\d)","S","fmt"],
+["fmt","[这们个为说时来对会过还没样开关发见后国学应与从实点长经无动头刚种问间听观现门书马鸟鱼车东气乐兴难爱买卖写读记认让请谁谢议论设许该话语误调谈]","S","simp"],
+["bai","著","M","zhe",["![穿身衣披]@","@[衣冠履袍衫服裝裳裙襪鞋帽甲錦素青白紅黃綠紫玄黑朱藍]","@[我吾其汝爾][^，。]{0,3}[衣冠履袍衫服裝裳裙襪鞋帽甲]","@《","@[述書作錄論傳詩文名稱手力眼意實墨色想落]","[顯卓昭彰土附編專撰合]@","@於"],"[看拿握抱帶跟隨靠守盯望笑哭說走站坐躺想等接沿順向對按憑照朝拖扛提背捧抓追跑飛睡活唱喊叫愣瞪瞧摟含咬低仰]@"],
+["bai","了","S","le",["@[然無不結卻悟了]","[未終了]@"]],
+["bai","的","S","de",["目@","@[確然皪]"]],
+["syn","被","M","bei",["@[髮服褐褥覆澤甲及衣謗害殺執擒困囚俘辱]"],"@"+AL],
+["syn","把","S","ba",["@[握持玩柄酒臂盞筆]"]],
+["syn","讓","M","rang",["[謙辭禮推揖責]@","@[位國]"],"@"+AL],
+["bai","你們|我們|他們|她們|它們|你|妳|她","S","ta"],
+["bai","他","S","ta",["@[日人鄉處方故]"]],
+["bai","它","S","ta",["@山"]],
+["bai","為什麼|什麼|怎麼|怎樣|怎|哪|多麼|那麼|這麼|嗎|呢|吧|啊|呀|喔|哦|嘛|喲|啦","S","q",["@喃"]],
+["bai","這|那","S","zhe2",["@[得堪]"]],
+["bai","因為|但是|可是|而且|如果|並且|還是|只是","S","conj"],
+["bai","所以","M","suoyi",["!@[然為致能成使傳治養教遊行]"],"[，。；：？！]@"],
+["bai","然後","M","ranhou"],
+["bai","雖然","M","suiran",["@，"]],
+["bai","可以","M","keyi",["@[為知見觀喻言已矣得]"]],
+["bai","非常|十分","S","adv",["@之"]],
+["bai","其實","S","adv",["@[皆維惟]"]],
+["bai","所有","S","suoyou",["@[之者]"]],
+["bai","東西","S","dongxi",["[南北]@","@[南北兩廂廊二方岸向]"]],
+["bai","(?:慢慢|輕輕|默默|悄悄|靜靜|緩緩|漸漸|不斷|突然|忽然|急忙|匆匆|狠狠|深深|重重|緊緊)地","S","di"],
+["bai","已經|正在|開始|一直|突然|特別|真的|一些|一點|一個|兩個|每個|沒有|不是|就是|覺得|時候|現在|今天|昨天|明天|每天|發現|變成|變得|看見|看到|聽到|聽見|得到|得很|得多|很","S","w2"],
+["syn","裡面|裡|裏|上面|下面|外面|旁邊|前面|後面|更加|比較|越來越","S","loc",["表@"]]
+];
+const CAT={bai:"白話虛詞與詞彙",syn:"白話句式",mod:"現代詞未文言化",fmt:"格式與用字",pun:"少見標點"};
+const FIX={
+bai:"嚴禁使用白話虛詞與詞彙，如「的、了、著（持續貌）、他們、這、那、什麼、因為、所以、但是、已經、沒有」，一律改用「之、矣、其、此、彼、何、以、故、然、已、無」等文言詞。",
+syn:"不得使用「被＋人」「把」「讓」及「裡面、上面、旁邊」等白話句式與方位詞；被動用「為…所…」，處置用「以…」「將…」。",
+mod:"現代事物不得以原名直書，須改以文言新名稱或異人、異物之名稱之，僅於「異史氏曰」中可點明世人所謂某物。",
+fmt:"全文不得出現阿拉伯數字、英文字母與半形標點；數字一律用漢字。",
+pun:"標點依《聊齋誌異》通行標點本習慣，以「，。、；：？！」及「」『』《》為主，避免刪節號、破折號、括號、【】與西式引號。",
+simp:"所有中文字一律使用繁體中文（臺灣正體），不得出現任何簡體字或其他非繁體中文的字符。",
+fake:"勿以堆砌「之乎者也」充作文言，虛詞須合乎文法，寧可句短意足。",
+long:"句子須短而有節奏，兩個標點之間不超過二十字，多用四字、六字句。",
+len:"全文（含異史氏曰）嚴格控制在五百至六百字。",
+yi:"最後一段須以「異史氏曰：」起首，直接承接正文，並以反詰句收束。",
+head:"全文不得出現「小說本體」「異史氏曰」等獨立標題或【】標記；異史氏曰只作為最後一段的起首，不分兩部分。"
+};
+const MARK=["由是","自是","頃之","俄而","遂","乃","蓋","咸","亦","嘗","豈","焉","矣","曰","某","其","則","然"];
+const X=(r,pre,w,post)=>new RegExp(r.replace(/@/g,"\u0001[^\u0002]*\u0002")).test(pre+"\u0001"+w+"\u0002"+post);
+
+const EX={
+"著":[["穿戴","脫我戰時袍，著我舊時裳。","〈木蘭詩〉"],["撰述","屈原放逐，著《離騷》。","《史記・太史公自序》"]],
+"了":[["了了（聰慧）","小時了了，大未必佳。","《世說新語・言語》"]],
+"的":[["的然（明顯）","小人之道，的然而日亡。","《中庸》"]],
+"被":[["遭受","信而見疑，忠而被謗。","《史記・屈原賈生列傳》"],["披覆","微管仲，吾其被髮左衽矣。","《論語・憲問》"]],
+"把":[["握持","明月幾時有？把酒問青天。","蘇軾〈水調歌頭〉"]],
+"讓":[["謙讓","能以禮讓為國乎，何有？","《論語・里仁》"]],
+"他":[["他人、他日（別的）","宛其死矣，他人是愉。","《詩經・唐風・山有樞》"],["","他日，又獨立，鯉趨而過庭。","《論語・季氏》"]],
+"所以":[["用以…的方法","師者，所以傳道受業解惑也。","韓愈〈師說〉"]],
+"然後":[["這樣之後才","歲寒，然後知松柏之後凋也。","《論語・子罕》"]],
+"雖然":[["雖然如此","雖然，每至於族，吾見其難為。","《莊子・養生主》"]],
+"可以":[["可用來","溫故而知新，可以為師矣。","《論語・為政》"]],
+"非常":[["不尋常","蓋世必有非常之人，然後有非常之事。","《史記・司馬相如列傳》"]],
+"其實":[["其果實","其實皆什一也。","《孟子・滕文公上》"]],
+"裡":[["裏（內）","表裏山河，必無害也。","《左傳・僖公二十八年》"]],
+"裏":[["裏（內）","表裏山河，必無害也。","《左傳・僖公二十八年》"]]
+};
+const pN=v=>{v=(v||"").replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));let m=v.match(/\d+/);if(m)return +m[0];const cn={一:1,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};m=v.match(/([一二三四五六七八九])\s*千/);if(m)return cn[m[1]]*1000;m=v.match(/([一二三四五六七八九])\s*百/);return m?cn[m[1]]*100:0};
+function scan(t){
+ let hits=[];
+ LX.forEach(([c,re,tier,key,ok=[],bad],i)=>{
+  for(const m of t.matchAll(new RegExp(re,"gi"))){
+   const w=m[0],s=m.index,e=s+w.length,pre=t.slice(Math.max(0,s-4),s),post=t.slice(e,e+4);
+   const chk=l=>l.some(r=>X(r,pre,w,post));
+   if(chk(ok.filter(r=>r[0]==="!").map(r=>r.slice(1))))continue;
+   let tr=tier;
+   if(bad&&X(bad,pre,w,post))tr="S";
+   else if(chk(ok.filter(r=>r[0]!=="!")))continue;
+   hits.push({s,e,c,tok:w,tier:tr,key,i});
+  }});
+ hits.sort((a,b)=>a.s-b.s||a.i-b.i);
+ let last=0;return hits.filter(h=>h.s>=last&&(last=h.e,true));
+}
+
+let LASTFB=[];
+const paras=t=>t.split(/\n+/).map(x=>x.trim()).filter(x=>hc(x)>=12);
+function render6(){
+ const o=$("#story").value.replace(/^#{1,6}\s*/gm,"").replace(/\*\*|__|`/g,"").trim(),w=$("#t5a").value.trim(),e=$("#t5b").value.trim();
+ if(!o||!w){$("#rep6").innerHTML='<p>請先完成第三步（貼上小說）與第五步（貼上白話文版本），再進行複測。</p><div class="row"><button class="btn" data-go="5">回到第五步</button></div>';return}
+ const wb=w.split(/生難字詞[：:]/)[0],cw=wb.replace(/[\s，。；：？！、「」『』（）]/g,"");
+ const po=paras(o).length,pw=paras(wb).length,pe=e?paras(e.replace(/[A-Za-z]/g,"一")).length:0,target=pN(S.b.r4);
+ const ratio=hc(wb)/(hc(o)||1);
+ const cl=o.split(/[，。；：？！、「」『』（）\s]+/).filter(x=>x.length>=6),shared=cl.filter(c=>cw.includes(c));
+ const sc=shared.reduce((a,c)=>a+c.length,0)/(hc(o)||1);
+ const whiteC=shared.filter(c=>scan(c).some(h=>h.tier==="S"&&(h.c==="bai"||h.c==="syn")));
+ const topicIn=S.topic&&o.includes(S.topic);
+ const eng=!e?null:/Chronicler|remarks/i.test(e);
+ const fx=[],ck=[];
+ const add=(st,a,b,field,fix)=>{ck.push([st,a,b,field]);if(fix&&st!=="ok")fx.push(fix)};
+ add(sc<=.1&&!whiteC.length?"ok":whiteC.length>=3||sc>.25?"bad":"warn",`原作與白話譯本相同的句子：${shared.length} 句（佔原作約 ${(sc*100).toFixed(0)}%）`,whiteC.length?`其中 ${whiteC.length} 句含白話詞，疑為白話句。`:"多為專有名詞或成語，請自行判斷。","風格","上一版作品仍有與白話幾乎相同的句子，這次須全部寫成文言：句子以四字、六字短句為主，省略主語與連詞，每句至少使用一個文言虛詞（如「遂、乃、蓋、俄而、由是」）。"+(whiteC.length?"上一版的反例（不得再出現類似寫法）：\n"+whiteC.slice(0,3).map(c=>"  「"+c+"」").join("\n"):""));
+ add(ratio>=1.4?"ok":"warn",`白話譯本長度為原作的 ${ratio.toFixed(1)} 倍`,ratio>=1.4?"文言壓縮度正常。":"譯本與原作長度相近，原作可能不夠精簡。","風格","文言須精煉：省略可推知的主語、代詞與連詞，一事一句，避免逐字照白話敘述。");
+ add(!target||po===target?"ok":"warn",`原作 ${po} 段（你設定 ${target||"未設"} 段）`,!target||po===target?"段數符合設定。":"段數與你的設定不同。","回應",`全文必須「恰好 ${target} 段」，段與段之間空一行，異史氏曰為第 ${target} 段，不得多於或少於。`);
+ add(po===pw?"ok":"warn",`白話譯本 ${pw} 段`,po===pw?"與原作對應。":"與原作段數不同，原作段落劃分可能不明確。","回應","每段須以空行明確分隔，一段只寫一個情節單位。");
+ if(e)add(pe===po?"ok":"warn",`英文版本 ${pe} 段`,pe===po?"與原作對應。":"與原作段數不同。","回應",null);
+ if(e)add(eng?"ok":"warn",eng?"英文版本有論贊":"英文版本未見論贊","異史氏曰是否完整保留。","回應",eng?null:"最後一段「異史氏曰」不可省略。");
+ add(topicIn?"warn":"ok",topicIn?`原作直呼「${esc(S.topic)}」`:"未直呼現代名稱",topicIn?"現代名稱破壞古典語感。":"符合要求。","風格",`全文不得出現「${S.topic}」一詞，須另創文言新名稱稱之，僅可在異史氏曰以「世人所謂某某者」點明。`);
+ LASTFB.forEach(x=>{if(!fx.includes(x))fx.push(x)});
+ const bad=ck.filter(c=>c[0]!=="ok");
+ const body=buildPrompt().replace(/^[^\n]*\n\n/,"");
+ const fixed=`請依下列六項要求寫作，並一次產出三個版本，依序為【文言原文】、【白話文版本】、【English Version】，版本之間空一行，除版本標題外不加任何額外說明。文言原文中不得提及蒲松齡、《聊齋誌異》、本指令或創作說明，也不得引用詩句或題詞。所有中文字一律使用繁體中文（臺灣正體），不得出現任何簡體字或其他非繁體中文的字符。\n\n${body}\n\n【修正要求（根據複測結果）】\n${(fx.length?fx:["本次複測未發現明顯問題，請維持上述要求，並特別留意文言用字精煉。"]).map(x=>"- "+x).join("\n")}\n\n【三個版本的輸出規定】\n一、文言原文：嚴格依【回應】欄的字數、段數與格式；寫完後先自行檢查，若出現「的、了、著（持續貌）、他們、這、那、什麼、因為、所以、但是、已經、沒有」等白話詞，須先改成文言再輸出。\n二、白話文版本：逐段對應文言原文，段落數相同，最後一段「異史氏曰」一併翻譯；忠實原意，不增刪情節；內文不標示注音，生難字詞（罕見字、難讀字、文言詞彙）集中在譯文之後，另起一行以「生難字詞：」列出三至五項，格式為「詞語（注音符號）：白話解釋」；所有標點使用全形。\n三、English Version：忠實傳達原意與氣氛，段落數與原文相同；人名以漢語拼音音譯，首次出現時以全形括號（）附上中文；最後一段譯為以「The Chronicler of the Strange remarks:」起首的論贊並保留反詰語氣；譯文後另起一行以「Key Terms:」列出三至五個詞彙的英文譯法；除括號用全形（）外，其餘標點一律使用半形。\n三個版本的段落數必須一致。\n四、文字規定：除英文版本的英文字母與注音符號外，所有文字一律使用繁體中文（臺灣正體），不得出現任何簡體字或其他非繁體中文的字符。`;
+ $("#rep6").innerHTML=`<div class="sum">${ck.map(([st,a,b,f])=>`<div><b class="${st}">${st==="ok"?"✓":st==="warn"?"△":"✗"} ${a}</b><br>${b}${st!=="ok"?`<br><small>相關指令欄位：${f}</small>`:""}</div>`).join("")}</div>
+ ${shared.length?`<h3>原作與白話譯本相同的句子</h3><ul class="issues">${shared.slice(0,12).map(c=>`<li>${esc(c)} <span class="tag ${whiteC.includes(c)?"t-S":"t-M"}">${whiteC.includes(c)?"疑為白話":"請判斷"}</span></li>`).join("")}</ul><p class="q">若是人名、地名或成語，屬正常保留；若是白話句，代表原作沒有真正寫成文言。</p>`:""}
+ <h3>診斷：是指令不夠明確嗎？</h3>
+ ${bad.length?`<p>${[...new Set(bad.map(c=>c[3]))].map(f=>"「"+f+"」欄").join("、")}的要求不夠具體，AI 容易照一般白話習慣書寫。修正版指令已把問題轉成明確的限制條件並附上反例，同時要求 AI 一次產出文言原文、白話文版本與英文版本，並先自我檢查再輸出。</p>`:"<p>三個版本互相對照後，沒有發現明顯的指令問題。修正版指令仍補上「三版本一次產出」與「寫完先自我檢查」的規定，可直接用來重做一輪。</p>"}
+ <h3>修正版指令</h3><pre>${esc(fixed)}</pre>
+ <div class="row"><button class="btn p" id="cp6">複製修正版指令</button><button class="btn" data-go="2">回到第二步修改欄位</button><button class="btn" data-go="5">回到第五步</button></div>`;
+ $("#cp6").onclick=ev=>copy(fixed,ev.target);
+}
+$("#to6").onclick=()=>unlock(6);
+function render5(){
+ const st=$("#story").value.trim();
+ $("#no5").hidden=!!st;
+ $("#p5").textContent=`請將下列文言短篇小說，依序產出兩個版本：【白話文版本】與【English Version】。\n\n一、白話文版本\n1. 逐段對應原文，段落數相同，最後一段「異史氏曰」也一併翻譯。\n2. 忠實原意，不增刪情節；人物、地點的稱呼前後一致；使用現代白話與全形標點。\n3. 譯文內文不要以括號或任何方式標示注音，保持行文流暢。\n4. 生難字詞（罕見字、難讀字、文言詞彙）一律集中在譯文之後，另起一行，以「生難字詞：」列出三至五項，每項格式為「詞語（注音符號）：白話解釋」，例如「狷介（ㄐㄩㄢˋ ㄐㄧㄝˋ）：性情正直，不肯同流合汙」。\n\n二、English Version\n1. 忠實傳達原意與氣氛，不增刪情節；段落數與原文相同。\n2. 採文學性的敘事語氣，人物與地點的稱呼前後一致；人名以漢語拼音音譯，並在首次出現時以全形括號（）附上中文。\n3. 最後一段「異史氏曰」請譯為以「The Chronicler of the Strange remarks:」起首的論贊，並保留其反詰語氣。\n4. 譯文之後另起一行，以「Key Terms:」列出三至五個文化或文言詞彙的英文譯法與簡短說明。\n\n輸出方式：先輸出【白話文版本】，空一行後再輸出【English Version】；兩個版本都不加標題以外的額外說明。\n標點規定：【白話文版本】所有標點符號一律使用全形標點（，。：；！？「」（））；【English Version】除括號使用全形（）之外，其餘標點符號（, . : ; ! ? " '）一律使用半形，單字之間以半形空格分隔。\n文字規定：除英文版本的英文字母與注音符號外，所有文字一律使用繁體中文（臺灣正體），不得出現任何簡體字或其他非繁體中文的字符。\n\n【文言原文】\n${st}`;
+ cnt5();
+}
+const hc=v=>(v.match(/[\u4e00-\u9fff]/g)||[]).length;
+function cnt5(){$("#c5a").textContent=`白話文版本：${hc($("#t5a").value)} 字`;$("#c5b").textContent=`英文版本：${(($("#t5b").value.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)||[]).length)} 字（words）`}
+$("#t5a").oninput=$("#t5b").oninput=cnt5;
+$("#cp5").onclick=e=>copy($("#p5").textContent,e.target);
+$("#cpAll").onclick=e=>copy(`【文言原作】\n${$("#story").value.trim()}\n\n【白話譯文】\n${$("#t5a").value.trim()}\n\n【英文版本】\n${$("#t5b").value.trim()}`,e.target);
+$("#to7").onclick=()=>unlock(7);
+let TERMS=[];
+const pp=x=>(x||"").split(/\n+/).map(a=>a.trim()).filter(a=>a&&!/^[【\[][^】\]]*[】\]]$/.test(a));
+function parse3(t){
+ const M=[["w",/【\s*文言[^】]*】/],["b",/【\s*白話[^】]*】/],["e",/【\s*English[^】]*】/i]];
+ const pos=M.map(([k,r])=>{const m=t.match(r);return m?{k,i:m.index,l:m[0].length}:null}).filter(Boolean).sort((a,b)=>a.i-b.i),o={};
+ pos.forEach((q,n)=>{o[q.k]=t.slice(q.i+q.l,n+1<pos.length?pos[n+1].i:t.length).trim()});return o;
+}
+const toBlob=(c,q)=>new Promise(r=>c.toBlob(r,"image/jpeg",q));
+const CN=["一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六"];
+// 配色取自「莫蘭迪色系 36 色」色卡，內文用色略加深以利閱讀
+const THEMES=[
+{k:"blue",n:"天青",bg:"#f1f4f4",text:"#3f4a50",title:"#748690",sub:"#af8d74",cred:"#94a2ab",label:"#7c8e7e",w:"#6b5a4a",e:"#5c6e5e",note:"#8d6f58",f1:"#748690",f2:"#af8d74",f3:"#c3ccd3",corner:"#7c8e7e",pn:"#94a2ab"},
+{k:"red",n:"胭脂",bg:"#fef4f2",text:"#4d3433",title:"#9e6462",sub:"#748690",cred:"#af8d74",label:"#7c8e7e",w:"#586973",e:"#6a7d6c",note:"#85514f",f1:"#c17e76",f2:"#94a2ab",f3:"#e4b19e",corner:"#7c8e7e",pn:"#9e6462"},
+{k:"green",n:"竹青",bg:"#f3f7f2",text:"#3b463d",title:"#7c8e7e",sub:"#b1915e",cred:"#a0a998",label:"#9a7c4a",w:"#586973",e:"#5a6e5d",note:"#8d6f58",f1:"#7c8e7e",f2:"#b1915e",f3:"#b7c7ac",corner:"#748690",pn:"#a0a998"},
+{k:"rose",n:"桃夭",bg:"#fef4eb",text:"#4b3d3b",title:"#b97f6c",sub:"#8e8797",cred:"#af8d74",label:"#7c8e7e",w:"#6f6a80",e:"#6a7d6c",note:"#9c6b5c",f1:"#e4b19e",f2:"#a09db0",f3:"#ceccda",corner:"#c17e76",pn:"#a09db0"}
+];
+let THEME="blue";
+const hsl=(h,s,l)=>`hsl(${((Math.round(h)%360)+360)%360},${Math.round(s)}%,${l}%)`;
+const CUSTOM={h:200,s:30};
+const derive=(h,s)=>({k:"custom",n:"自訂",bg:hsl(h,35,97),text:hsl(h,18,22),title:hsl(h,s,40),sub:hsl(h+35,s*.85,50),cred:hsl(h,s*.6,52),label:hsl(h+120,s*.8,40),w:hsl(h+200,s*.8,40),e:hsl(h+130,s*.75,36),note:hsl(h+20,s*.75,42),f1:hsl(h,s,48),f2:hsl(h+40,s*.8,55),f3:hsl(h,s*.6,82),corner:hsl(h+120,s*.7,48),pn:hsl(h+40,s*.8,48)});
+const getTheme=()=>THEME==="custom"?derive(CUSTOM.h,CUSTOM.s):(THEMES.find(t=>t.k===THEME)||THEMES[0]);
+const swHTML=t=>[t.title,t.f2,t.label,t.note].map(c=>`<span class="sw" style="background:${c}"></span>`).join("");
+const thBtns=()=>THEMES.map(t=>`<button class="chip${THEME===t.k?" on":""}" data-th="${t.k}">${swHTML(t)} ${t.n}</button>`).join("")+`<button class="chip${THEME==="custom"?" on":""}" data-th="custom">自訂顏色</button>`;
+async function buildPages(pageH,info){
+ await document.fonts.load('20px "Noto Serif TC"').catch(()=>{});
+ const T=getTheme(),W=1240,M=140,CW=W-2*M,ctx=document.createElement("canvas").getContext("2d");
+ const FT=(sz,w)=>`${w} ${sz}px "Noto Serif TC","Songti TC","PMingLiU",serif`;
+ const wrap=(txt,font,maxW)=>{ctx.font=font;const out=[];txt.split("\n").forEach(par=>{let line="";for(const tk of par.match(/[A-Za-z0-9’'.,:;!?"()\-]+\s*|\s+|[^\sA-Za-z0-9’'.,:;!?"()\-]/g)||[]){const t=line+tk;if(ctx.measureText(t).width>maxW&&line&&!/^[，。、；：？！」』）》〉]$/.test(tk)){out.push({s:line.trimEnd(),j:1});line=tk.trimStart()}else line=t}if(line)out.push({s:line.trimEnd(),j:0})});return out};
+ const lay=(items,k,lk)=>{const ls=[];let y=0;items.forEach(o=>{const sz=Math.round(o.sz*k),w=o.w||400,x=o.x||0;y+=Math.round((o.gap||0)*k);for(const l of wrap(o.txt,FT(sz,w),CW-x)){ls.push({t:l.s,f:FT(sz,w),c:o.c||T.text,x,y:y+sz,jw:l.j?CW-x:0});y+=Math.round(sz*lk)}});return{ls,h:y}};
+ const hd=lay([{txt:"聊齋新編．"+info.title,sz:58,w:600,c:T.title},{txt:`${info.cls}${info.seat}　${info.nm}`,sz:28,c:T.sub,gap:6},{txt:"115 學年度 新北市立板橋高級中學 高二國文 L6 勞山道士",sz:22,c:T.cred}].concat(info.ai||info.model?[{txt:"使用的生成式 AI："+[info.ai,info.model].filter(Boolean).join("　"),sz:22,c:T.cred}]:[]),1,1.9);
+ const mk=(ls,dy)=>ls.map(l=>({...l,x:M+l.x,y:M+dy+l.y}));
+ const pgs=[...$$(".pg")],pages=[];
+ pgs.forEach((pg,i)=>{
+  const w=pg.querySelector(".tr.w"),e=pg.querySelector(".tr.e");
+  const items=[{txt:`第${CN[i]||i+1}段`,sz:26,w:600,c:T.label},{txt:pg.querySelector(".cl").textContent,sz:34,gap:10}];
+  if(!w.hidden)items.push({txt:w.textContent,sz:28,c:T.w,x:30,gap:18});
+  if(!e.hidden)items.push({txt:e.textContent,sz:26,c:T.e,x:30,gap:18});
+  pg.querySelectorAll(".gn .n").forEach(n=>items.push({txt:n.textContent,sz:24,c:T.note,x:30,gap:12}));
+  const top=i?0:hd.h+50,avail=pageH-2*M-top;
+  let k=1,r=lay(items,k,1.9);
+  while(r.h>avail&&k>.5){k=Math.round((k-.04)*100)/100;r=lay(items,k,Math.max(1.55,1.9-(1-k)*1.2))}
+  let ls=mk(r.ls,top);if(i===0)ls=mk(hd.ls,0).concat(ls);
+  if(r.h>avail){const cur=ls.filter(l=>l.y<=pageH-M),rest=ls.filter(l=>l.y>pageH-M);pages.push(cur);if(rest.length){const d=rest[0].y-(M+(+rest[0].f.match(/(\d+)px/)[1]));pages.push(rest.map(l=>({...l,y:l.y-d})))}}
+  else pages.push(ls);
+ });
+ if(!pgs.length)pages.push(mk(hd.ls,0));
+ return pages.map((ls,pi)=>{const c=document.createElement("canvas");c.width=W;c.height=pageH;const g=c.getContext("2d"),H=pageH;
+  g.fillStyle=T.bg;g.fillRect(0,0,W,H);
+  g.strokeStyle=T.f1;g.lineWidth=8;g.strokeRect(36,36,W-72,H-72);
+  g.strokeStyle=T.f2;g.lineWidth=2;g.strokeRect(56,56,W-112,H-112);
+  g.strokeStyle=T.f3;g.lineWidth=2;g.setLineDash([10,8]);g.strokeRect(80,80,W-160,H-160);g.setLineDash([]);
+  g.fillStyle=T.corner;[[56,56],[W-56,56],[56,H-56],[W-56,H-56]].forEach(([x,yy])=>g.fillRect(x-14,yy-14,28,28));
+  g.textBaseline="alphabetic";g.textAlign="left";ls.forEach(l=>{g.font=l.f;g.fillStyle=l.c;const jw=l.jw?l.jw+M-M:0;if(!jw){g.fillText(l.t,l.x,l.y);return}const u=l.t.match(/[A-Za-z0-9’'.,:;!?"()\-]+|\s+|[^\sA-Za-z0-9’'.,:;!?"()\-]/g)||[],sp=u.filter(q=>/^\s+$/.test(q)).length,ex=jw-u.reduce((a,q)=>a+g.measureText(q).width,0);if(ex<=0||ex>jw*.5||u.length<2){g.fillText(l.t,l.x,l.y);return}const add=ex/(sp||u.length-1);let x=l.x;u.forEach((q,i)=>{g.fillText(q,x,l.y);x+=g.measureText(q).width+((sp?/^\s+$/.test(q):i<u.length-1)?add:0)})});
+  g.font=FT(22,400);g.fillStyle=T.pn;g.textAlign="center";g.fillText(`— ${pi+1} —`,W/2,H-104);return c});
+}
+function pdfFrom(jp,w,h){
+ const enc=new TextEncoder(),parts=[],offs=[];let off=0;
+ const push=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);off+=b.length};
+ const obj=(id,fn)=>{offs[id]=off;push(`${id} 0 obj\n`);fn();push("\nendobj\n")};
+ const n=jp.length;push("%PDF-1.4\n");
+ obj(1,()=>push("<< /Type /Catalog /Pages 2 0 R >>"));
+ obj(2,()=>push(`<< /Type /Pages /Count ${n} /Kids [${jp.map((_,i)=>`${3+3*i} 0 R`).join(" ")}] >>`));
+ jp.forEach((j,i)=>{const p=3+3*i,c=`q 595 0 0 842 0 0 cm /Im${i} Do Q`;
+  obj(p,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im${i} ${p+2} 0 R >> >> /Contents ${p+1} 0 R >>`));
+  obj(p+1,()=>push(`<< /Length ${c.length} >>\nstream\n${c}\nendstream`));
+  obj(p+2,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.length} >>\nstream\n`);push(j);push("\nendstream")})});
+ const xr=off,tot=3*n+3;push(`xref\n0 ${tot}\n0000000000 65535 f \n`);
+ for(let id=1;id<tot;id++)push(String(offs[id]).padStart(10,"0")+" 00000 n \n");
+ push(`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+ return new Blob(parts,{type:"application/pdf"});
+}
+async function doExport(){
+ const xs=$("#xs"),v=k=>($("#"+k).value||"").trim();
+ let cls=v("i-cls"),seat=v("i-seat");const nm=v("i-name"),title=v("i-title")||S.topic||"作品";
+ if(!cls||!seat||!nm){xs.textContent="請先在上方填寫班級、座號與姓名。";return}
+ if(/^\d$/.test(seat))seat="0"+seat;
+ const file=`${cls}${seat} ${nm} 《聊齋新編．${title}》.pdf`;
+ try{
+  const dl=window.claude?await claude.use("downloads"):null;
+  xs.textContent="製作中⋯";
+  const cs=await buildPages(1754,{cls,seat,nm,title,ai:v("i-ai"),model:v("i-model")}),js=[];
+  for(const c of cs)js.push(new Uint8Array(await(await toBlob(c,.92)).arrayBuffer()));
+  const pdf=pdfFrom(js,1240,1754);
+  if(dl)await dl.save({filename:file,data:pdf});
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(pdf);a.download=file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+  xs.textContent="已匯出："+file;
+ }catch(e){xs.textContent=e&&e.code==="declined"?"已取消下載。":"匯出失敗（"+((e&&e.code)||(e&&e.message)||"未知原因")+"）"}
+}
+function mk7(){
+ const o=parse3($("#t7").value);
+ if(!o.w){$("#book").innerHTML='<p>找不到【文言原文】標記，請確認貼上的內容含有【文言原文】【白話文版本】【English Version】三個標題。</p>';return}
+ const [bb,tm]=(o.b||"").split(/生難字詞\s*[：:]/),[eb,kt]=(o.e||"").split(/Key Terms\s*[：:]/i);
+ const W=pp(o.w),B=pp(bb),E=pp(eb);
+ TERMS=[];(tm||"").split(/\n+/).forEach(l=>{const m=l.match(/^[\s\d.、\-*•]*([^（(：:\s]+)\s*[（(]([^）)]*)[）)]\s*[：:]\s*(.+)$/);if(m)TERMS.push({w:m[1],z:m[2].trim(),m:m[3].trim()})});
+ TERMS.sort((a,b)=>b.w.length-a.w.length);
+ const re=TERMS.length?new RegExp(TERMS.map(x=>x.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g"):null;
+ const warn=(B.length!==W.length||E.length!==W.length)?`<p class="q">提醒：三種語言段落數不同（文言 ${W.length}、白話 ${B.length}、英文 ${E.length}），對應可能錯位，請檢查 AI 的輸出。</p>`:"";
+ $("#book").innerHTML=`<h3>作品<small>文言 ${W.length} 段　白話 ${B.length} 段　英文 ${E.length} 段</small></h3>${warn}
+ <p class="q" style="margin:8px 0 4px">PDF 配色</p><div class="acts" id="themes">${thBtns()}</div>
+ <div class="acts" style="align-items:center"><label class="q" style="margin:0" for="c-h">拉動光譜選色</label><input type="range" class="spec" id="c-h" min="0" max="360" value="${CUSTOM.h}"><label class="q" style="margin:0" for="c-s">濃淡</label><input type="range" id="c-s" min="10" max="60" value="${CUSTOM.s}"><span id="c-sw">${swHTML(derive(CUSTOM.h,CUSTOM.s))}</span></div>
+ <div class="acts"><button class="chip" data-x="pdf">匯出 PDF</button></div><p class="q" id="xs">PDF 會依目前展開的白話、英文與字詞注音輸出；請先填寫上方的班級、座號、姓名與篇名。白話與英文的文字框可直接點擊修改，匯出的 PDF 會採用修改後的內容。</p>
+ <div class="acts"><button class="chip" data-all="w">全部顯示白話</button><button class="chip" data-all="e">全部顯示英文</button><button class="chip" data-all="x">全部收合</button></div>
+ ${W.map((x,i)=>`<div class="pg"><p class="cl">${re?esc(x).replace(re,m=>`<span class="gw" data-t="${m}" role="button" tabindex="0">${m}</span>`):esc(x)}</p><div class="btns"><button class="chip" data-v="w">白話</button><button class="chip" data-v="e">English</button></div><div class="tr w" hidden>${B[i]?esc(B[i]):"（無對應段落）"}</div><div class="tr e" hidden lang="en">${E[i]?esc(E[i]):"(no matching paragraph)"}</div><div class="gn"></div></div>`).join("")}
+ ${TERMS.length?`<h3>生難字詞</h3><ul class="issues">${TERMS.map(x=>`<li><b>${esc(x.w)}</b>（${esc(x.z)}）：${esc(x.m)}</li>`).join("")}</ul>`:""}
+ ${kt?`<h3>Key Terms</h3><div class="tr e" lang="en">${esc(kt.trim())}</div>`:""}`;
+}
+$("#mk7").onclick=()=>{mk7();$$("#book .pg .tr").forEach(t=>{try{t.contentEditable="plaintext-only"}catch(e){t.contentEditable="true"}t.spellcheck=false;t.onpaste=ev=>{ev.preventDefault();document.execCommand("insertText",false,ev.clipboardData.getData("text/plain"))}})};
+$("#book").oninput=e=>{if(e.target.id==="c-h"||e.target.id==="c-s"){CUSTOM.h=+$("#c-h").value;CUSTOM.s=+$("#c-s").value;THEME="custom";$$("[data-th]").forEach(q=>q.classList.toggle("on",q.dataset.th==="custom"));$("#c-sw").innerHTML=swHTML(derive(CUSTOM.h,CUSTOM.s))}};
+$("#book").onclick=e=>{
+ const tb=e.target.closest("[data-th]");if(tb){THEME=tb.dataset.th;$$("[data-th]").forEach(q=>q.classList.toggle("on",q===tb));return}
+ const xb=e.target.closest("[data-x]");if(xb){doExport();return}
+ const g=e.target.closest(".gw");
+ if(g){const box=g.closest(".pg").querySelector(".gn"),t=g.dataset.t,old=[...box.children].find(c=>c.dataset.t===t);
+  if(old)old.remove();else{const x=TERMS.find(a=>a.w===t),d=document.createElement("div");d.className="n";d.dataset.t=t;d.innerHTML=`<b>${esc(t)}</b>（${esc(x.z)}）：${esc(x.m)}`;box.appendChild(d)}return}
+ const b=e.target.closest("[data-v]");
+ if(b){const r=b.closest(".pg").querySelector(".tr."+b.dataset.v);r.hidden=!r.hidden;b.classList.toggle("on",!r.hidden);return}
+ const a=e.target.closest("[data-all]");
+ if(a){const v=a.dataset.all;$$(".pg").forEach(pg=>["w","e"].forEach(k=>{const r=pg.querySelector(".tr."+k),bt=pg.querySelector(`[data-v="${k}"]`),on=v===k||(v!=="x"&&!r.hidden);r.hidden=!on;bt.classList.toggle("on",on)}))}
+};
+function report(){
+ const t=$("#story").value.replace(/^#{1,6}\s*/gm,"").replace(/\*\*|__|`/g,"");
+ const han=(t.match(/[\u4e00-\u9fff]/g)||[]).length||1;
+ const hits=scan(t);
+ const longs=[...t.matchAll(/[^，。；：？！、「」『』\s]{21,}/g)].map(m=>m[0]);
+ let html="",p=0;
+ hits.forEach(h=>{html+=esc(t.slice(p,h.s))+`<mark class="${h.c}${h.tier==="M"?" mb":""}" title="${h.tier==="M"?"待確認：":""}${KB[h.key][0]}">${esc(h.tok)}</mark>`;p=h.e});
+ html+=esc(t.slice(p));
+ const g={};
+ hits.forEach(h=>{const k=h.c+"|"+h.tier+"|"+h.tok.toLowerCase(),o=g[k]=g[k]||{...h,n:0,ctx:""};o.n++;
+  if(!o.ctx)o.ctx=esc(t.slice(Math.max(0,h.s-9),h.s))+"<b>"+esc(h.tok)+"</b>"+esc(t.slice(h.e,h.e+9)).replace(/\n/g," ")});
+ const issues=Object.values(g).sort((a,b)=>(a.tier>b.tier?-1:a.tier<b.tier?1:0)||a.c.localeCompare(b.c)||b.n-a.n);
+ const cnt=(c,tr)=>hits.filter(h=>h.c===c&&(!tr||h.tier===tr)).length;
+ const sure=hits.filter(h=>h.tier==="S"&&(h.c==="bai"||h.c==="syn")).length,maybe=hits.filter(h=>h.tier==="M").length;
+ const fake=(t.match(/[之乎者也矣焉哉耶歟]/g)||[]).length/han*100;
+ const idx=t.indexOf("異史氏曰"),tail=idx>=0?t.slice(idx):"";
+ const dens=(sure+maybe*.5)/han*100;
+ const qb=((t.match(/「/g)||[]).length!==(t.match(/」/g)||[]).length||(t.match(/『/g)||[]).length!==(t.match(/』/g)||[]).length)?1:0;
+ const hd=/【[^】]*】/.test(t)||(t.match(/異史氏曰/g)||[]).length>1;
+ let lo=pN(S.b.r1)||500,hi=pN(S.b.r2)||600;if(lo>hi)[lo,hi]=[hi,lo];const lenOk=han>=lo*.94&&han<=hi*1.07,pn=cnt("pun");
+ const ck=[
+  [lenOk?"ok":"warn",`字數 ${han} 字（你設計的目標：${lo}–${hi} 字）`,lenOk?"字數符合你在第二步設定的篇幅。":han<lo?`比目標少約 ${lo-han} 字，可要求 AI 補足情節。`:`比目標多約 ${han-hi} 字，可要求 AI 精簡。`],
+  [idx>=0?"ok":"bad",idx>=0?"有「異史氏曰」":"缺「異史氏曰」","論贊是聊齋體的靈魂。"],
+  [idx<0?"warn":/？/.test(tail)?"ok":"warn","論贊反詰結語",idx<0?"尚無論贊可查。":/？/.test(tail)?"論贊中有反詰問句。":"論贊未見反詰問句，請對照三段式結構。"],
+  [hd?"warn":"ok",hd?"有多餘標題":"無多餘標題",hd?"異史氏曰應直接作為最後一段的開頭，不要另加標題或重複。":"異史氏曰直接接在正文之後。"],
+  [(pn||qb)?"warn":"ok",`標點：${pn+qb?(pn+qb)+" 處少見於《聊齋》":"合於聊齋慣例"}`,qb?"引號「」或『』未成對，請檢查。":pn?"僅標示較少見的符號，不計入白話漏洞。":"未見特殊符號。"],
+  [fake<=12?"ok":"warn",`虛詞密度 ${fake.toFixed(1)}%`,fake<=12?"之乎者也等虛詞比例尚屬自然。":"虛詞堆砌過多，可能是「假文言」。"],
+  [dens<=1?"ok":dens<=3?"warn":"bad",`白話漏洞：確定 ${sure} 處、待確認 ${maybe} 處`,dens<=1?"文言純度頗高。":dens<=3?"仍夾雜白話，請逐項修改。":"白話痕跡明顯，建議先強化 Prompt 再重新生成。"]
+ ];
+ const found=MARK.filter(w=>t.includes(w));
+ const fb=[];
+ ["bai","syn","mod","fmt","pun"].forEach(c=>{if(cnt(c,"S")||(c==="bai"||c==="syn")&&cnt(c))fb.push(FIX[c])});
+ if(hits.some(h=>h.key==="simp"))fb.push(FIX.simp);
+ if(longs.length)fb.push(FIX.long);
+ if(fake>12)fb.push(FIX.fake);
+ if(!lenOk)fb.push(FIX.len.replace("五百至六百",`${lo} 至 ${hi} `));
+ if(idx<0||!/？/.test(tail))fb.push(FIX.yi);
+ if(hd)fb.push(FIX.head);
+ LASTFB=fb.slice();
+ const strong=buildPrompt()+(fb.length?"\n\n【修正要求（根據上一輪語法檢測）】\n"+fb.map(x=>"- "+x).join("\n"):"");
+ const toks=[...new Set(hits.map(h=>h.tok))].filter(w=>EX[w]);
+ const cards=toks.map(w=>`<div class="card"><b>「${esc(w)}」在經典中的用法</b>${EX[w].map(([m,q,r])=>`<p>${m?esc(m)+"：":""}${esc(q).replace(w,"<b>"+esc(w)+"</b>")}<small>——${esc(r)}</small></p>`).join("")}</div>`).join("");
+
+ $("#report").innerHTML=`
+ <div class="sum">${ck.map(([s,a,b])=>`<div><b class="${s}">${s==="ok"?"✓":s==="warn"?"△":"✗"} ${a}</b><br>${b}</div>`).join("")}</div>
+ <h3>標記原文</h3>
+ <div class="legend"><span class="tag t-bai">白話虛詞 ${cnt("bai")}</span><span class="tag t-syn">白話句式 ${cnt("syn")}</span><span class="tag t-mod">現代詞 ${cnt("mod")}</span><span class="tag t-pun">少見標點 ${pn}</span><span class="tag t-fmt">格式 ${cnt("fmt")}</span></div>
+ <p class="q">實線底線＝確定；虛線底線＝待確認（可能是文言用法）。滑鼠停在標記上可看說明。</p>
+ <div class="story">${html}</div>
+ <h3>漏洞清單<small>改好一項就打勾</small></h3>
+ ${issues.length?`<ul class="issues">${issues.map(i=>`<li><label><input type="checkbox"> <span class="tag t-${i.tier}">${i.tier==="S"?"確定":"待確認"}</span><span class="tag t-${i.c}">${CAT[i.c]}</span><b>${esc(i.tok)}</b> ×${i.n}<small>${KB[i.key][0]}</small><small>例：…${i.ctx}…</small></label></li>`).join("")}</ul>`:`<p>未偵測到常見白話痕跡。仍請人工細讀，留意虛詞用法與句式。</p>`}
+ ${longs.length?`<h3>句子過長（連續超過二十字無標點）</h3><ul class="issues">${longs.map(l=>`<li>${esc(l)}<small>文言講求短句節奏，可試著斷成四字、六字句。</small></li>`).join("")}</ul>`:""}
+ ${cards?`<h3>經典原文對照<small>以下是經典中用到同一字詞的原文，供你對照自己的句子</small></h3>${cards}`:""}
+ <h3>你用對的文言標記</h3>
+ <p>${found.length?found.map(w=>`<span class="ok-chip">${w}</span>`).join(""):"尚未見明顯的文言標記詞。"}</p>
+ <h3>回頭強化 Prompt</h3>
+ <p class="lead">${fb.length?"把檢測到的問題轉成限制條件，附在原 Prompt 後面，再請 AI 重寫一次，比較兩版的差異。":"這一版沒有需要補強的條件。可以試著提高難度，例如要求對仗或指定用典。"}</p>
+ ${fb.length?`<pre>${esc(fb.map(x=>"- "+x).join("\n"))}</pre>`:""}
+ <div class="row"><button class="btn p" id="copyS">複製強化版 Prompt</button><button class="btn" data-go="3">回去修改小說後重新檢測</button><button class="btn" data-go="2">回去修改 Prompt 欄位</button><button class="btn p" id="to5">下一步：譯文</button></div>`;
+ $("#copyS").onclick=e=>copy(strong,e.target);
+ $("#to5").onclick=()=>unlock(5);
+}
+go(1);
+</script>
+</body>
+</html>
