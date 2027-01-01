@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
+<html lang="zh-Hant" data-theme="light"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>諸子講義：儒・道・墨・法</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <style>
 
-:root{--f:"Noto Serif TC","Source Han Serif TC","思源宋體","Songti TC","STSong",serif;--bg:#f6f1e5;--paper:#fbf8f0;--fg:#3b3a36;--mut:#7d776b;--bd:#e0d6c2;--b1:#7f9bb3;--b2:#a9bcc9;--w1:#b8957a;--w2:#8c6f5a;--bl:#5f7d96;--br:#7a5f49;--k0:#7f9bb3;--k1:#9db3bf;--k2:#b8957a;--k3:#8c6f5a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--f:var(--font);--paper:var(--card);--fg:var(--ink);--mut:var(--sub);--bd:var(--mist);--b1:#7d97a8;--b2:#a9c1cf;--w1:#8b98a0;--w2:#56707f;--bl:var(--deep);--br:var(--sub);--k0:#4f6b7d;--k1:#6a8698;--k2:#5d6f90;--k3:#35495a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;font-weight:700;background:var(--bg);color:var(--fg);font:16px/1.75 var(--f)}
+body{margin:0;font-weight:500;background:var(--bg);color:var(--fg);font:16px/1.75 var(--f)}
 #app{max-width:none;margin:0 auto;padding:8px 8px 40px}
-h1{font:900 clamp(32px,7vw,44px)/1.2 var(--f);color:var(--bl);margin:0}
+h1{font:600 clamp(32px,7vw,44px)/1.2 var(--f);color:var(--bl);margin:0}
 .sub{color:var(--br);margin:4px 0 14px}
 .mut{color:var(--mut);font-size:14px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .toc a{padding:4px 14px;border-radius:99px;background:var(--paper);border:1px solid var(--bd);color:var(--bl);text-decoration:none;font-size:14px}
-h2{font:900 24px/1.3 var(--f);color:var(--bl);border-bottom:3px double var(--b2);padding-bottom:6px;margin:38px 0 12px}
+h2{font:600 24px/1.3 var(--f);color:var(--bl);border-bottom:3px double var(--b2);padding-bottom:6px;margin:38px 0 12px}
 h2 i{font-style:normal;color:var(--w1);margin-right:10px}
 .sc{border-radius:14px;background:var(--paper);border:1px solid var(--bd);margin:18px 0;overflow:hidden}
-.sh{padding:10px 16px;color:#fff;font:900 21px var(--f);background:var(--k)}
+.sh{padding:10px 16px;color:#fff;font:600 21px var(--f);background:var(--k)}
 .sh span{font:14px var(--f);opacity:.9;margin-left:12px}
 .pb{padding:4px 16px 12px}
 .th{margin:12px 0 4px;padding-top:6px;border-top:1px dashed var(--bd)}
 .th:first-child{border-top:0}
-.th b{color:var(--k);font-size:18px;font-weight:900;font-family:var(--f)}
+.th b{color:var(--k);font-size:18px;font-weight:600;font-family:var(--f)}
 .th p{margin:2px 0 4px;font-size:14px;color:var(--mut)}
 .it{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;padding:8px 0;border-bottom:1px solid var(--bd)}
 .it:last-child{border-bottom:0}
@@ -30,11 +30,11 @@ h2 i{font-style:normal;color:var(--w1);margin-right:10px}
 .og{font:16px/1.8 var(--f)}
 .og small{display:block;color:var(--mut);font:12px var(--f)}
 .tr{font-size:15px;color:var(--fg);background:color-mix(in srgb,var(--k) 12%,transparent);border-radius:8px;padding:6px 10px;align-self:start}
-.tr::before{content:"白話　";color:var(--k);font-weight:700;font-size:12px}
+.tr::before{content:"白話　";color:var(--k);font-weight:500;font-size:12px}
 .tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--paper)}
 table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top;text-align:left}
-th{color:#fff;font-size:15px}td:first-child{font-weight:700;color:var(--bl);white-space:nowrap}
+th{color:#fff;font-size:15px}td:first-child{font-weight:500;color:var(--bl);white-space:nowrap}
 tr.x td:nth-child(4),tr.x td:nth-child(5){background:color-mix(in srgb,var(--w1) 14%,transparent)}
 .cp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .cp div{background:var(--paper);border:1px solid var(--bd);border-top:5px solid var(--k);border-radius:10px;padding:8px 12px;font-size:14px}
@@ -42,10 +42,10 @@ tr.x td:nth-child(4),tr.x td:nth-child(5){background:color-mix(in srgb,var(--w1)
 .mf{background:var(--paper);border:1px solid var(--bd);border-left:6px solid var(--w1);border-radius:10px;padding:10px 14px;margin:10px 0}
 @media(max-width:640px){.it{grid-template-columns:1fr}}
 @media print{body{background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}.toc{display:none}.sc,.it,tr{break-inside:avoid}}
-.pg{width:min(210mm,100%);min-height:297mm;margin:18px auto;padding:16mm 15mm 20mm;background:var(--paper);border:1px solid var(--bd);box-shadow:0 2px 10px rgba(80,60,40,.10);box-sizing:border-box;break-after:page;position:relative}
+.pg{width:min(210mm,100%);min-height:297mm;margin:18px auto;padding:16mm 15mm 20mm;background:var(--paper);border:1px solid var(--bd);box-shadow:0 2px 10px rgba(47,61,71,.10);box-sizing:border-box;break-after:page;position:relative}
 .pg .no{position:absolute;bottom:8mm;right:15mm;color:var(--mut);font-size:12px}
 .ph{background:var(--k);color:#fff;border-radius:10px;padding:10px 16px;margin-bottom:10px}
-.ph b{font-size:28px;font-weight:900}.ph span{margin-left:12px;font-size:14px;opacity:.92}
+.ph b{font-size:28px;font-weight:600}.ph span{margin-left:12px;font-size:14px;opacity:.92}
 .ps{color:var(--mut);font-size:14px;margin:0 0 6px}
 .it{display:block}.it .tr{margin-top:6px}
 .og small b{color:var(--k)}
@@ -55,9 +55,9 @@ tr.x td:nth-child(4),tr.x td:nth-child(5){background:color-mix(in srgb,var(--w1)
 @page{size:A4;margin:0}
 @media print{.pg{margin:0;border:0;box-shadow:none;width:210mm;min-height:297mm}#app{padding:0;max-width:none}}
 
-body{background:#e6dfcf}
+body{background:var(--bg)}
 #app{max-width:none;padding:12px 0 40px}
-.pg{width:210mm;height:296mm;margin:12px auto;padding:14mm 16mm 17mm;box-sizing:border-box;overflow:hidden;position:relative;background:var(--paper);border:0;box-shadow:0 2px 12px rgba(70,50,30,.18);break-after:page;page-break-after:always}
+.pg{width:210mm;height:296mm;margin:12px auto;padding:14mm 16mm 17mm;box-sizing:border-box;overflow:hidden;position:relative;background:var(--paper);border:0;box-shadow:0 2px 12px rgba(47,61,71,.18);break-after:page;page-break-after:always}
 .pg .no{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-size:11px;color:var(--mut)}
 .pg .ph{padding:7px 14px;margin-bottom:6px}.pg .ph b{font-size:24px}
 .pg .ps{font-size:12.5px;margin:0 0 4px}
@@ -69,7 +69,7 @@ body{background:#e6dfcf}
 .pg .mf{font-size:13px;line-height:1.7;break-inside:avoid}
 .tc div{font-size:14px}
 @media print{@page{size:A4;margin:0}html,body{background:none}#app{zoom:1!important;padding:0}.pg{margin:0;box-shadow:none}}
-.sh2{font:900 15.5px var(--f);color:var(--k);border-bottom:1px solid var(--bd);margin:8px 0 4px}
+.sh2{font:600 15.5px var(--f);color:var(--k);border-bottom:1px solid var(--bd);margin:8px 0 4px}
 .pp{font-size:13.5px;line-height:1.8;margin:4px 0;text-indent:2em}
 .zz{font-size:13px;margin-top:4px;color:var(--fg)}.zz b{color:var(--k);margin-right:6px}
 .pg .og.sp{margin-top:4px}
@@ -87,15 +87,15 @@ body{background:#e6dfcf}
 .pg td,.pg th{padding:7px 8px}
 .pg .tc div{padding:5px 0}
 .pg .it{padding:0 0 28px;margin:0;border:0}
-.pg .cs{font-weight:900;color:var(--k);font-size:15px;margin-bottom:18px}
+.pg .cs{font-weight:600;color:var(--k);font-size:15px;margin-bottom:18px}
 .pg .ot{font-size:14.5px;line-height:1.95;margin-bottom:18px}
 .pg .yl{font-size:13.5px;line-height:1.9;margin-bottom:18px}
-.pg .yl b{font-weight:900;color:var(--k);margin-right:4px}
+.pg .yl b{font-weight:600;color:var(--k);margin-right:4px}
 .pg .yl>div{margin-top:2px}
 .pg .zz{margin-top:14px;margin-bottom:18px;line-height:1.9}
 .pg .kp{margin-bottom:0}
 .pg .it{border-bottom:0;padding:12px 0 14px;margin-bottom:14px}
-.pg .sr{font-weight:900;font-size:15px;color:var(--k);margin-bottom:16px}
+.pg .sr{font-weight:500;font-size:15px;color:var(--k);margin-bottom:16px}
 .pg .og{font-size:15px;line-height:2.1;margin:0}
 .pg .yy{font-size:14px;line-height:2.1;margin-top:16px}.pg .yy b{color:var(--k);margin-right:2px}
 .pg .zz{font-size:13.5px;line-height:2;margin-top:16px;color:var(--mut)}
@@ -140,15 +140,16 @@ body{background:#e6dfcf}
 
 .pg .mm{margin:8px 0 12px}
 .pg .mm svg{width:100%;height:auto;display:block}
-.pg .sh3{font-weight:700;font-size:13px;margin:0 0 4px;padding-left:8px;border-left:4px solid var(--k,#8c6f5a);color:#3b3228}
+.pg .sh3{font-weight:500;font-size:13px;margin:0 0 4px;padding-left:8px;border-left:4px solid var(--k,#4f6b7d);color:#2f3d47}
 .pg .rl{font-size:11px;line-height:1.4;margin-top:2px}
-.pg .rl>div{padding:2px 0;border-bottom:1px dotted #c9bfae}
-.pg .rl b{color:#b5452f;margin-right:4px}
-.pg .rl .rt{font-weight:700;margin-right:6px}
-.pg .rl .rq{color:#8a3a28;margin-left:6px}
-.pg .rl .rs{display:inline;color:#6a5f50;font-size:10.5px;margin-left:6px}
+.pg .rl>div{padding:2px 0;border-bottom:1px dotted #a9c1cf}
+.pg .rl b{color:#944b47;margin-right:4px}
+.pg .rl .rt{font-weight:500;margin-right:6px}
+.pg .rl .rq{color:#944b47;margin-left:6px}
+.pg .rl .rs{display:inline;color:#56707f;font-size:10.5px;margin-left:6px}
 .pg#rel .mm svg{width:100%}
 .pg .no{top:6mm;bottom:auto;left:auto;right:16mm;text-align:right;font-size:12px;color:var(--mut)}
+.pg .yy b,.pg .zz b,.pg .mf b{font-weight:500}
 </style></head><body><div id="app"></div>
 <script>
 const SC=[["儒",""],["道",""],["墨",""],["法",""]];
@@ -293,7 +294,7 @@ d("李斯|道","《史記‧李斯列傳》","故明主能行督責之術，以�
 d("後期墨家|理","《墨子‧經上》《墨子‧經下》","《墨子‧經上》：「力，刑之所以奮也。」　《墨子‧經上》：「故，所得而後成也。」　《墨子‧經下》：「景不徙，說在改為。」","《墨子‧經上》：力，是使物體（由靜而動）奮起的原因。《墨子‧經上》：故（原因），是得到它之後事情才能成立的東西。《墨子‧經下》：影子不會自己移動，原因在於光源改變、新影取代舊影。");
 const PG=["孔子","孟子","荀子","老子","莊子","墨子","後期墨家","商鞅","申不害・慎到","韓非","李斯"];
 const PS=[0,0,0,1,1,2,2,3,3,3,3];
-const HD=["#7f9bb3","#9db3bf","#b8957a","#8c6f5a"];
+const HD=["#4f6b7d","#6a8698","#5d6f90","#35495a"];
 const SUM=[["人性","孟子性善、荀子性惡","順乎自然稟賦","環境教化塑造（染於蒼則蒼）","人性自私好利"],["治國根本","德治、禮治；荀子兼重法","無為，順應自然","兼愛交利，以天志為標準","法、術、勢與賞罰"],["仁義","最高道德準則","大道廢後的退化產物","仁＝興天下之利；義＝利","仁義無用，慈惠壞法治"],["利","義利之辨，以義勝利","棄利，反對功利","天下公利，最高價值標準","驅動人的唯一核心"]];
 const P=s=>{const m=s.match(/^([^《（：「]+)(?:（述於《([^》]+)》）)?(?:《([^》]+)》)?([\s\S]*)$/);return{sp:m[1],src:m[2]?"述於《"+m[2]+"》":m[3]?"《"+m[3]+"》":"",tx:m[4]}};
 const pk=n=>n=="孔孟"?"孟子":(n=="申不害"||n=="慎到")?"申不害・慎到":n;
@@ -330,26 +331,26 @@ const wrapT=(t,n)=>{const o=[];for(let i=0;i<t.length;i+=n)o.push(t.slice(i,i+n)
 const mmHtml=nm=>{const d=MMD[nm];if(!d)return"";const L=Math.ceil(d.length/2),Rn=d.length-L,W=700,GAP=80,H=Math.max(L,Rn)*GAP+16,cy=H/2;let g="";
 d.forEach((b,i)=>{const left=i<L,k=left?i:i-L,c=left?L:Rn,y=cy+(k-(c-1)/2)*GAP,x=left?6:W-206,ex=left?206:W-206,sx=left?W/2-84:W/2+84,mx=(sx+ex)/2;
 const ds=wrapT(b[1],14),ty=ds.length==1?y-8:y-16;
-g+=`<path d="M${sx} ${cy} C${mx} ${cy} ${mx} ${y} ${ex} ${y}" fill="none" style="stroke:var(--k)" stroke-width="2"/><rect x="${x}" y="${y-34}" width="200" height="68" rx="10" style="fill:color-mix(in srgb,var(--k) 20%,var(--paper));stroke:var(--k)" stroke-width="1.2"/><text x="${x+100}" y="${ty}" text-anchor="middle" font-size="13" font-weight="700" style="fill:#3b3228;font-family:inherit">${b[0]}</text>`+ds.map((l,j)=>`<text x="${x+100}" y="${ty+16+j*14}" text-anchor="middle" font-size="11" style="fill:#4a4036;font-family:inherit">${l}</text>`).join("")});
+g+=`<path d="M${sx} ${cy} C${mx} ${cy} ${mx} ${y} ${ex} ${y}" fill="none" style="stroke:var(--k)" stroke-width="2"/><rect x="${x}" y="${y-34}" width="200" height="68" rx="10" style="fill:color-mix(in srgb,var(--k) 20%,var(--paper));stroke:var(--k)" stroke-width="1.2"/><text x="${x+100}" y="${ty}" text-anchor="middle" font-size="13" font-weight="700" style="fill:#2f3d47;font-family:inherit">${b[0]}</text>`+ds.map((l,j)=>`<text x="${x+100}" y="${ty+16+j*14}" text-anchor="middle" font-size="11" style="fill:#2f3d47;font-family:inherit">${l}</text>`).join("")});
 return`<div class="mm"><div class="sh3">核心議題心智圖</div><svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${g}<ellipse cx="${W/2}" cy="${cy}" rx="84" ry="32" style="fill:var(--k)"/><text x="${W/2}" y="${cy+6}" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" style="font-family:inherit">${nm.replace("・","．")}</text></svg></div>`};
 const RN={"儒":[150,355,"儒家",0],"墨":[570,355,"墨家",2],"道":[360,75,"道家",1],"法":[360,640,"法家",3],"名":[62,130,"名家"],"農":[58,530,"農家"],"縱":[170,705,"縱橫家"],"雜":[655,620,"雜家"]};
 const RE=[["墨","儒",-55,["「厚葬久喪」「為樂，非也」","《墨子‧節葬下》《墨子‧非樂上》"],0,.5],["儒","墨",-75,["「墨氏兼愛，是無父也」","《孟子‧滕文公下》"],0,.5],["道","儒",25,["老子「大道廢，有仁義」","《老子‧第十八章》"],0,.5],["道","墨",-25,["莊子「儒墨之是非」","《莊子‧齊物論》"],0,.5],["儒","名",-15,["「好治怪說，玩琦辭」","《荀子‧非十二子》"],0,.5],["儒","農",-15,["「勞心者治人」","《孟子‧滕文公上》"],0,.5],["儒","縱",-35,["「妾婦之道也」","《孟子‧滕文公下》"],0,.72],["法","儒",-75,["「儒以文亂法」","《韓非子‧五蠹》"],0,.5],["法","墨",75,["「愚誣之學」","《韓非子‧顯學》"],0,.5],["儒","法",-45,["「與李斯俱事荀卿」","《史記‧老子韓非列傳》"],1,.5],["道","法",0,["「其歸本於黃老」","《史記‧老子韓非列傳》"],1,.3],["墨","雜",-20,["「兼儒、墨，合名、法」","《漢書‧藝文志》"],1,.5],["法","雜",-30,[""],1,.5]];
 const RLX=[["①","墨家→儒家","批評厚葬久喪與耗財之樂，主張節用、節葬、非樂。","《墨子‧非儒》《墨子‧節葬下》《墨子‧非樂上》","「厚葬久喪」、「為樂，非也」"],["②","儒家（孟子）→墨家","批評兼愛損及親疏倫理；儒家重由親親推恩。","《孟子‧滕文公上》《孟子‧滕文公下》","「墨氏兼愛，是無父也」"],["③","道家→儒家、墨家","老子視仁義禮為失道之後的產物；莊子反省儒墨各執是非。","《老子‧第十八章》《老子‧第三十八章》《莊子‧齊物論》","老子「大道廢，有仁義」；莊子「儒墨之是非」"],["④","儒家（荀子）→名家","批評惠施、鄧析之辯，主張以禮義統攝名實。","《荀子‧非十二子》《荀子‧正名》","「好治怪說，玩琦辭」"],["⑤","儒家（孟子）→農家","反對許行的君民並耕，主張治事與生產分工。","《孟子‧滕文公上》","「勞心者治人，勞力者治於人」"],["⑥","儒家（孟子）→縱橫家","批評順從權勢的游說者，以守仁義界定大丈夫。","《孟子‧滕文公下》","「以順為正者，妾婦之道也」"],["⑦","法家→儒家","韓非批儒者以文亂法；商鞅視詩書禮樂為使國削弱之物。","《韓非子‧五蠹》《商君書‧去強》","韓非「儒以文亂法，俠以武犯禁」；商鞅「上無使戰，必削至亡」"],["⑧","法家（韓非）→儒家、墨家","將儒墨之學一併視為不可採用的愚誣之學。","《韓非子‧顯學》","「愚誣之學，雜反之行，明主弗受也」"],["⑨","儒家→法家（師承）","荀子門下出韓非、李斯，走向不同的治國路徑。","《史記‧老子韓非列傳》","「與李斯俱事荀卿」"],["⑩","道家→法家（轉化）","黃老之學轉入申不害、韓非，無為成為君主治術。","《史記‧老子韓非列傳》","「其歸本於黃老」"],["⑪","儒墨名法→雜家（整合）","兼儒墨、合名法，依治國需求取長整合。","《漢書‧藝文志》","「兼儒、墨，合名、法」"]];
 const relSvg=()=>{const W=720,H=770,bd=(n,tx,ty)=>{const[cx,cy,,]=RN[n],hw=n.length&&RN[n][3]!==undefined?58:48,hh=RN[n][3]!==undefined?24:18,dx=tx-cx,dy=ty-cy,t=Math.min(hw/Math.abs(dx||1e-6),hh/Math.abs(dy||1e-6));return[cx+dx*t,cy+dy*t]};let g="";const LB=[];
-RE.forEach(([a,b,k,lab,dash,tt])=>{const A=RN[a],B=RN[b],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),cx=mx-dy/l*k,cy=my+dx/l*k,s=bd(a,cx,cy),e0=bd(b,cx,cy),vx=e0[0]-cx,vy=e0[1]-cy,vl=Math.hypot(vx,vy),e=[e0[0]-vx/vl*5,e0[1]-vy/vl*5],lx=(1-tt)*(1-tt)*s[0]+2*tt*(1-tt)*cx+tt*tt*e[0],ly=(1-tt)*(1-tt)*s[1]+2*tt*(1-tt)*cy+tt*tt*e[1],col=dash?"#6f7f5a":"#b5452f";
+RE.forEach(([a,b,k,lab,dash,tt])=>{const A=RN[a],B=RN[b],mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),cx=mx-dy/l*k,cy=my+dx/l*k,s=bd(a,cx,cy),e0=bd(b,cx,cy),vx=e0[0]-cx,vy=e0[1]-cy,vl=Math.hypot(vx,vy),e=[e0[0]-vx/vl*5,e0[1]-vy/vl*5],lx=(1-tt)*(1-tt)*s[0]+2*tt*(1-tt)*cx+tt*tt*e[0],ly=(1-tt)*(1-tt)*s[1]+2*tt*(1-tt)*cy+tt*tt*e[1],col=dash?"#47684f":"#944b47";
 g+=`<path d="M${s[0]} ${s[1]} Q${cx} ${cy} ${e[0]} ${e[1]}" fill="none" stroke="${col}" stroke-width="${dash?1.8:2.2}" ${dash?'stroke-dasharray="6 4"':""} marker-end="url(#${dash?"ar2":"ar1"})"/>`;
 if(lab[0])LB.push([lx,ly,lab,col])});
-Object.entries(RN).forEach(([n,v])=>{const main=v[3]!==undefined,w=main?116:96,h=main?48:36;g+=`<rect x="${v[0]-w/2}" y="${v[1]-h/2}" width="${w}" height="${h}" rx="${main?12:9}" style="fill:${main?HD[v[3]]:"color-mix(in srgb,#b8a98f 35%,var(--paper))"};stroke:${main?"none":"#8c7b60"}" stroke-width="1"/><text x="${v[0]}" y="${v[1]+(main?6:5)}" text-anchor="middle" font-size="${main?17:14}" font-weight="700" style="fill:${main?"#fff":"#4a4036"};font-family:inherit">${v[2]}</text>`});
-LB.forEach(([lx,ly,lab,col])=>{const w=Math.max(lab[0].length*11,lab[1].length*9.5)+26,h=(lab.length-1)*13+30,y0=ly-(lab.length-1)*6-17;g+=`<rect x="${lx-w/2}" y="${y0}" width="${w}" height="${h}" rx="4" style="fill:var(--paper);stroke:${col}" stroke-width=".8"/><text text-anchor="middle" font-size="11" style="fill:${col};font-family:inherit">${lab.map((t,i)=>`<tspan x="${lx}" y="${ly-(lab.length-1)*6+i*13}"${i?' font-size="9.5" fill="#7a6f5f"':''}>${t}</tspan>`).join("")}</text>`});
-return`<div class="mm"><svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b5452f"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6f7f5a"/></marker></defs>${g}<g font-size="12" style="font-family:inherit"><line x1="330" y1="750" x2="370" y2="750" stroke="#b5452f" stroke-width="2.2"/><text x="376" y="754" style="fill:#4a4036">批評、衝突</text><line x1="470" y1="750" x2="510" y2="750" stroke="#6f7f5a" stroke-width="1.8" stroke-dasharray="6 4"/><text x="516" y="754" style="fill:#4a4036">師承、轉化、整合</text></g></svg></div>`};
+Object.entries(RN).forEach(([n,v])=>{const main=v[3]!==undefined,w=main?116:96,h=main?48:36;g+=`<rect x="${v[0]-w/2}" y="${v[1]-h/2}" width="${w}" height="${h}" rx="${main?12:9}" style="fill:${main?HD[v[3]]:"color-mix(in srgb,#a9c1cf 35%,var(--paper))"};stroke:${main?"none":"#7d97a8"}" stroke-width="1"/><text x="${v[0]}" y="${v[1]+(main?6:5)}" text-anchor="middle" font-size="${main?17:14}" font-weight="700" style="fill:${main?"#fff":"#2f3d47"};font-family:inherit">${v[2]}</text>`});
+LB.forEach(([lx,ly,lab,col])=>{const w=Math.max(lab[0].length*11,lab[1].length*9.5)+26,h=(lab.length-1)*13+30,y0=ly-(lab.length-1)*6-17;g+=`<rect x="${lx-w/2}" y="${y0}" width="${w}" height="${h}" rx="4" style="fill:var(--paper);stroke:${col}" stroke-width=".8"/><text text-anchor="middle" font-size="11" style="fill:${col};font-family:inherit">${lab.map((t,i)=>`<tspan x="${lx}" y="${ly-(lab.length-1)*6+i*13}"${i?' font-size="9.5" fill="#56707f"':''}>${t}</tspan>`).join("")}</text>`});
+return`<div class="mm"><svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#944b47"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#47684f"/></marker></defs>${g}<g font-size="12" style="font-family:inherit"><line x1="330" y1="750" x2="370" y2="750" stroke="#944b47" stroke-width="2.2"/><text x="376" y="754" style="fill:#2f3d47">批評、衝突</text><line x1="470" y1="750" x2="510" y2="750" stroke="#47684f" stroke-width="1.8" stroke-dasharray="6 4"/><text x="516" y="754" style="fill:#2f3d47">師承、轉化、整合</text></g></svg></div>`};
 const relList=()=>`<div class="rl">${RLX.map(r=>`<div><b>${r[0]}</b><span class="rt">${r[1]}</span>${r[2]}<span class="rq">${r[4]}</span><span class="rs">${r[3]}</span></div>`).join("")}</div>`;
 const kp=bl=>{const o=[];let h="";bl.forEach(x=>{if(typeof x=="string"&&x.startsWith('<div class="sh2">')){h+=x}else if(typeof x=="string"&&h){o.push('<div class="kp">'+h+x+'</div>');h=""}else o.push(x)});return o};
 const $=document.getElementById("app");
 const thk=nm=>nm.split("・").map(k=>{const a=TH.flat().find(t=>t[0]==k);return a?`<b>${k}</b>：${a[1]}`:""}).join("　");
 const zbx=z=>z?`<div class="zz"><b>章旨：</b>${z}</div>`:"";
 const item=(t,nm)=>`<div class="it"><div class="bo"><div class="sr">${t.src}</div><div class="og">${t.p}</div></div><div class="yy"><b>語譯：</b>${t.tr}</div>${zbx(ZB[nm+"|"+(t.src.includes("六反")?"仁六反":t.c[0])])}</div>`;
-const TH0=`<tr><th style="background:#7a6f5f">概念</th>${[0,1,2,3].map(x=>`<th style="background:${HD[x]}">${NM[x]}</th>`).join("")}<th style="background:#7a6f5f">墨家 對 韓非</th></tr>`;
-const TH1=`<tr><th style="background:#7a6f5f">面向</th>${[0,1,2,3].map(x=>`<th style="background:${HD[x]}">${NM[x]}</th>`).join("")}</tr>`;
+const TH0=`<tr><th style="background:#56707f">概念</th>${[0,1,2,3].map(x=>`<th style="background:${HD[x]}">${NM[x]}</th>`).join("")}<th style="background:#56707f">墨家 對 韓非</th></tr>`;
+const TH1=`<tr><th style="background:#56707f">面向</th>${[0,1,2,3].map(x=>`<th style="background:${HD[x]}">${NM[x]}</th>`).join("")}</tr>`;
 const h2=t=>`<h2><i>綜</i>${t}</h2>`;
 const S=[{id:"cv",cls:"cv",head:"",blocks:[`<h1>諸子講義</h1>`,`<div class="sub">儒・道・墨・法　重要思想家的原文、白話翻譯與比較（尤重墨家與韓非）</div>`,`<div class="tc">${PG.map((nm,x)=>`<div><a href="#p${x}">${nm}（${NM[PS[x]]}）</a><span data-t="p${x}"></span></div>`).join("")}<div><a href="#rel">綜合比較：諸子論辯關係圖</a><span data-t="rel"></span></div><div><a href="#c1">綜合比較：十三概念總表</a><span data-t="c1"></span></div><div><a href="#c2">綜合比較：關鍵面向與小結</a><span data-t="c2"></span></div></div>`]},
 ...PG.map((nm,x)=>{const k=PS[x];return{id:"p"+x,k:"var(--k"+k+")",head:`<div class="ph"><b>${nm}</b><span>${NM[k]}</span></div>`,cont:`<div class="ph"><b>${nm}</b><span>${NM[k]}</span></div>`,sub:`<p class="ps">${thk(nm)}</p>`,blocks:kp([...extra(nm)[0],...(MMD[nm]?[mmHtml(nm)]:[]),...B[nm].map((t,j)=>{const h=item(t,nm);return j||!extra(nm)[0].length?h:h.replace('<div class="it">','<div class="it" data-brk="1">')}),...extra(nm)[1]])}}),

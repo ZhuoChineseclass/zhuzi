@@ -1,30 +1,28 @@
-<!DOCTYPE html><html lang="zh-Hant"><head>
+<!DOCTYPE html><html data-theme="light" lang="zh-Hant"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>先秦諸子核心概念統整表</title>
+<link rel="stylesheet" href="theme.css">
 <style>
   @page { size: 353mm 250mm; margin: 0; }
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  html { background-color: #ffffff; }
-  @media (prefers-color-scheme: dark) {
-      html { background-color: #1f1f1f; }
-  }
+  html { background-color: var(--bg); }
   body {
       padding: 24px 0;
       margin: 0 auto;
       
       border: none !important;
       background: transparent !important;
-      font-family: 'GenWanMin TW', 'GenWanMin', '源雲明體', 'Noto Serif TC', 'PMingLiU', serif;
-      color: #1e293b;
+      font-family: var(--font);
+      color: #2f3d47;
   }
   .page {
       width: 353mm;
       height: 250mm;
       margin: 0 auto 12px auto;
       padding: 12mm 14mm 10mm 14mm;
-      background-color: #ffffff;
+      background-color: #f5f7f8;
       border: 1px solid rgba(0, 0, 0, 0.12);
       display: flex;
       flex-direction: column;
@@ -52,7 +50,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 8.5pt;
-      color: #64748b;
+      color: #56707f;
   }
   @media print {
       *, *::before, *::after {
@@ -62,6 +60,7 @@
           print-color-adjust: exact;
       }
       body { padding: 0; background: none; }
+      .page, tbody td { background-color: #ffffff; }
       .page {
           margin: 0;
           border: none;
@@ -73,21 +72,21 @@
 
   /* Document Typography & Table Styling */
   .doc-header {
-      border-bottom: 2px solid #1e3a5f;
+      border-bottom: 2px solid #4f6b7d;
       padding-bottom: 6px;
       margin-bottom: 10px;
       text-align: center;
   }
   .doc-header h1 {
       font-size: 16pt;
-      font-weight: 700;
-      color: #1e3a5f;
+      font-weight: 600;
+      color: #4f6b7d;
       margin: 0 0 3px 0;
       letter-spacing: 3px;
   }
   .doc-subtitle {
       font-size: 9.5pt;
-      color: #475569;
+      color: #56707f;
       margin: 0;
       letter-spacing: 1px;
   }
@@ -103,34 +102,34 @@
       display: table-header-group;
   }
   th {
-      background-color: #1e3a5f;
+      background-color: #4f6b7d;
       color: #ffffff;
-      font-weight: 700;
+      font-weight: 600;
       text-align: center;
       padding: 6px 6px;
-      border: 1px solid #1e3a5f;
+      border: 1px solid #4f6b7d;
       vertical-align: middle;
       letter-spacing: 0.5px;
       white-space: nowrap;
   }
   td {
-      border: 1px solid #cbd5e1;
+      border: 1px solid #c3d1d9;
       padding: 5px 8px;
       vertical-align: middle;
       overflow-wrap: break-word;
       text-align: justify;
   }
   tbody tr:nth-child(even) td {
-      background-color: #f8fafc;
+      background-color: #eef2f4;
   }
   .col-concept {
       width: 8%;
       text-align: center;
       vertical-align: middle;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 10.5pt;
-      color: #1e3a5f;
-      background-color: #f1f5f9 !important;
+      color: #4f6b7d;
+      background-color: #e8ecef !important;
       letter-spacing: 1px;
       white-space: nowrap;
   }
@@ -144,19 +143,19 @@
       margin-bottom: 0;
   }
   .thinker {
-      font-weight: 700;
-      color: #0f172a;
+      font-weight: 500;
+      color: #2f3d47;
   }
   .source {
-      color: #334155;
+      color: #56707f;
   }
 
   /* Supplement Area for Page 2 */
   .supplement-title {
       font-size: 11.5pt;
-      font-weight: 700;
-      color: #1e3a5f;
-      border-bottom: 1.5px solid #1e3a5f;
+      font-weight: 600;
+      color: #4f6b7d;
+      border-bottom: 1.5px solid #4f6b7d;
       padding-bottom: 3px;
       margin: 14px 0 8px 0;
       letter-spacing: 1px;
@@ -190,34 +189,34 @@
       margin-bottom: 0;
   }
   .sub-table th {
-      background-color: #334155;
+      background-color: #56707f;
       color: #ffffff;
       padding: 3px 4px;
       font-size: 8pt;
-      border: 1px solid #334155;
+      border: 1px solid #56707f;
       text-align: center;
       white-space: nowrap;
   }
   .sub-table td {
       padding: 3px 5px;
-      border: 1px solid #cbd5e1;
+      border: 1px solid #c3d1d9;
       vertical-align: middle;
       text-align: justify;
   }
   .sub-table .sub-label {
       width: 13%;
       text-align: center;
-      font-weight: 700;
-      background-color: #f1f5f9 !important;
-      color: #1e3a5f;
+      font-weight: 500;
+      background-color: #e8ecef !important;
+      color: #4f6b7d;
       white-space: nowrap;
   }
   .origin-table td.origin-school {
       width: 24%;
       text-align: center;
-      font-weight: 700;
-      background-color: #f1f5f9 !important;
-      color: #1e3a5f;
+      font-weight: 500;
+      background-color: #e8ecef !important;
+      color: #4f6b7d;
       white-space: nowrap;
   }
   .origin-table td.origin-arrow {
@@ -225,9 +224,9 @@
   }
   .origin-result {
       text-align: center !important;
-      font-weight: 700;
-      background-color: #e2e8f0 !important;
-      color: #1e3a5f;
+      font-weight: 600;
+      background-color: #d3dee4 !important;
+      color: #4f6b7d;
       letter-spacing: 2px;
       padding: 4px !important;
   }
@@ -255,9 +254,9 @@
   .fitting .page { width: 353mm !important; max-width: none; padding: 12mm 14mm 10mm !important; }
   @media print { .page { width: 353mm !important; max-width: none; } }
 </style>
-<style>.ap{column-count:2;column-gap:9mm;column-rule:1px solid #cbd5e1;font-size:9pt;line-height:1.55}
-.ap h3{font-size:10.5pt;color:#1e3a5f;border-bottom:1.5px solid #1e3a5f;margin:0 0 4px;break-after:avoid}
-.ap p{margin:0 0 5px;text-align:justify}.ap .g{background:#f1f5f9;padding:3px 7px;font-size:8.5pt}
+<style>.ap{column-count:2;column-gap:9mm;column-rule:1px solid #c3d1d9;font-size:9pt;line-height:1.55}
+.ap h3{font-size:10.5pt;color:#4f6b7d;border-bottom:1.5px solid #4f6b7d;margin:0 0 4px;break-after:avoid}
+.ap p{margin:0 0 5px;text-align:justify}.ap .g{background:#e8ecef;padding:3px 7px;font-size:8.5pt}
 .ap table{font-size:8pt;margin-bottom:5px}.ap th{padding:2px}.ap td{padding:2px 4px}</style>
 <style>.entry,td{text-wrap:wrap!important}.entry .nb{white-space:normal}</style>
 <style>
@@ -279,14 +278,14 @@
   html:not(.fitting) .concept-table thead { display: none; }
   html:not(.fitting) .concept-table :is(tbody, tr, td) { display: block; width: auto; }
   html:not(.fitting) .concept-table tr { margin-bottom: 20px; }
-  html:not(.fitting) .concept-table td { padding: 10px 12px; border-top: 0; background-color: #ffffff; }
+  html:not(.fitting) .concept-table td { padding: 10px 12px; border-top: 0; background-color: #f5f7f8; }
   html:not(.fitting) .concept-table .col-concept {
     position: sticky; top: 0; z-index: 1; padding: 6px 12px; font-size: 20px;
-    color: #ffffff; background-color: #1e3a5f !important; border-color: #1e3a5f;
+    color: #ffffff; background-color: #4f6b7d !important; border-color: #4f6b7d;
   }
   html:not(.fitting) .concept-table td:not(.col-concept)::before {
-    display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; color: #1e3a5f;
-    border-bottom: 1px solid #cbd5e1;
+    display: block; margin-bottom: 4px; font-size: 14px; font-weight: 600; color: #4f6b7d;
+    border-bottom: 1px solid #c3d1d9;
   }
   html:not(.fitting) .concept-table td:nth-child(2)::before { content: "儒家（孔、孟、荀）"; }
   html:not(.fitting) .concept-table td:nth-child(3)::before { content: "道家（老、莊）"; }
@@ -295,7 +294,7 @@
 
   /* 關係圖：維持可讀字級，只在圖內左右滑動 */
   html:not(.fitting) .diagram { overflow-x: auto; }
-  html:not(.fitting) .diagram::before { content: "← 左右滑動看全圖 →"; position: sticky; left: 0; display: block; text-align: center; font-size: 13px; color: #64748b; }
+  html:not(.fitting) .diagram::before { content: "← 左右滑動看全圖 →"; position: sticky; left: 0; display: block; text-align: center; font-size: 13px; color: #56707f; }
   html:not(.fitting) .diagram > svg { width: 1228px !important; max-height: none !important; }
 
   /* 墨學十論：欄列對調成兩欄 */
@@ -578,7 +577,7 @@
   </section>
   <section class="page">
     <div class="page-content">
-      <h2 class="supplement-title">左 ： 韓非子思想淵源圖　右 ： 儒、道、墨、法四家關係圖 （ 紅虛線＝批評；綠實線＝融攝、繼承 ） </h2><div class="diagram"><svg viewBox="0 0 1228 720" style="display:block;width:100%;height:auto;max-height:680px"><defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e3a5f"/></marker></defs><rect x="20.0" y="15.0" width="230" height="110" rx="6" fill="#fff" stroke="#94a3b8"/><text x="135" y="43.54" text-anchor="middle" font-size="14" fill="#1e3a5f">儒｜荀子</text><text x="135" y="64.53999999999999" text-anchor="middle" font-size="14" fill="#1e3a5f">性惡 → 人性自利</text><text x="135" y="85.53999999999999" text-anchor="middle" font-size="14" fill="#1e3a5f">隆禮 → 尚法</text><text x="135" y="106.53999999999999" text-anchor="middle" font-size="14" fill="#1e3a5f">師法 → 以吏為師</text><path d="M250 70H285" stroke="#1e3a5f" stroke-width="2" fill="none"/><rect x="20" y="160" width="230" height="132" rx="6" fill="#fff" stroke="#94a3b8"/><text x="135" y="187" text-anchor="middle" font-size="14" fill="#1e3a5f">道｜老子</text><text x="135" y="208" text-anchor="middle" font-size="14" fill="#1e3a5f">虛靜 → 君主靜觀臣下</text><text x="135" y="229" text-anchor="middle" font-size="14" fill="#1e3a5f">無為 → 君無為、臣有為</text><text x="135" y="250" text-anchor="middle" font-size="14" fill="#1e3a5f"> 《 韓非子 ． 解老 》</text><text x="135" y="271" text-anchor="middle" font-size="14" fill="#1e3a5f"> 《 韓非子 ． 喻老 》 </text><path d="M250 215H285" stroke="#1e3a5f" stroke-width="2" fill="none"/><rect x="20.0" y="300.0" width="230" height="90" rx="6" fill="#fff" stroke="#94a3b8"/><text x="135" y="329.04" text-anchor="middle" font-size="14" fill="#1e3a5f">墨｜墨子</text><text x="135" y="350.04" text-anchor="middle" font-size="14" fill="#1e3a5f">尚同 → 統一思想</text><text x="135" y="371.04" text-anchor="middle" font-size="14" fill="#1e3a5f"> （ 後世學者詮釋 ） </text><path d="M250 345H285" stroke="#1e3a5f" stroke-width="2" fill="none"/><rect x="20.0" y="430.0" width="230" height="110" rx="6" fill="#fff" stroke="#94a3b8"/><text x="135" y="458.54" text-anchor="middle" font-size="14" fill="#1e3a5f">法｜前期法家</text><text x="135" y="479.54" text-anchor="middle" font-size="14" fill="#1e3a5f">慎到 ： 勢</text><text x="135" y="500.54" text-anchor="middle" font-size="14" fill="#1e3a5f">申不害 ： 術</text><text x="135" y="521.54" text-anchor="middle" font-size="14" fill="#1e3a5f">商鞅 ： 法</text><path d="M250 485H285" stroke="#1e3a5f" stroke-width="2" fill="none"/><path d="M285 70V640H245" stroke="#1e3a5f" stroke-width="2" fill="none" marker-end="url(#n)"/><rect x="30.0" y="595.0" width="210" height="90" rx="6" fill="#e2e8f0" stroke="#1e3a5f"/><text x="135" y="633.98" text-anchor="middle" font-size="18" fill="#1e3a5f">韓非子</text><text x="135" y="658.98" text-anchor="middle" font-size="18" fill="#1e3a5f">法、術、勢合一</text><g transform="translate(345 0)"><line x1="212" y1="45" x2="668" y2="45" stroke="#b91c1c" stroke-width="2" stroke-dasharray="7 4" marker-start="url(#r)" marker-end="url(#r)"/><line x1="668" y1="70" x2="212" y2="70" stroke="#15803d" stroke-width="2" marker-end="url(#g)"/><line x1="140" y1="82" x2="140" y2="638" stroke="#b91c1c" stroke-width="2" stroke-dasharray="7 4" marker-start="url(#r)" marker-end="url(#r)"/><line x1="165" y1="82" x2="165" y2="638" stroke="#15803d" stroke-width="2" marker-end="url(#g)"/><line x1="212" y1="675" x2="668" y2="675" stroke="#b91c1c" stroke-width="2" stroke-dasharray="7 4" marker-start="url(#r)"/><line x1="212" y1="650" x2="668" y2="650" stroke="#15803d" stroke-width="2" marker-end="url(#g)"/><line x1="740" y1="82" x2="740" y2="638" stroke="#b91c1c" stroke-width="2" stroke-dasharray="7 4" marker-start="url(#r)" marker-end="url(#r)"/><line x1="715" y1="82" x2="715" y2="638" stroke="#15803d" stroke-width="2" marker-end="url(#g)"/><line x1="200" y1="82" x2="690" y2="638" stroke="#b91c1c" stroke-width="2" stroke-dasharray="7 4" marker-start="url(#r)" marker-end="url(#r)"/><line x1="216" y1="77" x2="706" y2="633" stroke="#15803d" stroke-width="2" marker-end="url(#g)"/><line x1="680" y1="82" x2="190" y2="638" stroke="#b91c1c" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#r)"/><rect x="285" y="3" width="310" height="108" rx="6" fill="#fff" stroke="#94a3b8"/><text x="440" y="21.7" text-anchor="middle" font-size="13" fill="#b91c1c">儒批道 ： 「 莊子蔽於天而不知人 」</text><text x="440" y="41.7" text-anchor="middle" font-size="13" fill="#b91c1c"> ── 《 荀子 ． 解蔽 》 </text><text x="440" y="61.7" text-anchor="middle" font-size="13" fill="#b91c1c">道批儒 ： 「 大道廢，有仁義 」</text><text x="440" y="81.7" text-anchor="middle" font-size="13" fill="#b91c1c"> ── 《 老子 ． 第十八章 》 </text><text x="440" y="101.7" text-anchor="middle" font-size="13" fill="#15803d">融攝 ： 荀子 「 虛壹而靜 」 受道家啟發</text><rect x="-10" y="244" width="320" height="172" rx="6" fill="#fff" stroke="#94a3b8"/><text x="150" y="280" text-anchor="middle" font-size="13" fill="#b91c1c">儒批墨 ： 「 墨氏兼愛，是無父也 」</text><text x="150" y="303" text-anchor="middle" font-size="13" fill="#b91c1c"> ── 《 孟子 ． 滕文公下 》 </text><text x="150" y="326" text-anchor="middle" font-size="13" fill="#b91c1c">墨批儒 ： 「 儒之道足以喪天下者，四政焉 」</text><text x="150" y="349" text-anchor="middle" font-size="13" fill="#b91c1c"> ── 《 墨子 ． 公孟 》 </text><text x="150" y="372" text-anchor="middle" font-size="13" fill="#15803d">繼承 ： 墨子學儒者之業，後另立墨家</text><text x="150" y="395" text-anchor="middle" font-size="13" fill="#15803d"> ── 《 淮南子 ． 要略 》 </text><rect x="580" y="244" width="300" height="172" rx="6" fill="#fff" stroke="#94a3b8"/><text x="730" y="280" text-anchor="middle" font-size="13" fill="#b91c1c">道批法 ： 「 法令滋彰，盜賊多有 」</text><text x="730" y="303" text-anchor="middle" font-size="13" fill="#b91c1c"> ── 《 老子 ． 第五十七章 》 </text><text x="730" y="326" text-anchor="middle" font-size="13" fill="#b91c1c">法批道 ： 「 恬淡，無用之教也 」</text><text x="730" y="349" text-anchor="middle" font-size="13" fill="#b91c1c"> ── 《 韓非子 ． 忠孝 》 </text><text x="730" y="372" text-anchor="middle" font-size="13" fill="#15803d">融攝 ： 韓非化 「 無為 」 為君術</text><text x="730" y="395" text-anchor="middle" font-size="13" fill="#15803d"> ── 《 韓非子 ． 解老 》 、 《 韓非子 ． 喻老 》 </text><rect x="163" y="470" width="250" height="84" rx="6" fill="#fff" stroke="#94a3b8"/><text x="288" y="494" text-anchor="middle" font-size="13" fill="#1e3a5f">道 → 墨 （ ╱ 對角線 ） </text><text x="288" y="515" text-anchor="middle" font-size="13" fill="#b91c1c">道批墨 ： 「 以此教人，恐不愛人 」</text><text x="288" y="536" text-anchor="middle" font-size="13" fill="#b91c1c"> ── 《 莊子 ． 天下 》 </text><rect x="467" y="461" width="250" height="122" rx="6" fill="#fff" stroke="#94a3b8"/><text x="592" y="480" text-anchor="middle" font-size="13" fill="#1e3a5f">儒 ⟷ 法 （ ╲ 對角線 ） </text><text x="592" y="499" text-anchor="middle" font-size="13" fill="#b91c1c">儒批刑政 ： 「 民免而無恥 」</text><text x="592" y="518" text-anchor="middle" font-size="13" fill="#b91c1c"> ── 《 論語 ． 為政 》 </text><text x="592" y="537" text-anchor="middle" font-size="13" fill="#b91c1c">法批儒 ： 「 儒以文亂法 」</text><text x="592" y="556" text-anchor="middle" font-size="13" fill="#b91c1c"> ── 《 韓非子 ． 五蠹 》 </text><text x="592" y="575" text-anchor="middle" font-size="13" fill="#15803d">繼承 ： 荀子 → 韓非、李斯</text><rect x="290" y="619" width="300" height="90" rx="6" fill="#fff" stroke="#94a3b8"/><text x="440" y="648.7" text-anchor="middle" font-size="13" fill="#b91c1c">法批儒、墨 ： 「 愚誣之學 ⋯⋯ 明主弗受 」</text><text x="440" y="668.7" text-anchor="middle" font-size="13" fill="#b91c1c"> ── 《 韓非子 ． 顯學 》 </text><text x="440" y="688.7" text-anchor="middle" font-size="13" fill="#15803d">融攝 ： 墨家 「 尚同 」 → 法家統一思想</text><rect x="90.0" y="30.0" width="120" height="50" rx="6" fill="#1e3a5f" stroke="#1e3a5f"/><text x="150" y="62.2" text-anchor="middle" font-size="20" fill="#fff">儒家</text><rect x="670.0" y="30.0" width="120" height="50" rx="6" fill="#1e3a5f" stroke="#1e3a5f"/><text x="730" y="62.2" text-anchor="middle" font-size="20" fill="#fff">道家</text><rect x="90.0" y="640.0" width="120" height="50" rx="6" fill="#1e3a5f" stroke="#1e3a5f"/><text x="150" y="672.2" text-anchor="middle" font-size="20" fill="#fff">墨家</text><rect x="670.0" y="640.0" width="120" height="50" rx="6" fill="#1e3a5f" stroke="#1e3a5f"/><text x="730" y="672.2" text-anchor="middle" font-size="20" fill="#fff">法家</text></g></svg></div>
+      <h2 class="supplement-title">左 ： 韓非子思想淵源圖　右 ： 儒、道、墨、法四家關係圖 （ 紅虛線＝批評；綠實線＝融攝、繼承 ） </h2><div class="diagram"><svg viewBox="0 0 1228 720" style="display:block;width:100%;height:auto;max-height:680px"><defs><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#944b47"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#47684f"/></marker><marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4f6b7d"/></marker></defs><rect x="20.0" y="15.0" width="230" height="110" rx="6" fill="#fff" stroke="#7d97a8"/><text x="135" y="43.54" text-anchor="middle" font-size="14" fill="#4f6b7d">儒｜荀子</text><text x="135" y="64.53999999999999" text-anchor="middle" font-size="14" fill="#4f6b7d">性惡 → 人性自利</text><text x="135" y="85.53999999999999" text-anchor="middle" font-size="14" fill="#4f6b7d">隆禮 → 尚法</text><text x="135" y="106.53999999999999" text-anchor="middle" font-size="14" fill="#4f6b7d">師法 → 以吏為師</text><path d="M250 70H285" stroke="#4f6b7d" stroke-width="2" fill="none"/><rect x="20" y="160" width="230" height="132" rx="6" fill="#fff" stroke="#7d97a8"/><text x="135" y="187" text-anchor="middle" font-size="14" fill="#4f6b7d">道｜老子</text><text x="135" y="208" text-anchor="middle" font-size="14" fill="#4f6b7d">虛靜 → 君主靜觀臣下</text><text x="135" y="229" text-anchor="middle" font-size="14" fill="#4f6b7d">無為 → 君無為、臣有為</text><text x="135" y="250" text-anchor="middle" font-size="14" fill="#4f6b7d"> 《 韓非子 ． 解老 》</text><text x="135" y="271" text-anchor="middle" font-size="14" fill="#4f6b7d"> 《 韓非子 ． 喻老 》 </text><path d="M250 215H285" stroke="#4f6b7d" stroke-width="2" fill="none"/><rect x="20.0" y="300.0" width="230" height="90" rx="6" fill="#fff" stroke="#7d97a8"/><text x="135" y="329.04" text-anchor="middle" font-size="14" fill="#4f6b7d">墨｜墨子</text><text x="135" y="350.04" text-anchor="middle" font-size="14" fill="#4f6b7d">尚同 → 統一思想</text><text x="135" y="371.04" text-anchor="middle" font-size="14" fill="#4f6b7d"> （ 後世學者詮釋 ） </text><path d="M250 345H285" stroke="#4f6b7d" stroke-width="2" fill="none"/><rect x="20.0" y="430.0" width="230" height="110" rx="6" fill="#fff" stroke="#7d97a8"/><text x="135" y="458.54" text-anchor="middle" font-size="14" fill="#4f6b7d">法｜前期法家</text><text x="135" y="479.54" text-anchor="middle" font-size="14" fill="#4f6b7d">慎到 ： 勢</text><text x="135" y="500.54" text-anchor="middle" font-size="14" fill="#4f6b7d">申不害 ： 術</text><text x="135" y="521.54" text-anchor="middle" font-size="14" fill="#4f6b7d">商鞅 ： 法</text><path d="M250 485H285" stroke="#4f6b7d" stroke-width="2" fill="none"/><path d="M285 70V640H245" stroke="#4f6b7d" stroke-width="2" fill="none" marker-end="url(#n)"/><rect x="30.0" y="595.0" width="210" height="90" rx="6" fill="#d3dee4" stroke="#4f6b7d"/><text x="135" y="633.98" text-anchor="middle" font-size="18" fill="#4f6b7d">韓非子</text><text x="135" y="658.98" text-anchor="middle" font-size="18" fill="#4f6b7d">法、術、勢合一</text><g transform="translate(345 0)"><line x1="212" y1="45" x2="668" y2="45" stroke="#944b47" stroke-width="2" stroke-dasharray="7 4" marker-start="url(#r)" marker-end="url(#r)"/><line x1="668" y1="70" x2="212" y2="70" stroke="#47684f" stroke-width="2" marker-end="url(#g)"/><line x1="140" y1="82" x2="140" y2="638" stroke="#944b47" stroke-width="2" stroke-dasharray="7 4" marker-start="url(#r)" marker-end="url(#r)"/><line x1="165" y1="82" x2="165" y2="638" stroke="#47684f" stroke-width="2" marker-end="url(#g)"/><line x1="212" y1="675" x2="668" y2="675" stroke="#944b47" stroke-width="2" stroke-dasharray="7 4" marker-start="url(#r)"/><line x1="212" y1="650" x2="668" y2="650" stroke="#47684f" stroke-width="2" marker-end="url(#g)"/><line x1="740" y1="82" x2="740" y2="638" stroke="#944b47" stroke-width="2" stroke-dasharray="7 4" marker-start="url(#r)" marker-end="url(#r)"/><line x1="715" y1="82" x2="715" y2="638" stroke="#47684f" stroke-width="2" marker-end="url(#g)"/><line x1="200" y1="82" x2="690" y2="638" stroke="#944b47" stroke-width="2" stroke-dasharray="7 4" marker-start="url(#r)" marker-end="url(#r)"/><line x1="216" y1="77" x2="706" y2="633" stroke="#47684f" stroke-width="2" marker-end="url(#g)"/><line x1="680" y1="82" x2="190" y2="638" stroke="#944b47" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#r)"/><rect x="285" y="3" width="310" height="108" rx="6" fill="#fff" stroke="#7d97a8"/><text x="440" y="21.7" text-anchor="middle" font-size="13" fill="#944b47">儒批道 ： 「 莊子蔽於天而不知人 」</text><text x="440" y="41.7" text-anchor="middle" font-size="13" fill="#944b47"> ── 《 荀子 ． 解蔽 》 </text><text x="440" y="61.7" text-anchor="middle" font-size="13" fill="#944b47">道批儒 ： 「 大道廢，有仁義 」</text><text x="440" y="81.7" text-anchor="middle" font-size="13" fill="#944b47"> ── 《 老子 ． 第十八章 》 </text><text x="440" y="101.7" text-anchor="middle" font-size="13" fill="#47684f">融攝 ： 荀子 「 虛壹而靜 」 受道家啟發</text><rect x="-10" y="244" width="320" height="172" rx="6" fill="#fff" stroke="#7d97a8"/><text x="150" y="280" text-anchor="middle" font-size="13" fill="#944b47">儒批墨 ： 「 墨氏兼愛，是無父也 」</text><text x="150" y="303" text-anchor="middle" font-size="13" fill="#944b47"> ── 《 孟子 ． 滕文公下 》 </text><text x="150" y="326" text-anchor="middle" font-size="13" fill="#944b47">墨批儒 ： 「 儒之道足以喪天下者，四政焉 」</text><text x="150" y="349" text-anchor="middle" font-size="13" fill="#944b47"> ── 《 墨子 ． 公孟 》 </text><text x="150" y="372" text-anchor="middle" font-size="13" fill="#47684f">繼承 ： 墨子學儒者之業，後另立墨家</text><text x="150" y="395" text-anchor="middle" font-size="13" fill="#47684f"> ── 《 淮南子 ． 要略 》 </text><rect x="580" y="244" width="300" height="172" rx="6" fill="#fff" stroke="#7d97a8"/><text x="730" y="280" text-anchor="middle" font-size="13" fill="#944b47">道批法 ： 「 法令滋彰，盜賊多有 」</text><text x="730" y="303" text-anchor="middle" font-size="13" fill="#944b47"> ── 《 老子 ． 第五十七章 》 </text><text x="730" y="326" text-anchor="middle" font-size="13" fill="#944b47">法批道 ： 「 恬淡，無用之教也 」</text><text x="730" y="349" text-anchor="middle" font-size="13" fill="#944b47"> ── 《 韓非子 ． 忠孝 》 </text><text x="730" y="372" text-anchor="middle" font-size="13" fill="#47684f">融攝 ： 韓非化 「 無為 」 為君術</text><text x="730" y="395" text-anchor="middle" font-size="13" fill="#47684f"> ── 《 韓非子 ． 解老 》 、 《 韓非子 ． 喻老 》 </text><rect x="163" y="470" width="250" height="84" rx="6" fill="#fff" stroke="#7d97a8"/><text x="288" y="494" text-anchor="middle" font-size="13" fill="#4f6b7d">道 → 墨 （ ╱ 對角線 ） </text><text x="288" y="515" text-anchor="middle" font-size="13" fill="#944b47">道批墨 ： 「 以此教人，恐不愛人 」</text><text x="288" y="536" text-anchor="middle" font-size="13" fill="#944b47"> ── 《 莊子 ． 天下 》 </text><rect x="467" y="461" width="250" height="122" rx="6" fill="#fff" stroke="#7d97a8"/><text x="592" y="480" text-anchor="middle" font-size="13" fill="#4f6b7d">儒 ↔ 法 （ ╲ 對角線 ） </text><text x="592" y="499" text-anchor="middle" font-size="13" fill="#944b47">儒批刑政 ： 「 民免而無恥 」</text><text x="592" y="518" text-anchor="middle" font-size="13" fill="#944b47"> ── 《 論語 ． 為政 》 </text><text x="592" y="537" text-anchor="middle" font-size="13" fill="#944b47">法批儒 ： 「 儒以文亂法 」</text><text x="592" y="556" text-anchor="middle" font-size="13" fill="#944b47"> ── 《 韓非子 ． 五蠹 》 </text><text x="592" y="575" text-anchor="middle" font-size="13" fill="#47684f">繼承 ： 荀子 → 韓非、李斯</text><rect x="290" y="619" width="300" height="90" rx="6" fill="#fff" stroke="#7d97a8"/><text x="440" y="648.7" text-anchor="middle" font-size="13" fill="#944b47">法批儒、墨 ： 「 愚誣之學 ⋯⋯ 明主弗受 」</text><text x="440" y="668.7" text-anchor="middle" font-size="13" fill="#944b47"> ── 《 韓非子 ． 顯學 》 </text><text x="440" y="688.7" text-anchor="middle" font-size="13" fill="#47684f">融攝 ： 墨家 「 尚同 」 → 法家統一思想</text><rect x="90.0" y="30.0" width="120" height="50" rx="6" fill="#4f6b7d" stroke="#4f6b7d"/><text x="150" y="62.2" text-anchor="middle" font-size="20" fill="#fff">儒家</text><rect x="670.0" y="30.0" width="120" height="50" rx="6" fill="#4f6b7d" stroke="#4f6b7d"/><text x="730" y="62.2" text-anchor="middle" font-size="20" fill="#fff">道家</text><rect x="90.0" y="640.0" width="120" height="50" rx="6" fill="#4f6b7d" stroke="#4f6b7d"/><text x="150" y="672.2" text-anchor="middle" font-size="20" fill="#fff">墨家</text><rect x="670.0" y="640.0" width="120" height="50" rx="6" fill="#4f6b7d" stroke="#4f6b7d"/><text x="730" y="672.2" text-anchor="middle" font-size="20" fill="#fff">法家</text></g></svg></div>
       <table class="sub-table">
             <thead>
               <tr>
@@ -614,7 +613,7 @@
     /* .fitting 是列印前量測版面的狀態，此時必須顯示完整內容 */
     html:not(.fitting) .zf-hide { display: none !important; }
     html:not(.fitting) .zf-on .page { min-height: 0; }
-    html:not(.fitting) .zf-none::after { content: "（此概念未收錄）"; color: #64748b; }
+    html:not(.fitting) .zf-none::after { content: "（此概念未收錄）"; color: #56707f; }
   }
   @media screen and (min-width: 768px) {
     html:not(.fitting) .zf-on .col-concept { width: 5.5em; }
@@ -626,20 +625,20 @@
     html:not(.fitting) .page tbody .col-concept { top: var(--zf-h, 0px); }
   }
   #zf { position: sticky; top: 0; z-index: 10; max-width: 353mm; margin: 0 auto 12px; padding: 8px 16px;
-        background: #fff; color: #1e293b; border: 1px solid #cbd5e1; border-top: 3px solid #1e3a5f; font-size: 16px; line-height: 1.5; }
-  #zf button { font: inherit; color: #1e3a5f; background: #fff; border: 1px solid #94a3b8; border-radius: 4px;
+        background: #f5f7f8; color: #2f3d47; border: 1px solid #c3d1d9; border-top: 3px solid #4f6b7d; font-size: 16px; line-height: 1.5; }
+  #zf button { font: inherit; color: #4f6b7d; background: #f5f7f8; border: 1px solid #7d97a8; border-radius: 4px;
         min-height: 36px; padding: 2px 12px; cursor: pointer; touch-action: manipulation; }
-  #zf button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 1px; }
-  #zf button[aria-pressed="true"] { background: #1e3a5f; border-color: #1e3a5f; color: #fff; font-weight: 700; }
+  #zf button:focus-visible { outline: 3px solid #7d97a8; outline-offset: 1px; }
+  #zf button[aria-pressed="true"] { background: #4f6b7d; border-color: #4f6b7d; color: #fff; font-weight: 600; }
   #zf [hidden] { display: none !important; }
   .zf-head { display: flex; align-items: center; gap: 10px; }
   .zf-status { flex: 1; min-width: 0; font-size: 15px; }
-  #zf .zf-clear { border-color: #b91c1c; color: #b91c1c; white-space: nowrap; }
+  #zf .zf-clear { border-color: #944b47; color: #944b47; white-space: nowrap; }
   #zf .zf-toggle { white-space: nowrap; }
-  .zf-toggle::after { content: " ▾"; }
-  .zf-toggle[aria-expanded="true"]::after { content: " ▴"; }
+  .zf-toggle::after { content: " ▼"; }
+  .zf-toggle[aria-expanded="true"]::after { content: " ▲"; }
   .zf-group { display: flex; gap: 10px; margin-top: 8px; }
-  .zf-label { flex: none; width: 2.5em; padding-top: 5px; font-weight: 700; color: #1e3a5f; }
+  .zf-label { flex: none; width: 2.5em; padding-top: 5px; font-weight: 600; color: #4f6b7d; }
   .zf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   @media (max-width: 767px) {
     #zf { padding: 8px 10px; }

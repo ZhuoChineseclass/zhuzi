@@ -4,19 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>當蒲松齡遇見 AI：聊齋新編工作坊</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
 <style>
-:root{--bg:#e6ebe6;--card:#f3f6f2;--ink:#1b2420;--mute:#56635d;--line:#b5c1ba;--acc:#2f6b5e;--onacc:#f3f6f2;--c1:#b3261e;--c2:#9a5b00;--c3:#2a5d9f;--c4:#7a3f9d;--c5:#00796b;--ok:#2f6b5e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101815;--card:#17231f;--ink:#e3e9e4;--mute:#94a39b;--line:#2c3b36;--acc:#9fd3bd;--onacc:#101815;--c1:#ef7d73;--c2:#e0b060;--c3:#8fb8ee;--c4:#cfa0ea;--c5:#6fd3c0;--ok:#9fd3bd;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101815;--card:#17231f;--ink:#e3e9e4;--mute:#94a39b;--line:#2c3b36;--acc:#9fd3bd;--onacc:#101815;--c1:#ef7d73;--c2:#e0b060;--c3:#8fb8ee;--c4:#cfa0ea;--c5:#6fd3c0;--ok:#9fd3bd;color-scheme:dark}
+:root{--mute:var(--sub);--line:var(--mist);--acc:var(--deep);--onacc:var(--on);--c1:var(--bad);--c2:var(--amber);--c3:#3f6690;--c4:var(--violet);--c5:var(--teal);--ok:var(--good);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c3:#9dbfe0}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Serif TC","Songti TC","PMingLiU",serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 var(--font)}
 .wrap{max-width:1000px;margin:0 auto;padding:28px 18px 60px}
-header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:22px}
+header{border-bottom:2px solid var(--blue);padding-bottom:16px;margin-bottom:22px}
 header p{margin:0;color:var(--mute);font-size:15px}
-h1{font-size:clamp(28px,6vw,44px);line-height:1.25;margin:4px 0 8px;font-weight:900;letter-spacing:.08em}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.25;margin:4px 0 8px;font-weight:600;letter-spacing:.08em}
 .poem{font-size:15px;color:var(--mute);border-left:3px solid var(--c1);padding-left:12px;margin-top:12px!important}
 .layout{display:grid;grid-template-columns:170px 1fr;gap:26px}
 @media (max-width:760px){.layout{grid-template-columns:1fr}}
@@ -24,23 +22,23 @@ nav{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column
 @media (max-width:760px){nav{flex-direction:row;position:static}}
 nav button{flex:1;text-align:left;padding:8px 12px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:15px;cursor:pointer;border-radius:3px}
 nav button[disabled]{opacity:.45;cursor:not-allowed}
-nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button.on{background:var(--deep);color:var(--on);border-color:var(--deep)}
 nav button.done:not(.on){color:var(--ok);border-color:var(--ok)}
 @media (max-width:760px){nav button{padding:6px 4px;font-size:13px;text-align:center}}
 section{display:none;background:var(--card);border:1px solid var(--line);padding:22px 22px 26px;border-radius:3px}
 section.on{display:block}
-h2{margin:0 0 4px;font-size:24px}
-h3{margin:22px 0 2px;font-size:18px}
+h2{margin:0 0 4px;font-size:24px;font-weight:600;color:var(--deep)}
+h3{margin:22px 0 2px;font-size:18px;font-weight:500}
 h3 small{color:var(--mute);font-weight:400;font-size:14px;margin-left:6px}
 .lead{color:var(--mute);margin:0 0 16px;font-size:15.5px}
-label.b{display:block;margin:14px 0 4px;font-weight:600;font-size:15px}
+label.b{display:block;margin:14px 0 4px;font-weight:500;font-size:15px}
 input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:9px 11px}
 textarea{min-height:96px;resize:vertical;line-height:1.7}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chip,.btn{font:inherit;font-size:15px;border:1px solid var(--acc);background:transparent;color:var(--acc);padding:5px 13px;border-radius:30px;cursor:pointer}
 .chip:hover{background:var(--acc);color:var(--onacc)}
-.btn{border-radius:3px;padding:9px 20px;font-weight:600}
+.btn{border-radius:3px;padding:9px 20px;font-weight:500}
 .btn.p{background:var(--acc);color:var(--onacc)}
 .btn[disabled]{opacity:.4;cursor:not-allowed}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
@@ -508,7 +506,7 @@ function render6(){
  const bad=ck.filter(c=>c[0]!=="ok");
  const body=buildPrompt().replace(/^[^\n]*\n\n/,"");
  const fixed=`請依下列六項要求寫作，並一次產出三個版本，依序為【文言原文】、【白話文版本】、【English Version】，版本之間空一行，除版本標題外不加任何額外說明。文言原文中不得提及蒲松齡、《聊齋誌異》、本指令或創作說明，也不得引用詩句或題詞。所有中文字一律使用繁體中文（臺灣正體），不得出現任何簡體字或其他非繁體中文的字符。\n\n${body}\n\n【修正要求（根據複測結果）】\n${(fx.length?fx:["本次複測未發現明顯問題，請維持上述要求，並特別留意文言用字精煉。"]).map(x=>"- "+x).join("\n")}\n\n【三個版本的輸出規定】\n一、文言原文：嚴格依【回應】欄的字數、段數與格式；寫完後先自行檢查，若出現「的、了、著（持續貌）、他們、這、那、什麼、因為、所以、但是、已經、沒有」等白話詞，須先改成文言再輸出。\n二、白話文版本：逐段對應文言原文，段落數相同，最後一段「異史氏曰」一併翻譯；忠實原意，不增刪情節；內文不標示注音，生難字詞（罕見字、難讀字、文言詞彙）集中在譯文之後，另起一行以「生難字詞：」列出三至五項，格式為「詞語（注音符號）：白話解釋」；所有標點使用全形。\n三、English Version：忠實傳達原意與氣氛，段落數與原文相同；人名以漢語拼音音譯，首次出現時以全形括號（）附上中文；最後一段譯為以「The Chronicler of the Strange remarks:」起首的論贊並保留反詰語氣；譯文後另起一行以「Key Terms:」列出三至五個詞彙的英文譯法；除括號用全形（）外，其餘標點一律使用半形。\n三個版本的段落數必須一致。\n四、文字規定：除英文版本的英文字母與注音符號外，所有文字一律使用繁體中文（臺灣正體），不得出現任何簡體字或其他非繁體中文的字符。`;
- $("#rep6").innerHTML=`<div class="sum">${ck.map(([st,a,b,f])=>`<div><b class="${st}">${st==="ok"?"✓":st==="warn"?"△":"✗"} ${a}</b><br>${b}${st!=="ok"?`<br><small>相關指令欄位：${f}</small>`:""}</div>`).join("")}</div>
+ $("#rep6").innerHTML=`<div class="sum">${ck.map(([st,a,b,f])=>`<div><b class="${st}">${st==="ok"?"✓":st==="warn"?"△":"×"} ${a}</b><br>${b}${st!=="ok"?`<br><small>相關指令欄位：${f}</small>`:""}</div>`).join("")}</div>
  ${shared.length?`<h3>原作與白話譯本相同的句子</h3><ul class="issues">${shared.slice(0,12).map(c=>`<li>${esc(c)} <span class="tag ${whiteC.includes(c)?"t-S":"t-M"}">${whiteC.includes(c)?"疑為白話":"請判斷"}</span></li>`).join("")}</ul><p class="q">若是人名、地名或成語，屬正常保留；若是白話句，代表原作沒有真正寫成文言。</p>`:""}
  <h3>診斷：是指令不夠明確嗎？</h3>
  ${bad.length?`<p>${[...new Set(bad.map(c=>c[3]))].map(f=>"「"+f+"」欄").join("、")}的要求不夠具體，AI 容易照一般白話習慣書寫。修正版指令已把問題轉成明確的限制條件並附上反例，同時要求 AI 一次產出文言原文、白話文版本與英文版本，並先自我檢查再輸出。</p>`:"<p>三個版本互相對照後，沒有發現明顯的指令問題。修正版指令仍補上「三版本一次產出」與「寫完先自我檢查」的規定，可直接用來重做一輪。</p>"}
@@ -553,9 +551,11 @@ const getTheme=()=>THEME==="custom"?derive(CUSTOM.h,CUSTOM.s):(THEMES.find(t=>t.
 const swHTML=t=>[t.title,t.f2,t.label,t.note].map(c=>`<span class="sw" style="background:${c}"></span>`).join("");
 const thBtns=()=>THEMES.map(t=>`<button class="chip${THEME===t.k?" on":""}" data-th="${t.k}">${swHTML(t)} ${t.n}</button>`).join("")+`<button class="chip${THEME==="custom"?" on":""}" data-th="custom">自訂顏色</button>`;
 async function buildPages(pageH,info){
- await document.fonts.load('20px "Noto Serif TC"').catch(()=>{});
+ // 畫布不會自動下載字型，先依實際文字載入需要的字
+ const need=document.body.innerText+$$(".pg").map(p=>p.textContent).join("")+Object.values(info).join("")+"聊齋新編．第段年度新北市立板橋高級中學高二國文勞山道士使用的生成式 AI：—0123456789";
+ await Promise.all([400,600].map(w=>document.fonts.load(`${w} 20px "GenWanMin Web"`,need))).catch(()=>{});
  const T=getTheme(),W=1240,M=140,CW=W-2*M,ctx=document.createElement("canvas").getContext("2d");
- const FT=(sz,w)=>`${w} ${sz}px "Noto Serif TC","Songti TC","PMingLiU",serif`;
+ const FT=(sz,w)=>`${w} ${sz}px "GenWanMin Web","源雲明體",serif`;
  const wrap=(txt,font,maxW)=>{ctx.font=font;const out=[];txt.split("\n").forEach(par=>{let line="";for(const tk of par.match(/[A-Za-z0-9’'.,:;!?"()\-]+\s*|\s+|[^\sA-Za-z0-9’'.,:;!?"()\-]/g)||[]){const t=line+tk;if(ctx.measureText(t).width>maxW&&line&&!/^[，。、；：？！」』）》〉]$/.test(tk)){out.push({s:line.trimEnd(),j:1});line=tk.trimStart()}else line=t}if(line)out.push({s:line.trimEnd(),j:0})});return out};
  const lay=(items,k,lk)=>{const ls=[];let y=0;items.forEach(o=>{const sz=Math.round(o.sz*k),w=o.w||400,x=o.x||0;y+=Math.round((o.gap||0)*k);for(const l of wrap(o.txt,FT(sz,w),CW-x)){ls.push({t:l.s,f:FT(sz,w),c:o.c||T.text,x,y:y+sz,jw:l.j?CW-x:0});y+=Math.round(sz*lk)}});return{ls,h:y}};
  const hd=lay([{txt:"聊齋新編．"+info.title,sz:58,w:600,c:T.title},{txt:`${info.cls}${info.seat}　${info.nm}`,sz:28,c:T.sub,gap:6},{txt:"115 學年度 新北市立板橋高級中學 高二國文 L6 勞山道士",sz:22,c:T.cred}].concat(info.ai||info.model?[{txt:"使用的生成式 AI："+[info.ai,info.model].filter(Boolean).join("　"),sz:22,c:T.cred}]:[]),1,1.9);
@@ -692,7 +692,7 @@ function report(){
  const cards=toks.map(w=>`<div class="card"><b>「${esc(w)}」在經典中的用法</b>${EX[w].map(([m,q,r])=>`<p>${m?esc(m)+"：":""}${esc(q).replace(w,"<b>"+esc(w)+"</b>")}<small>——${esc(r)}</small></p>`).join("")}</div>`).join("");
 
  $("#report").innerHTML=`
- <div class="sum">${ck.map(([s,a,b])=>`<div><b class="${s}">${s==="ok"?"✓":s==="warn"?"△":"✗"} ${a}</b><br>${b}</div>`).join("")}</div>
+ <div class="sum">${ck.map(([s,a,b])=>`<div><b class="${s}">${s==="ok"?"✓":s==="warn"?"△":"×"} ${a}</b><br>${b}</div>`).join("")}</div>
  <h3>標記原文</h3>
  <div class="legend"><span class="tag t-bai">白話虛詞 ${cnt("bai")}</span><span class="tag t-syn">白話句式 ${cnt("syn")}</span><span class="tag t-mod">現代詞 ${cnt("mod")}</span><span class="tag t-pun">少見標點 ${pn}</span><span class="tag t-fmt">格式 ${cnt("fmt")}</span></div>
  <p class="q">實線底線＝確定；虛線底線＝待確認（可能是文言用法）。滑鼠停在標記上可看說明。</p>
