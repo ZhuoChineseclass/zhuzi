@@ -411,7 +411,7 @@ function preview(){
   const kinds=el('span',{className:'modes'},...[[false,'講義（附語譯）'],[true,'學習單（語譯留白）']].map(([v,t])=>{
     const b=el('button',{type:'button',textContent:t,onclick:()=>{blank=v;preview()}});b.setAttribute('aria-pressed',v===blank);return b}));
   go.onclick=()=>window.print();back.onclick=()=>{document.body.classList.remove('printing');sheet.hidden=true;scrollTo(0,0)};
-  const nodes=[el('div',{className:'noprint'},kinds,go,' ',back,el('p',{textContent:'若按「列印」沒有反應，請下載網頁檔後用瀏覽器開啟，再列印。'}))];
+  const nodes=[el('div',{className:'noprint'},kinds,go,' ',back)];
   names.forEach(name=>{
     nodes.push(el('h2',{textContent:name.replace('．','．')+(blank?'　學習單':'')}));
     const here=items.filter(i=>i.src===name&&/^(十五|A類|B類|白話)/.test(i.title)),pick=coreOf(here);
