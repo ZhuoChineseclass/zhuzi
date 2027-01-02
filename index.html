@@ -32,6 +32,7 @@
   .topic ul { list-style: none; margin: 0; padding: 0 .75rem; }
   .topic li { border-bottom: 1px solid var(--mist); }
   .item { display: block; padding: 1.25rem .75rem; margin: 0 -.75rem; color: inherit; text-decoration: none; }
+  .item strong i { display: block; font-style: normal; }
   .item:hover { background: var(--card); }
   .item:focus-visible { outline: 3px solid var(--deep); outline-offset: -3px; }
   .item strong {
@@ -51,6 +52,7 @@
     .masthead .name { font-size: 3.25rem; line-height: 1.25; letter-spacing: 0; }
     .masthead .tagline { margin: 0 .5rem 0 0; font-size: 1.1875rem; letter-spacing: .1em; }
     .masthead .tagline i { letter-spacing: 0; margin-bottom: .5em; }
+    .topic .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
     main { flex: 1; max-width: 52rem; padding: 4rem 4rem 5rem; }
   }
 </style>
@@ -76,6 +78,10 @@
   複製一整段 <section class="topic"> … </section>，貼在它的下方，再改主題名稱。
   沒有教材的主題請先不要放，學生才不會點進空的分類。
 
+  ▍課堂活動設計
+  這個主題在電腦上兩欄並排。標題一律用「課名｜活動名稱」，
+  首頁標題、該頁的 <title>、<h1> 與頁尾署名要一致，並依課次排列。
+
   ▍頁尾署名
   新頁面請在最底部加上
   <footer class="credit">網頁名稱｜新北市立板橋高級中學 國文科 卓冠廷 編授</footer>
@@ -85,7 +91,7 @@
   <link rel="stylesheet" href="theme.css"> 就會套用。
 
   ▍待確認
-  「先秦諸子」「古文閱讀」「文言寫作」「教師工具」這四個主題名稱是依現有教材暫訂的，可直接修改。
+  「先秦諸子」「古文閱讀」「教師工具」這三個主題名稱是依現有教材暫訂的，可直接修改。
 -->
 
   <section class="topic">
@@ -135,14 +141,22 @@
   </section>
 
   <section class="topic">
-    <h2>文言寫作</h2>
-    <ul>
+    <h2>課堂活動設計</h2>
+    <ul class="pair">
 
       <li>
         <a class="item" href="liaozhai-workshop.html">
-          <strong>當蒲松齡遇見 AI：聊齋新編工作坊</strong>
+          <strong><i>勞山道士｜</i><i>聊齋新編 AI 寫作</i></strong>
           <span>選一件現代奇事，分七個步驟設計 AI 指令、檢查文言語法，完成一篇聊齋風格的小說，可匯出 PDF。</span>
           <small><b>適用對象：高二</b> <b>能力養成：文言寫作、AI 指令設計</b></small>
+        </a>
+      </li>
+
+      <li>
+        <a class="item" href="staircase-workshop.html">
+          <strong><i>一點六米寬的樓梯｜</i><i>移工宿舍平面配置圖</i></strong>
+          <span>從課文找出空間線索，分四個步驟完成學習單，合畫四層樓的平面圖與逃生路線，再交換檢核，可下載 PDF。</span>
+          <small><b>適用對象：高二</b> <b>能力養成：文意檢索、圖文轉換</b></small>
         </a>
       </li>
 
