@@ -74,7 +74,7 @@
   <div class="container">
     <div class="header">
       <h1 class="title">🎴 上下文大會考</h1>
-      <p class="subtitle">台灣高中十五篇古文 - 完全版</p>
+      <p class="subtitle">高中國文十五篇核心古文</p>
       <div class="stats">
         <div class="stat">
           <div class="stat-label">得分</div>
@@ -111,7 +111,7 @@
     <div class="game-area">
       <div class="panel">
         <div class="panel-label">課文句子</div>
-        <div class="question-text" id="questionText">選擇朝代後點「開始新輪」</div>
+        <div class="question-text" id="questionText">選擇難度後，點「開始遊戲」</div>
         <div class="work-info" id="workInfo"></div>
       </div>
       <div class="cards-grid" id="cardsGrid"></div>
@@ -838,7 +838,7 @@
       }
 
       if (!currentGame.question) {
-        document.getElementById('questionText').textContent = '點「開始遊戲」開始遊戲';
+        document.getElementById('questionText').textContent = '選擇難度後，點「開始遊戲」';
         document.getElementById('workInfo').textContent = '';
         document.getElementById('cardsGrid').innerHTML = '';
         document.getElementById('hintBtn').style.display = 'none';

@@ -48,15 +48,15 @@
       <b>選擇掃描的 PDF，或拖曳到這裡</b>
       <span class="note">請用彩色掃描，才分得出紅筆與印刷字</span>
     </label>
-    <p class="note" style="margin-top:12px">檔案只在你的瀏覽器裡處理，不會上傳到任何伺服器。關閉網頁後就不會留存。</p>
+    <p class="note" style="margin-top:12px">檔案只在你的瀏覽器裡處理，不會上傳。</p>
     <p class="status" id="status" role="status" hidden></p>
   </section>
 
   <section class="card">
     <h2>兩種做法</h2>
     <ul class="notes">
-      <li><b>筆跡移除（本頁）：</b>保留原卷版面，只清掉筆跡，適合紅筆、藍筆批改的考卷。檔案不會離開你的瀏覽器。</li>
-      <li><b>數位排版：</b>由 Claude 讀出印刷文字，重新打字成 Word，並統一全形標點、（Ａ）選項與中英文間距，適合鉛筆畫記多的考卷。圖片會傳送給 Claude 處理。<a class="nb" href="https://claude.ai/artifact/RKiSqBVB1WqYSTgn53ZW8p">開啟數位排版</a><span class="nb warn">（尚未開放，目前只有編授者能開啟）</span></li>
+      <li><b>筆跡移除（本頁）：</b>保留原卷版面，只清掉筆跡，適合紅筆、藍筆批改的考卷。</li>
+      <li><b>數位排版：</b>由 Claude 讀出印刷文字，重新打字成 Word，適合鉛筆畫記多的考卷。圖片會傳送給 Claude 處理。<a class="nb" href="https://claude.ai/artifact/RKiSqBVB1WqYSTgn53ZW8p">開啟數位排版</a><span class="nb warn">（尚未開放，目前只有編授者能開啟）</span></li>
     </ul>
   </section>
 
@@ -64,7 +64,7 @@
     <h2>能清到什麼程度</h2>
     <ul class="notes">
       <li><b>紅筆、藍筆等彩色筆跡：</b>多半能自動清除。壓在印刷字上的部分也會清掉，字通常能保留，但邊緣可能略有缺損。</li>
-      <li><b>鉛筆與黑筆：</b>無法可靠地自動清除。它們的深淺和印刷字很接近，程式分不開。可試著調高「清除淡色筆跡」，其餘用橡皮擦手動擦掉。</li>
+      <li><b>鉛筆與黑筆：</b>無法可靠地自動清除。可試著調高「清除淡色筆跡」，其餘用橡皮擦手動擦掉。</li>
       <li><b>壓在字上的鉛筆刪除線：</b>擦掉時會連字一起擦掉。這類筆跡很多時，建議改用原始電子檔，或使用數位排版。</li>
       <li><b>彩色印刷的圖表：</b>會被當成筆跡清除，可用「還原原稿」塗回來。</li>
     </ul>
@@ -79,7 +79,7 @@
           <p class="note">有殘留就調高，印刷字缺損就調低。</p></label>
         <label class="field"><span>清除淡色筆跡（鉛筆） <output id="paleOut"></output></span>
           <input type="range" id="pale" min="0" max="100" step="5" value="0">
-          <p class="note">預設關閉。調太高會連印刷字一起變淡或消失。</p></label>
+          <p class="note">調太高會連印刷字一起變淡或消失。</p></label>
       </div>
     </section>
 
