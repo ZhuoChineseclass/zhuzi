@@ -13,7 +13,7 @@
     font-family: var(--font); font-size: 1rem; line-height: 1.75;
   }
 
-  /* 站名：手機橫排在上，電腦直排在左（站名在左、副標在右） */
+  /* 站名在頁面上方：電腦同一行（站名靠左、副標靠右），手機分兩行 */
   .masthead { background: var(--band); color: var(--band-on); padding: 2rem 1.25rem 1.75rem; }
   .masthead h1 {
     margin: 0; font-size: 1rem; font-weight: 400; line-height: 1.5;
@@ -45,15 +45,13 @@
   .item em { display: block; margin-top: .375rem; color: var(--bad); font-style: normal; font-weight: 500; font-size: .9375rem; }
 
   @media (min-width: 800px) {
-    body { display: flex; min-height: 100vh; }
-    .masthead { flex: none; width: 13rem; padding: 4rem 0; }
-    .masthead-inner { position: sticky; top: 4rem; text-align: center; }
-    .masthead h1 { display: inline-flex; flex-direction: column; align-items: center; writing-mode: vertical-lr; }
-    .masthead .name { font-size: 3.25rem; line-height: 1.25; letter-spacing: 0; }
-    .masthead .tagline { margin: 0 0 0 .5rem; font-size: 1.1875rem; letter-spacing: .1em; }
-    .masthead .tagline i { letter-spacing: 0; margin-bottom: .5em; }
+    .masthead { padding: 2rem 4rem; }
+    .masthead-inner { max-width: 56rem; margin: 0 auto; }
+    .masthead h1 { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; }
+    .masthead .name { font-size: 2.75rem; letter-spacing: .08em; }
+    .masthead .tagline { margin: 0; font-size: 1.25rem; }
     .topic .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
-    main { flex: 1; max-width: 52rem; padding: 4rem 4rem 5rem; }
+    main { max-width: 64rem; margin: 0 auto; padding: 3rem 4rem 5rem; }
   }
 </style>
 </head>
